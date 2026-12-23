@@ -119,6 +119,20 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 .story-tree ol ol{margin:2px 0 2px 8px;padding-left:4px}.story-tree li{position:relative}.story-tree li.fog{filter:blur(1.5px);opacity:.55}.story-tree li.known{color:#ead9bb;border-color:#d9bd8c}.story-tree li span{display:block}
 .story-panel .decision-confirm{align-self:center;border:0;background:transparent;color:#d9bd8c;font-size:1.6rem;line-height:1;padding:2px 12px;letter-spacing:0}
 .honor-meter{margin:12px 0 6px;padding:8px 4px;border-top:1px solid #67563f;color:#d9bd8c}.honor-labels{display:flex;justify-content:space-between;font-size:.7rem;gap:4px}.honor-meter svg{display:block;width:100%;max-width:160px;margin:0 auto;overflow:visible}
+
+body:has(.embedded-story){background:transparent}
+main:has(.embedded-story){padding:0;max-width:none;width:100%}
+.embedded-story{padding:0!important;max-width:none!important;width:100%}
+.embedded-story .story-heading,.embedded-story .story-close{display:none}
+.embedded-story .story-layout{width:100%;max-width:none;margin:0;grid-template-columns:minmax(330px,1fr) minmax(340px,1.05fr) minmax(330px,1fr);gap:14px;align-items:stretch;height:calc(100vh - 2px);min-height:0}
+.embedded-story .story-portrait,.embedded-story .story-panel{aspect-ratio:auto;width:100%;height:100%;min-height:0;max-width:none}
+.embedded-story .story-portrait{padding:10px 10px 90px}
+.embedded-story .story-portrait-inner{min-height:0;height:100%}
+.embedded-story .story-panel{overflow:auto}
+.embedded-story .story-tree{max-height:none;min-height:0}
+.story-sheet-return{position:absolute;bottom:15px;left:10px;right:10px;height:58px;background:linear-gradient(90deg,#28232a,#3a302b,#28232a);border:1px solid #806b4c;color:#ead9bb;letter-spacing:.1em;font-size:.8rem}
+@media(max-width:900px){.embedded-story .story-layout{grid-template-columns:1fr 1fr;height:auto;min-height:100vh}.embedded-story .story-tree{grid-column:1;grid-row:2}.embedded-story .story-portrait{grid-column:2;grid-row:1/3;min-height:520px}.embedded-story .story-panel{grid-column:1;grid-row:1;min-height:360px}}
+@media(max-width:620px){.embedded-story .story-layout{display:flex;flex-direction:column;gap:12px}.embedded-story .story-portrait{order:0;min-height:360px;height:45vh}.embedded-story .story-panel{order:1;min-height:420px;height:auto}.embedded-story .story-tree{order:2;max-height:250px}.embedded-story .story-portrait{padding-bottom:80px}}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -182,13 +196,17 @@ return parts.length?parts:[original];
 }
 function showStory(readOnly=false){
 let pages=character.story||[];
-const back=()=>showSheet();
+const back=()=>{if(new URLSearchParams(location.search).get('embedded')==='1'){parent.postMessage({type:'dnd-story-close'},location.origin);return}showSheet()};
 if(!pages.length){app.innerHTML='<div class="story-shell"><h1>Historia de '+esc(character.name||'Silvaire')+'</h1><p class="muted">No hay historia disponible todavía.</p><button id="back">Volver a la ficha</button></div>';document.querySelector('#back').onclick=back;return}
 let p=pages[page]||pages[0];let parts=storyParts(p.text); if((p.choices||[]).length===4){let words=String(p.text||'').trim().split(/\s+/); if(words.length>40){let cut=Math.floor(words.length*0.65);let boundary=words.slice(0,cut).join(' ').search(/[.!?][”»\"]?\s+[^.!?]*$/); if(boundary>0)cut=words.slice(0,cut).join(' ').slice(0,boundary+1).split(/\s+/).length; parts=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')];}}storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
 app.innerHTML='<div class="story-shell"><button class="story-close" aria-label="Volver a la ficha" title="Volver a la ficha">×</button><div class="story-heading"><small>CRÓNICAS · HISTORIA DEL PERSONAJE</small><h1>'+esc(character.name||'Silvaire')+'</h1></div><div class="story-layout"><aside class="story-portrait"><div class="story-portrait-inner">'+(character.image?'<img src="'+esc(character.image)+'" alt="Ilustración del personaje">':'<div class="story-placeholder">◇<small>Ilustración pendiente</small></div>')+'</div></aside><section class="story-panel"><div class="story">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div></section></div></div>';
+if(new URLSearchParams(location.search).get('embedded')==='1')document.querySelector('.story-shell').classList.add('embedded-story');
 document.querySelector('.story-close').onclick=back;
 let close=document.querySelector('.story-close');document.querySelector('.story-panel').append(close);
 let area=document.querySelector('#choices');
+if(new URLSearchParams(location.search).get('embedded')==='1'){
+ let button=document.createElement('button');button.className='story-sheet-return';button.textContent='✦　FICHA DE PERSONAJE　✦';button.onclick=back;document.querySelector('.story-portrait').append(button);
+}
 let layout=document.querySelector('.story-layout');
 let tree=document.createElement('aside');tree.className='story-tree';tree.setAttribute('aria-label','Árbol narrativo');
 let seen=new Set([0,...storyChoices.map(x=>x.to),page]);
@@ -217,7 +235,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  requestAnimationFrame(reveal);prose.onclick=()=>{skip=true;nodes.forEach(([n,t])=>n.textContent=t)};
 }
 
-function add(label,fn){let b=document.createElement('button');b.textContent=label==='Siguiente'?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(label==='Siguiente'){b.classList.add('story-next');b.setAttribute('aria-label','Siguiente');b.title='Siguiente'}b.onclick=fn;area.append(b)}
+function add(label,fn){let b=document.createElement('button');b.textContent=['Siguiente','Continuar','Finalizar'].includes(label)?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(['Siguiente','Continuar','Finalizar'].includes(label)){b.classList.add('story-next');b.setAttribute('aria-label',label);b.title=label}b.onclick=fn;area.append(b)}
 if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
 if(readOnly){let trail=JSON.parse(localStorage.getItem('dnd-trail-'+token)||'[0]');let pos=trail.indexOf(page);if(pos>0)add('Anterior',()=>{page=trail[pos-1];storyPart=0;showStory(true)});if(pos>=0&&pos<trail.length-1)add('Siguiente',()=>{page=trail[pos+1];storyPart=0;showStory(true)});void 0}
 else{let choices=p.choices||[];let decision=choices.length>1;if(decision){area.classList.add('decision-area');let selected=null;let heading=document.createElement('div');heading.className='decision-heading';heading.textContent='';let options=document.createElement('div');options.className='decision-options';area.append(options);let confirm=document.createElement('button');confirm.className='decision-confirm';confirm.textContent='»';confirm.setAttribute('aria-label','Confirmar decisión');confirm.title='Confirmar decisión';confirm.disabled=true;choices.forEach((c,i)=>{let b=document.createElement('button');b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});confirm.onclick=()=>{if(selected){storyChoices.push({from:page,to:Number(selected.next),label:selected.label,...choiceEffect(page,Number(selected.next),selected)});advance(selected.next)}};area.append(confirm)}else if(choices.length)add('Continuar',()=>advance(choices[0].next));else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1))}
