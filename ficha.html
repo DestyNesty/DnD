@@ -179,6 +179,48 @@ body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem;line-height:1
 .artifact-copy p{font-size:.88rem}
 .history-button,.artifact-trigger{font-size:.82rem}
 
+
+/* Compactación vertical de las tres columnas en escritorio */
+@media(min-width:1051px){
+  main{padding-top:22px;padding-bottom:18px}
+  .sheet-head{padding-bottom:12px}
+  .sheet-name{margin:0 0 1px}
+  .sheet-layout{height:calc(100vh - 150px);min-height:470px;max-height:700px;gap:10px}
+  .column{gap:7px;min-height:0}
+  .sheet-panel{padding:8px 10px;outline-offset:2px}
+  .sheet-title{font-size:.82rem;margin-bottom:5px;letter-spacing:.14em}
+  .sheet-title:after{font-size:.58rem;margin-top:1px}
+  .vital-rows{gap:4px}
+  .vital-row{min-height:30px;padding:5px 8px;font-size:.74rem;gap:7px}
+  .vital-row b{font-size:1rem}
+  .vital-row svg{width:15px;height:15px}
+  .quality-grid{gap:5px}
+  .quality-card{padding:7px 5px;gap:2px}
+  .quality-card span{font-size:.64rem}
+  .quality-card b{font-size:.9rem}
+  .quality-card b strong{font-size:1.08rem}
+  .weapon-dexterity{padding:5px 7px;font-size:.66rem;margin-bottom:5px}
+  .weapon-dexterity b{font-size:.82rem}
+  .weapon-list{gap:5px}
+  .weapon-entry{padding:5px;gap:6px}
+  .weapon-copy h3{font-size:.73rem}
+  .weapon-description{font-size:.62rem;line-height:1.15}
+  .weapon-damage{font-size:.66rem;margin-top:1px}
+  .weapon-image{max-height:58px}
+  .needs{gap:6px;padding:2px 1px}
+  .need-head{font-size:.74rem}
+  .diamond-track{height:13px}
+  .diamond-track i{width:8px;height:8px;flex-basis:8px}
+  .diamond-track:before{height:2px;top:5px}
+  .trait-list{gap:3px}
+  .trait-card{padding:5px 7px;gap:1px}
+  .trait-card b{font-size:.82rem}
+  .artifact-trigger{height:42px;font-size:.76rem}
+  .history-overlay{bottom:8px;padding:7px;font-size:.68rem}
+  .inventory-panel .sheet-title{margin-bottom:3px}
+  .sheet-foot{margin-top:3px}
+}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
