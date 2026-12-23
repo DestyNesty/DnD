@@ -700,31 +700,35 @@ return parts.length?parts:[original];
 let treeMotion=null,treeFrame=0;
 function makeNarrativeGraph(pages,choices,current){
  const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
- let leaf=0,active=null;
- const colors=['#d9bd8c','#5599ff','#e9c74b','#e95d65'];
+ const colors=['#d9bd8c','#5599ff','#e9c74b','#e95d65'];let leaf=0,active=null;
  function node(x,y,color,state,id=null){let n={x,y,color,state,id,current:false};nodes.push(n);return n}
  function edge(a,b,state){edges.push({a,b,state})}
- function visit(i,depth,parent,muted,trail){
+ function visit(i,depth,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
   let known=i===0||choices.some(c=>Number(c.to)===i),state=muted?'discarded':known?'revealed':'future';
   let q=pages[i],opts=(q.choices||[]).filter(o=>Number.isInteger(Number(o.next))&&pages[Number(o.next)]);
   let next=opts.length?opts.map(o=>Number(o.next)):(i<pages.length-1?[i+1]:[]);
   let n=node(0,depth*44+18,colors[Math.min(depth,3)],state,i);
-  if(i===current&&!muted&&(!active||known))active=n;
-  let children=[];
-  for(let j=0;j<next.length;j++){
-   let dest=next[j],m=muted||(selected.has(i)&&selected.get(i)!==dest);
-   let child=visit(dest,depth+1,n,m,[...trail,i]);if(child)children.push(child);
-  }
+  if(i===current&&!muted)active=n;
+  let children=next.map(dest=>visit(dest,depth+1,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i])).filter(Boolean);
   if(children.length===4){
-   // Four choices are arranged on a single vertical stem, not four diagonal legs.
-   let x=(children[0].x+children.at(-1).x)/2;n.x=x;
-   children.forEach((ch,j)=>{let end=node(x,n.y+20+j*15,colors[3],ch.state);edge(j?children._last||n:n,end,ch.state);children._last=end;edge(end,ch,ch.state)});
+   // A vertical selector: four points on one stem. The selected point stays lit.
+   n.x=children[0].x;
+   let last=n;
+   children.forEach((ch,j)=>{
+    let dot=node(n.x,n.y+14+j*12,colors[3],ch.state);
+    edge(last,dot,ch.state);last=dot;
+    // Keep the four possible continuations on the same axis.
+    let dx=n.x-ch.x,dy=dot.y+20-ch.y;
+    let descendants=new Set([ch]);let pending=[ch];
+    while(pending.length){let v=pending.pop();for(let e of edges)if(e.a===v&&!descendants.has(e.b)){descendants.add(e.b);pending.push(e.b)}}
+    descendants.forEach(v=>{v.x+=dx;v.y+=dy});edge(dot,ch,ch.state);
+   });
   }else if(children.length){n.x=(children[0].x+children.at(-1).x)/2;children.forEach(ch=>edge(n,ch,ch.state))}
   else n.x=leaf++*32;
   return n;
  }
- visit(0,0,null,false,[]);
+ visit(0,0,false,[]);
  let min=Math.min(...nodes.map(n=>n.x)),max=Math.max(...nodes.map(n=>n.x));
  let scale=160/Math.max(160,max-min);
  nodes.forEach(n=>{n.x=100+(n.x-(min+max)/2)*scale;n.current=n===active});
