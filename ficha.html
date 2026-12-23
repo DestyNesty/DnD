@@ -666,7 +666,11 @@ return parts.length?parts:[original];
 function showStory(readOnly=false){
 let pages=character.story||[];
 const back=showCharacterSheet;
-if(!pages.length){const layout=document.querySelector('.sheet-layout');
+if(!pages.length){showCharacterSheet();return}
+let p=pages[page]||pages[0];let parts=storyParts(p.text);
+if((p.choices||[]).length===4){let words=String(p.text||'').trim().split(/\s+/);if(words.length>40){let cut=Math.floor(words.length*.65);parts=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')]}}
+storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
+const layout=document.querySelector('.sheet-layout');
 layout.classList.add('reading-mode');
 layout.querySelectorAll('.story-tree,.story-panel').forEach(x=>x.remove());
 layout.querySelector('.left-column').style.display='none';
@@ -695,8 +699,8 @@ tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+bran
 layout.prepend(tree);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.portrait-empty img');if(img)img.src=safeUrl(scene);else document.querySelector('.portrait-placeholder').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
-let panel=document.querySelector('.story-panel');panel.classList.add('story-enter');
-let prose=panel.querySelector('.story');
+let activePanel=document.querySelector('.story-panel');activePanel.classList.add('story-enter');
+let prose=activePanel.querySelector('.story');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),nodes=[],n;
  while(n=walker.nextNode())nodes.push([n,n.textContent]);
