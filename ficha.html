@@ -800,7 +800,7 @@ center.querySelector('#openArtifact').style.display='none';
 center.querySelector('#history').textContent='✦　FICHA DE PERSONAJE　✦';
 center.querySelector('#history').onclick=showCharacterSheet;
 let panel=document.createElement('section');panel.className='story-panel';
-panel.innerHTML='<div class="story">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div>';
+panel.innerHTML='<div class="story" style="visibility:hidden">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div>';
 layout.append(panel);
 let area=document.querySelector('#choices');
 let tree=document.createElement('aside');tree.className='story-tree';tree.setAttribute('aria-label','Árbol narrativo');
@@ -836,8 +836,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const reveal=()=>rows.forEach(row=>row.forEach(el=>{el.style.opacity='1';el.style.filter='blur(0)'}));
  rows.forEach((row,i)=>timers.push(setTimeout(()=>{if(prose.isConnected)row.forEach(el=>{el.style.opacity='1';el.style.filter='blur(0)'})},i*170)));
  prose.onclick=()=>{timers.forEach(clearTimeout);reveal()};
-
 }
+prose.style.visibility='visible';
 
 function add(label,fn){let b=document.createElement('button');b.textContent=['Siguiente','Continuar','Finalizar'].includes(label)?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(['Siguiente','Continuar','Finalizar'].includes(label)){b.classList.add('story-next');b.setAttribute('aria-label',label);b.title=label}b.onclick=fn;area.append(b)}
 if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
