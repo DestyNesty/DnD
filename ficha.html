@@ -584,6 +584,14 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .tree-graph svg{width:100%;height:100%;max-height:none;overflow:hidden}
 .tree-node.future{fill:transparent;stroke:#c6a674;stroke-width:1.2}
 .tree-cursor{filter:drop-shadow(0 0 4px #e5bf78);pointer-events:none}
+
+/* Distance fog: crisp gold lines fade out before the next bend is visible. */
+.tree-edge,.tree-node{filter:none!important;opacity:1!important}
+.tree-edge{stroke:#c6a674;stroke-width:1.6}
+.tree-edge.discarded,.tree-node.discarded{opacity:.22!important}
+.tree-node.future{fill:#17171b;stroke:#c6a674;stroke-width:1.2}
+.tree-node.revealed{fill:#d9bd8c;stroke:#f2dfb6}
+.tree-cursor{fill:#f3d9a5;stroke:#fff1d2}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -700,47 +708,52 @@ return parts.length?parts:[original];
 let treeMotion=null,treeFrame=0;
 function makeNarrativeGraph(pages,choices,current){
  const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
- const colors=['#d9bd8c','#5599ff','#e9c74b','#e95d65'];let leaf=0,active=null;
- function node(x,y,color,state,id=null){let n={x,y,color,state,id,current:false};nodes.push(n);return n}
+ let active=null,leaf=0;
+ const gold='#d9bd8c',step=34;
+ function node(id,x,y,state){let n={id,x,y,state,color:gold,current:false};nodes.push(n);return n}
  function edge(a,b,state){edges.push({a,b,state})}
  function visit(i,depth,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
   let known=i===0||choices.some(c=>Number(c.to)===i),state=muted?'discarded':known?'revealed':'future';
   let q=pages[i],opts=(q.choices||[]).filter(o=>Number.isInteger(Number(o.next))&&pages[Number(o.next)]);
   let next=opts.length?opts.map(o=>Number(o.next)):(i<pages.length-1?[i+1]:[]);
-  let n=node(0,depth*44+18,colors[Math.min(depth,3)],state,i);
-  if(i===current&&!muted)active=n;
-  let children=next.map(dest=>visit(dest,depth+1,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i])).filter(Boolean);
-  if(children.length===4){
-   // A vertical selector: four points on one stem. The selected point stays lit.
-   n.x=children[0].x;
-   let last=n;
-   children.forEach((ch,j)=>{
-    let dot=node(n.x,n.y+14+j*12,colors[3],ch.state);
-    edge(last,dot,ch.state);last=dot;
-    // Keep the four possible continuations on the same axis.
-    let dx=n.x-ch.x,dy=dot.y+20-ch.y;
-    let descendants=new Set([ch]);let pending=[ch];
-    while(pending.length){let v=pending.pop();for(let e of edges)if(e.a===v&&!descendants.has(e.b)){descendants.add(e.b);pending.push(e.b)}}
-    descendants.forEach(v=>{v.x+=dx;v.y+=dy});edge(dot,ch,ch.state);
+  let n=node(i,0,18+depth*step,state);if(i===current&&!muted)active=n;
+  if(next.length===4){
+   // Four deities are four stops on one vertical line.
+   let x=leaf++*48;n.x=x;let last=n;
+   next.forEach((dest,j)=>{
+    let m=muted||(selected.has(i)&&selected.get(i)!==dest);
+    let st=m?'discarded':selected.get(i)===dest?'revealed':'future';
+    let d=node(dest,x,n.y+step*(j+1)*.52,st);edge(last,d,st);last=d;
+    if(dest===current&&!m)active=d;
    });
-  }else if(children.length){n.x=(children[0].x+children.at(-1).x)/2;children.forEach(ch=>edge(n,ch,ch.state))}
-  else n.x=leaf++*32;
+   // The story continues from the chosen deity, without four parallel stems.
+   let pick=selected.get(i);
+   if(pick!==undefined&&next.includes(pick)){
+    let after=pick+1;
+    if(pages[after]&&!trail.includes(after)){
+     let child=visit(after,depth+4,muted,[...trail,i,...next]);
+     if(child){let dx=x-child.x;shift(child,dx);edge(last,child,child.state)}
+    }
+   }
+  }else if(next.length){
+   let children=next.map(dest=>visit(dest,depth+1,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i])).filter(Boolean);
+   if(children.length){n.x=(children[0].x+children.at(-1).x)/2;children.forEach(ch=>edge(n,ch,ch.state))}
+  }else n.x=leaf++*48;
   return n;
  }
+ function shift(root,dx){let seen=new Set(),todo=[root];while(todo.length){let n=todo.pop();if(seen.has(n))continue;seen.add(n);n.x+=dx;for(let e of edges)if(e.a===n)todo.push(e.b)}}
  visit(0,0,false,[]);
  let min=Math.min(...nodes.map(n=>n.x)),max=Math.max(...nodes.map(n=>n.x));
- let scale=160/Math.max(160,max-min);
- nodes.forEach(n=>{n.x=100+(n.x-(min+max)/2)*scale;n.current=n===active});
+ let offset=100-(min+max)/2;nodes.forEach(n=>{n.x+=offset;n.current=n===active});
  return {nodes,edges,active:active||nodes[0]};
 }
 function animateNarrativeTree(tree,graph){
- const svg=tree.querySelector('.tree-graph svg'),world=svg.querySelector('.tree-world'),cursor=svg.querySelector('.tree-cursor'),target=graph.active;
+ const svg=tree.querySelector('.tree-graph svg'),cursor=svg.querySelector('.tree-cursor'),target=graph.active;
  if(!target)return;
  cancelAnimationFrame(treeFrame);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let start=treeMotion||{x:target.x,y:target.y,id:target.id},end={x:target.x,y:target.y,id:target.id};
- // Follow the connected edges rather than jumping across the diagram.
  let route=[start],at=graph.nodes.find(n=>n.id===start.id&&n.state!=='discarded');
  if(at&&at!==target){
   let queue=[[at,[]]],seen=new Set([at]),found=null;
@@ -749,8 +762,14 @@ function animateNarrativeTree(tree,graph){
  }
  if(route.length===1||route.at(-1)!==target)route.push(end);
  let lengths=[],total=0;for(let i=1;i<route.length;i++){let d=Math.hypot(route[i].x-route[i-1].x,route[i].y-route[i-1].y);lengths.push(d);total+=d}
- const duration=reduced?0:Math.min(1500,Math.max(450,total*9)),begin=performance.now();
- function paint(x,y){cursor.setAttribute('cx',x);cursor.setAttribute('cy',y);svg.setAttribute('viewBox',(x-62)+' '+(y-42)+' 124 170');treeMotion={x,y,id:target.id}}
+ const duration=reduced?0:Math.min(1400,Math.max(350,total*12)),begin=performance.now();
+ function paint(x,y){
+  cursor.setAttribute('cx',x);cursor.setAttribute('cy',y);
+  // A fixed camera, with only a short distance visible ahead of the cursor.
+  svg.setAttribute('viewBox',(x-62)+' '+(y-42)+' 124 170');
+  let mask=svg.querySelector('.visibility-gradient');if(mask){mask.setAttribute('x1',x);mask.setAttribute('x2',x);mask.setAttribute('y1',y+12);mask.setAttribute('y2',y+75)}
+  treeMotion={x,y,id:target.id};
+ }
  function frame(now){if(!tree.isConnected)return;let t=duration?Math.min(1,(now-begin)/duration):1;t=t*t*(3-2*t);let d=total*t,x=end.x,y=end.y;
  for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){let f=lengths[i]?Math.min(1,d/lengths[i]):1;x=route[i].x+(route[i+1].x-route[i].x)*f;y=route[i].y+(route[i+1].y-route[i].y)*f;break}d-=lengths[i]}
  paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);
@@ -787,7 +806,7 @@ let graph=makeNarrativeGraph(pages,storyChoices,page);
 let lines=graph.edges.map(e=>'<path d="M'+e.a.x+' '+e.a.y+' L'+e.b.x+' '+e.b.y+'" class="tree-edge '+e.state+'"/>').join('');
 let dots=graph.nodes.map(n=>'<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.current?5:3.5)+'" fill="'+n.color+'" class="tree-node '+n.state+'"/>').join('');
 let position=50+Math.max(-46,Math.min(46,honor*6));
-tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><div class="tree-scene">'+esc((p.title||'Escena').replace(/^Camino [12] · /,''))+'</div><div class="tree-graph"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de decisiones; las rutas futuras y descartadas permanecen difusas"><g class="tree-world">'+lines+dots+'</g><circle class="tree-cursor" r="6" fill="#f3d9a5" stroke="#fff1d2" stroke-width="1.5"/></svg></div><div class="tree-bottom"><div class="honor-meter" role="img" aria-label="'+(honor<0?'Honor negativo':honor>0?'Honor positivo':'Honor neutral')+'"><div class="honor-labels"><span>− Honor</span><span>+ Honor</span></div><div class="honor-track"><span class="honor-scale">⚖</span><span class="honor-point" style="left:'+position+'%"></span></div></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button></div>';
+tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><div class="tree-scene">'+esc((p.title||'Escena').replace(/^Camino [12] · /,''))+'</div><div class="tree-graph"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de decisiones; las rutas futuras y descartadas permanecen difusas"><defs><linearGradient id="tree-fade" class="visibility-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="75"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="tree-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000"><rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#tree-fade)"/></mask></defs><g class="tree-world" mask="url(#tree-mask)">'+lines+dots+'</g><circle class="tree-cursor" r="6" fill="#f3d9a5" stroke="#fff1d2" stroke-width="1.5"/></svg></div><div class="tree-bottom"><div class="honor-meter" role="img" aria-label="'+(honor<0?'Honor negativo':honor>0?'Honor positivo':'Honor neutral')+'"><div class="honor-labels"><span>− Honor</span><span>+ Honor</span></div><div class="honor-track"><span class="honor-scale">⚖</span><span class="honor-point" style="left:'+position+'%"></span></div></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button></div>';
 layout.prepend(tree);
 animateNarrativeTree(tree,graph);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
