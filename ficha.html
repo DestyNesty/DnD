@@ -721,7 +721,7 @@ function makeNarrativeGraph(pages,choices,current){
  const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
  const step=64,spacing=64,gold='#d9bd8c';let lane=0,active=null;
  const partsFor=i=>{let q=pages[i],parts=storyParts(q.text);if((q.choices||[]).length===4){let w=String(q.text||'').trim().split(/\s+/);if(w.length>40){let cut=Math.floor(w.length*.65);parts=[w.slice(0,cut).join(' '),w.slice(cut).join(' ')]}}return parts};
- const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);if(opts.length===2&&opts.includes(2)&&opts.includes(3))opts=[2,3];return opts.length?opts:(i<pages.length-1?[i+1]:[])};
+ const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);if(opts.length===2&&opts.includes(2)&&opts.includes(3))opts=[3,2];return opts.length?opts:(i<pages.length-1?[i+1]:[])};
  const visited=new Set();let at=0;
  while(pages[at]&&!visited.has(at)){visited.add(at);if(at===current)break;let next=nextFor(at);if(!next.length)break;at=selected.has(at)?selected.get(at):next.length===1?next[0]:-1}
  function node(id,fragment,x,y,muted){let state=muted?'discarded':visited.has(id)?'revealed':'future';let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&!muted)active=n;return n}
