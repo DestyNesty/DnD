@@ -350,6 +350,22 @@ body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem;line-height:1
 .status-chip:hover,.status-chip:focus-visible{border-color:#d9bd8c}
 .floating-tip{position:fixed;z-index:1000;max-width:min(310px,calc(100vw - 20px));padding:10px 12px;background:#211c1d;border:1px solid #a68a60;color:#e6d3b3;font:.8rem/1.45 Georgia,serif;box-shadow:0 6px 22px #000b;pointer-events:none}
 .floating-tip[hidden]{display:none}
+
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open)>.left-column{display:grid;grid-template-rows:minmax(0, .95fr) minmax(0, 1.55fr) minmax(0, .65fr)}
+ .sheet-layout:not(.mode-open)>.right-column{display:grid;grid-template-rows:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr)}
+ .sheet-layout:not(.mode-open) .left-column>.sheet-panel,
+ .sheet-layout:not(.mode-open) .right-column>.sheet-panel{min-height:0;justify-content:center;overflow:visible}
+ .sheet-layout:not(.mode-open) .left-column>.sheet-panel:nth-child(1){grid-row:1}
+ .sheet-layout:not(.mode-open) .left-column>.sheet-panel:nth-child(2){grid-row:3}
+ .sheet-layout:not(.mode-open) .left-column>.sheet-panel:nth-child(3){grid-row:2}
+ .sheet-layout:not(.mode-open) .right-column>.sheet-panel{grid-row:auto}
+}
+.left-column,.right-column{overflow:visible}
+.status-strip{gap:4px;margin-top:6px;padding-top:5px}
+.status-chip{padding:2px 5px}
+.effect-badge .tip{display:none!important}
+.trait-open .trait-tip{display:none!important}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
