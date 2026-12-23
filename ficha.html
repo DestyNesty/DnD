@@ -635,6 +635,7 @@ window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',
 document.querySelectorAll('.trait-open').forEach(b=>b.onclick=()=>enterMode(b.dataset.mode));document.querySelectorAll('.quality-card').forEach(b=>b.onclick=()=>enterMode('attributes'));document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');document.querySelector('#openInventory').onclick=()=>enterMode('inventory');document.querySelector('#openAttributes').onclick=()=>enterMode('attributes');document.querySelector('#closeDetail').onclick=()=>document.querySelector('.sheet-layout').classList.remove('mode-open');
 }
 bindSheet();
+if(new URLSearchParams(location.search).get('historia')==='1')document.querySelector('#history').click();
 if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.querySelectorAll('.effect-badge').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}
 
 let characterRef=character;
