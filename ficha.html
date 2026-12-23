@@ -596,6 +596,13 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .tree-edge{stroke-width:.85!important}
 .tree-node{stroke-width:.8!important}
 .tree-cursor{filter:drop-shadow(0 0 2px #e5bf78)}
+
+.reading-mode .story-actions{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.reading-mode .story-actions .story-next,.reading-mode .story-actions .decision-confirm{align-self:center;margin:0 auto}
+.reading-mode .decision-options{display:flex;flex-direction:column;align-items:center;width:100%;gap:3px}
+.reading-mode .story-actions .decision-option{display:block;max-width:100%;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;border:0!important;box-shadow:none;background:transparent;color:#d9bd8c;padding:5px 12px;font-size:clamp(.65rem,1vw,.78rem)}
+.reading-mode .story-actions .decision-option:hover,.reading-mode .story-actions .decision-option.selected{background:#493b2c;color:#ffe4ad;box-shadow:inset 0 0 0 1px #b89a65!important}
+.honor-labels{display:none}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -717,37 +724,35 @@ function makeNarrativeGraph(pages,choices,current){
  const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);return opts.length?opts:(i<pages.length-1?[i+1]:[])};
  const visited=new Set();let at=0;
  while(pages[at]&&!visited.has(at)){visited.add(at);if(at===current)break;let next=nextFor(at);if(!next.length)break;at=selected.has(at)?selected.get(at):next.length===1?next[0]:-1}
- function node(id,fragment,x,y,state){let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&state!=='discarded')active=n;return n}
- function edge(a,b,state){edges.push({a,b,state})}
+ function node(id,fragment,x,y,muted){let state=muted?'discarded':visited.has(id)?'revealed':'future';let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&!muted)active=n;return n}
+ function edge(a,b,muted){edges.push({a,b,state:muted?'discarded':b.state})}
  function visit(i,y,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
-  let state=muted?'discarded':visited.has(i)?'revealed':'future';
-  let own=[],first=node(i,0,0,y,state),last=first;own.push(first);
-  for(let k=1;k<partsFor(i).length;k++){let n=node(i,k,0,y+k*step,state);own.push(n);edge(last,n,state);last=n}
+  let own=[],first=node(i,0,0,y,muted),last=first;own.push(first);
+  for(let k=1;k<partsFor(i).length;k++){let n=node(i,k,0,y+k*step,muted);own.push(n);edge(last,n,muted);last=n}
   let next=nextFor(i),children=[],x;
   if(next.length===4){
    x=lane++*spacing;own.forEach(n=>n.x=x);
-   let spine=last,pick=selected.get(i),chosenNode=null;
-   // The selector is a preview until a choice is made. Once chosen, the
-   // route ends at that stop, never at the last unchosen deity.
+   let pick=selected.get(i),chosen=null,spine=last;
+   // Fixed positions, independent of which deity is chosen.
    for(let j=0;j<next.length;j++){
-    let dest=next[j],st=muted||(pick!==undefined&&pick!==dest)?'discarded':pick===dest?'revealed':'future';
-    let n=node(dest,0,x,spine.y+step*.65,st);
-    edge(spine,n,muted?'discarded':pick!==undefined?'revealed':'future');spine=n;
-    if(dest===pick){chosenNode=n;break}
+    let dest=next[j],m=muted||(pick!==undefined&&pick!==dest);
+    let n=node(dest,0,x,last.y+(j+1)*step*.65,m);
+    edge(spine,n,muted||(pick!==undefined&&pick!==dest&&pick<dest));
+    spine=n;if(dest===pick)chosen=n;
    }
-   if(chosenNode){
-    let tail=chosenNode,st=visited.has(pick)?'revealed':'future';
-    for(let k=1;k<partsFor(pick).length;k++){let n=node(pick,k,x,tail.y+step,st);edge(tail,n,st);tail=n}
-    let after=Math.max(...next)+1;
-    if(pages[after]&&!trail.includes(after)){
-     let child=visit(after,tail.y+step,muted,[...trail,i,...next]);
-     if(child){children.push(child);edge(tail,child.first,child.first.state)}
-    }
+   let tail=chosen||spine;
+   if(chosen){
+    for(let k=1;k<partsFor(pick).length;k++){let n=node(pick,k,x,spine.y+k*step,muted);edge(tail,n,muted);tail=n}
+   }
+   let after=Math.max(...next)+1;
+   if(pages[after]&&!trail.includes(after)){
+    let child=visit(after,spine.y+Math.max(1,chosen?partsFor(pick).length:1)*step,muted,[...trail,i,...next]);
+    if(child){children.push(child);edge(tail,child.first,muted)}
    }
    return {first,shift(dx){own.forEach(n=>n.x+=dx);let seen=new Set(),todo=[first];while(todo.length){let n=todo.pop();if(seen.has(n))continue;seen.add(n);if(!own.includes(n))n.x+=dx;for(let e of edges)if(e.a===n)todo.push(e.b)}}};
   }
-  for(let dest of next){let child=visit(dest,last.y+step,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i]);if(child){children.push(child);edge(last,child.first,child.first.state)}}
+  for(let dest of next){let m=muted||(selected.has(i)&&selected.get(i)!==dest);let child=visit(dest,last.y+step,m,[...trail,i]);if(child){children.push(child);edge(last,child.first,m)}}
   x=children.length?(children[0].first.x+children.at(-1).first.x)/2:lane++*spacing;
   own.forEach(n=>n.x=x);
   return {first,shift(dx){own.forEach(n=>n.x+=dx);children.forEach(ch=>ch.shift(dx))}};
@@ -808,7 +813,7 @@ let graph=makeNarrativeGraph(pages,storyChoices,page);
 let lines=graph.edges.map(e=>'<path d="M'+e.a.x+' '+e.a.y+' L'+e.b.x+' '+e.b.y+'" class="tree-edge '+e.state+'"/>').join('');
 let dots=graph.nodes.map(n=>'<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.current?3:2.2)+'" fill="'+n.color+'" class="tree-node '+n.state+'"/>').join('');
 let position=50+Math.max(-46,Math.min(46,honor*6));
-tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><div class="tree-scene">'+esc((p.title||'Escena').replace(/^Camino [12] · /,''))+'</div><div class="tree-graph"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de decisiones; las rutas futuras y descartadas permanecen difusas"><defs><linearGradient id="tree-fade" class="visibility-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="75"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="tree-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000"><rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#tree-fade)"/></mask></defs><g class="tree-world" mask="url(#tree-mask)">'+lines+dots+'</g><circle class="tree-cursor" r="3.8" fill="#f3d9a5" stroke="#fff1d2" stroke-width="0.9"/></svg></div><div class="tree-bottom"><div class="honor-meter" role="img" aria-label="'+(honor<0?'Honor negativo':honor>0?'Honor positivo':'Honor neutral')+'"><div class="honor-labels"><span>− Honor</span><span>+ Honor</span></div><div class="honor-track"><span class="honor-scale">⚖</span><span class="honor-point" style="left:'+position+'%"></span></div></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button></div>';
+tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><div class="tree-scene">'+esc((p.title||'Escena').replace(/^Camino [12] · /,''))+'</div><div class="tree-graph"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de decisiones; las rutas futuras y descartadas permanecen difusas"><defs><linearGradient id="tree-fade" class="visibility-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="75"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="tree-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000"><rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#tree-fade)"/></mask></defs><g class="tree-world" mask="url(#tree-mask)">'+lines+dots+'</g><circle class="tree-cursor" r="3.8" fill="#f3d9a5" stroke="#fff1d2" stroke-width="0.9"/></svg></div><div class="tree-bottom"><div class="honor-meter" role="img" aria-label="Medidor de honor"><div class="honor-track"><span class="honor-scale">⚖</span><span class="honor-point" style="left:'+position+'%"></span></div></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button></div>';
 layout.prepend(tree);
 animateNarrativeTree(tree,graph);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint')?.remove();let hint=document.createElement('span');hint.className='tree-hint';tree.append(hint);hint.textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint')?.remove();let hint=document.createElement('span');hint.className='tree-hint';tree.append(hint);hint.textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
@@ -816,12 +821,22 @@ let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=docume
 let activePanel=document.querySelector('.story-panel');activePanel.classList.add('story-enter');
 let prose=activePanel.querySelector('.story');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- let walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),nodes=[],n;
- while(n=walker.nextNode())nodes.push([n,n.textContent]);
- let total=nodes.reduce((s,x)=>s+x[1].length,0),start=performance.now(),duration=Math.min(1800,total*4),skip=false;
- nodes.forEach(([n])=>n.textContent='');
- function reveal(now){if(!prose.isConnected||skip)return;let count=Math.floor(total*Math.min(1,(now-start)/duration));for(let [n,t] of nodes){n.textContent=t.slice(0,Math.max(0,count));count-=t.length}if(now-start<duration)requestAnimationFrame(reveal)}
- requestAnimationFrame(reveal);prose.onclick=()=>{skip=true;nodes.forEach(([n,t])=>n.textContent=t)};
+ // Measure the rendered lines without changing the layout or the text.
+ const walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),runs=[];let n;
+ while(n=walker.nextNode()){
+  if(!n.textContent.trim())continue;
+  const text=n.textContent,frag=document.createDocumentFragment();
+  for(let i=0;i<text.length;i++){let span=document.createElement('span');span.textContent=text[i];frag.append(span);runs.push(span)}
+  n.replaceWith(frag);
+ }
+ const rows=[];let lastY=null;
+ for(const span of runs){let y=span.getBoundingClientRect().top;if(lastY===null||Math.abs(y-lastY)>2){rows.push([]);lastY=y}rows.at(-1).push(span)}
+ rows.forEach(row=>row.forEach(el=>{el.style.opacity='0';el.style.filter='blur(3px)';el.style.transition='opacity 280ms ease, filter 280ms ease'}));
+ let timers=[];
+ const reveal=()=>rows.forEach(row=>row.forEach(el=>{el.style.opacity='1';el.style.filter='blur(0)'}));
+ rows.forEach((row,i)=>timers.push(setTimeout(()=>{if(prose.isConnected)row.forEach(el=>{el.style.opacity='1';el.style.filter='blur(0)'})},i*170)));
+ prose.onclick=()=>{timers.forEach(clearTimeout);reveal()};
+
 }
 
 function add(label,fn){let b=document.createElement('button');b.textContent=['Siguiente','Continuar','Finalizar'].includes(label)?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(['Siguiente','Continuar','Finalizar'].includes(label)){b.classList.add('story-next');b.setAttribute('aria-label',label);b.title=label}b.onclick=fn;area.append(b)}
