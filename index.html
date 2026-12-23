@@ -116,6 +116,7 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 @media(prefers-reduced-motion:reduce){.story-enter .story{animation:none}}
 .story-panel .story-paragraph + .story-paragraph:before{content:'◇';display:block;text-align:center;text-indent:0;color:#a18457;font-size:.7em;margin:.3em 0}
 .story-tree .known{border-color:#d9bd8c;color:#ead9bb}.story-tree .fog{user-select:none}
+.story-tree ol ol{margin:2px 0 2px 8px;padding-left:4px}.story-tree li{position:relative}.story-tree li.fog{filter:blur(1.5px);opacity:.55}.story-tree li.known{color:#ead9bb;border-color:#d9bd8c}.story-tree li span{display:block}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -185,10 +186,17 @@ let area=document.querySelector('#choices');
 let layout=document.querySelector('.story-layout');
 let tree=document.createElement('aside');tree.className='story-tree';tree.setAttribute('aria-label','Árbol narrativo');
 let seen=new Set([0,...storyChoices.map(x=>x.to),page]);
-let nodes=pages.map((q,i)=>{let known=seen.has(i);return '<li class="'+(known?'known':'fog')+'">'+(known?esc((q.title||'Escena').replace(/^Camino [12] · /,'')):'◇ ···')+'</li>'}).join('');
 let honor=storyChoices.reduce((s,x)=>s+x.honor,0);
 let alignment=storyChoices.map(x=>x.alignment).filter(Boolean).at(-1)||'';
-tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+nodes+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><p class="tree-hint">Honor: '+(honor>0?'+':'')+honor+' · '+esc(alignment||'Senda por revelar')+'</p><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
+function branch(i,depth=0,visited=new Set()){
+ if(depth>pages.length||visited.has(i)||!pages[i])return '';
+ let q=pages[i],known=seen.has(i),title=known?esc((q.title||'Escena').replace(/^Camino [12] · /,'')):'◇ ···';
+ let next=(q.choices||[]).map(x=>Number(x.next)).filter(n=>Number.isInteger(n)&&n>=0&&n<pages.length);
+ if(!next.length&&i<pages.length-1)next=[i+1];
+ let v=new Set(visited);v.add(i);
+ return '<li class="'+(known?'known':'fog')+'"><span>'+title+'</span>'+(known&&next.length?'<ol>'+next.map(n=>branch(n,depth+1,v)).join('')+'</ol>':'')+'</li>';
+}
+tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+branch(0)+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><p class="tree-hint">Honor: '+(honor>0?'+':'')+honor+' · '+esc(alignment||'Senda por revelar')+'</p><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
 layout.prepend(tree);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.story-portrait img');if(img)img.src=safeUrl(scene);else document.querySelector('.story-portrait-inner').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
