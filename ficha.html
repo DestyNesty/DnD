@@ -708,40 +708,44 @@ return parts.length?parts:[original];
 let treeMotion=null,treeFrame=0;
 function makeNarrativeGraph(pages,choices,current){
  const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
- const step=36,spacing=42,gold='#d9bd8c';let active=null,leaf=0;
+ const step=34,spacing=42,gold='#d9bd8c';let lane=0,active=null;
  const partsFor=i=>{let q=pages[i],parts=storyParts(q.text);if((q.choices||[]).length===4){let w=String(q.text||'').trim().split(/\s+/);if(w.length>40){let cut=Math.floor(w.length*.65);parts=[w.slice(0,cut).join(' '),w.slice(cut).join(' ')]}}return parts};
- function node(id,fragment,y,state){let n={id,fragment,x:0,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&state!=='discarded')active=n;return n}
+ const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);return opts.length?opts:(i<pages.length-1?[i+1]:[])};
+ const visited=new Set();let at=0;
+ while(pages[at]&&!visited.has(at)){visited.add(at);if(at===current)break;let next=nextFor(at);if(!next.length)break;at=selected.has(at)?selected.get(at):next.length===1?next[0]:-1}
+ function node(id,fragment,x,y,state){let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&state!=='discarded')active=n;return n}
  function edge(a,b,state){edges.push({a,b,state})}
  function visit(i,y,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
-  let q=pages[i],known=i===0||choices.some(c=>Number(c.to)===i),state=muted?'discarded':known?'revealed':'future';
-  let first=node(i,0,y,state),last=first,parts=partsFor(i);
-  for(let k=1;k<parts.length;k++){let n=node(i,k,y+k*step,state);edge(last,n,state);last=n}
-  let opts=(q.choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);
-  let next=opts.length?opts:(i<pages.length-1?[i+1]:[]);
-  let descendants=[];
+  let state=muted?'discarded':visited.has(i)?'revealed':'future';
+  let own=[],first=node(i,0,0,y,state),last=first;own.push(first);
+  for(let k=1;k<partsFor(i).length;k++){let n=node(i,k,0,y+k*step,state);own.push(n);edge(last,n,state);last=n}
+  let next=nextFor(i),children=[],x;
   if(next.length===4){
-   // A four-way decision is a vertical selector, followed by the shared continuation.
-   let x=leaf++*spacing,base=last.y,choice=selected.get(i);
-   for(let j=0;j<next.length;j++){
-    let dest=next[j],st=muted||(choice!==undefined&&choice!==dest)?'discarded':choice===dest?'revealed':'future';
-    let d=node(dest,0,base+step*(j+1)*.65,st);d.x=x;
-    // The spine is structural; each option is a separate stop, not a branch.
-    edge(last,d,st);last=d;
+   x=lane++*spacing;own.forEach(n=>n.x=x);
+   let spine=last,pick=selected.get(i),chosenNode=null;
+   next.forEach((dest,j)=>{
+    let st=muted||(pick!==undefined&&pick!==dest)?'discarded':pick===dest?'revealed':'future';
+    let n=node(dest,0,x,last.y+(j+1)*step*.55,st);
+    edge(spine,n,muted?'discarded':pick!==undefined?'revealed':'future');spine=n;
+    if(dest===pick)chosenNode=n;
+   });
+   if(chosenNode){
+    // Text fragments of the chosen deity continue below the selector.
+    let tail=spine,st=visited.has(pick)?'revealed':'future';
+    for(let k=1;k<partsFor(pick).length;k++){let n=node(pick,k,x,tail.y+step,st);edge(tail,n,st);tail=n}
+    let after=Math.max(...next)+1;
+    if(pages[after]&&!trail.includes(after)){
+     let child=visit(after,tail.y+step,muted,[...trail,i,...next]);
+     if(child){children.push(child);edge(tail,child.first,child.first.state)}
+    }
    }
-   let pick=selected.get(i),after=Math.max(...next)+1;
-   if(pick!==undefined&&pages[after]&&!trail.includes(after)){
-    let child=visit(after,last.y+step,muted,[...trail,i,...next]);
-    if(child){let dx=x-child.first.x;child.shift(dx);edge(last,child.first,child.first.state);descendants.push(child)}
-   }
-   let group=[first];for(let e of edges){if(e.a===first||group.includes(e.a)){if(!group.includes(e.b))group.push(e.b)}}
-   group.forEach(n=>{if(n.x===0)n.x=x});
-   return {first,shift(dx){group.forEach(n=>n.x+=dx)}};
+   return {first,shift(dx){own.forEach(n=>n.x+=dx);let seen=new Set(),todo=[first];while(todo.length){let n=todo.pop();if(seen.has(n))continue;seen.add(n);if(!own.includes(n))n.x+=dx;for(let e of edges)if(e.a===n)todo.push(e.b)}}};
   }
-  for(let dest of next){let child=visit(dest,last.y+step,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i]);if(child){descendants.push(child);edge(last,child.first,child.first.state)}}
-  let x=descendants.length?(descendants[0].first.x+descendants.at(-1).first.x)/2:leaf++*spacing;
-  let own=nodes.filter(n=>n.id===i&&n.y>=y&&n.y<=last.y);own.forEach(n=>n.x=x);
-  return {first,shift(dx){own.forEach(n=>n.x+=dx);descendants.forEach(d=>d.shift(dx))}};
+  for(let dest of next){let child=visit(dest,last.y+step,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i]);if(child){children.push(child);edge(last,child.first,child.first.state)}}
+  x=children.length?(children[0].first.x+children.at(-1).first.x)/2:lane++*spacing;
+  own.forEach(n=>n.x=x);
+  return {first,shift(dx){own.forEach(n=>n.x+=dx);children.forEach(ch=>ch.shift(dx))}};
  }
  visit(0,18,false,[]);
  let min=Math.min(...nodes.map(n=>n.x)),max=Math.max(...nodes.map(n=>n.x));
@@ -756,7 +760,7 @@ function animateNarrativeTree(tree,graph){
  let start=treeMotion||{x:target.x,y:target.y,id:target.id,fragment:target.fragment||0};
  let at=graph.nodes.find(n=>n.id===start.id&&(n.fragment||0)===(start.fragment||0)&&n.state!=='discarded');
  let route=[{x:start.x,y:start.y}],queue=at?[[at,[]]]:[],seen=new Set(at?[at]:[]),found=null;
- while(queue.length){let [n,path]=queue.shift();if(n===target){found=path;break}for(let e of graph.edges){if(e.a===n&&!seen.has(e.b)&&e.b.state!=='discarded'){seen.add(e.b);queue.push([e.b,[...path,e.b]])}}}
+ while(queue.length){let [n,path]=queue.shift();if(n===target){found=path;break}for(let e of graph.edges){if(e.a===n&&!seen.has(e.b)){seen.add(e.b);queue.push([e.b,[...path,e.b]])}}}
  if(found)route.push(...found);else route.push(target);
  if(route.length===1)route.push(target);
  let lengths=[],total=0;for(let i=1;i<route.length;i++){let d=Math.hypot(route[i].x-route[i-1].x,route[i].y-route[i-1].y);lengths.push(d);total+=d}
