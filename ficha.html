@@ -554,7 +554,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
-let character=null;let page=0;
+let character=null;let page=0;let showCharacterSheet=()=>{};
 const safeUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 const app=document.querySelector('#app');const token=new URLSearchParams(location.search).get('p');
 const attrs=['Fuerza','Persuasión','Intimidación','Sigilo','Maniobra','Espectáculo','Memoria','Percepción','Salvación'];
@@ -585,7 +585,7 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
 try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};app.innerHTML=sheet(character);
-function showCharacterSheet(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet()}
+showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet()};
 document.querySelector('#history').onclick=()=>{page=0;storyPart=0;storyChoices=[];testTrail=[0];showStory(false)};
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
 const pathChoice=character.pathChoice||'2.2';const divinity=character.divinity||'Jesucristo';
