@@ -90,6 +90,14 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 .story-panel .story-paragraph:last-child{margin-bottom:0}
 .story-panel .story-first{text-indent:0}
 .story-panel .story-first:first-letter{float:left;font-size:2.8em;line-height:.85;color:#d9bd8c;margin:.08em .12em 0 0;font-weight:bold}
+
+/* Keep choices and confirmation visible at the end of each branch. */
+.story-panel .story{flex:1 1 0;min-height:0;overflow-y:auto}
+.story-panel .story-actions{flex:0 0 auto;min-height:0}
+.story-panel .decision-area{max-height:58%;overflow-y:auto;align-items:stretch}
+.story-panel .decision-options{overflow:visible;flex:none}
+.story-panel .decision-option,.story-panel .decision-confirm{flex:none;white-space:normal}
+.story-panel .decision-confirm{position:sticky;bottom:0}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
