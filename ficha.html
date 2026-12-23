@@ -712,7 +712,7 @@ return parts.length?parts:[original];
 let treeMotion=null,treeFrame=0;
 function makeNarrativeGraph(pages,choices,current){
  const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
- const step=48,spacing=52,gold='#d9bd8c';let lane=0,active=null;
+ const step=64,spacing=64,gold='#d9bd8c';let lane=0,active=null;
  const partsFor=i=>{let q=pages[i],parts=storyParts(q.text);if((q.choices||[]).length===4){let w=String(q.text||'').trim().split(/\s+/);if(w.length>40){let cut=Math.floor(w.length*.65);parts=[w.slice(0,cut).join(' '),w.slice(cut).join(' ')]}}return parts};
  const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);return opts.length?opts:(i<pages.length-1?[i+1]:[])};
  const visited=new Set();let at=0;
@@ -728,15 +728,16 @@ function makeNarrativeGraph(pages,choices,current){
   if(next.length===4){
    x=lane++*spacing;own.forEach(n=>n.x=x);
    let spine=last,pick=selected.get(i),chosenNode=null;
-   next.forEach((dest,j)=>{
-    let st=muted||(pick!==undefined&&pick!==dest)?'discarded':pick===dest?'revealed':'future';
-    let n=node(dest,0,x,last.y+(j+1)*step*.55,st);
+   // The selector is a preview until a choice is made. Once chosen, the
+   // route ends at that stop, never at the last unchosen deity.
+   for(let j=0;j<next.length;j++){
+    let dest=next[j],st=muted||(pick!==undefined&&pick!==dest)?'discarded':pick===dest?'revealed':'future';
+    let n=node(dest,0,x,spine.y+step*.65,st);
     edge(spine,n,muted?'discarded':pick!==undefined?'revealed':'future');spine=n;
-    if(dest===pick)chosenNode=n;
-   });
+    if(dest===pick){chosenNode=n;break}
+   }
    if(chosenNode){
-    // Text fragments of the chosen deity continue below the selector.
-    let tail=spine,st=visited.has(pick)?'revealed':'future';
+    let tail=chosenNode,st=visited.has(pick)?'revealed':'future';
     for(let k=1;k<partsFor(pick).length;k++){let n=node(pick,k,x,tail.y+step,st);edge(tail,n,st);tail=n}
     let after=Math.max(...next)+1;
     if(pages[after]&&!trail.includes(after)){
