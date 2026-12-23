@@ -564,6 +564,21 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 .reading-mode .sound-toggle{background:#292322;color:#d9bd8c;border:1px solid #806b4c;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}
 .reading-mode .story-actions:has(.story-next){justify-content:center;align-items:center}
+
+.story-tree{display:flex;flex-direction:column;gap:8px;min-height:0}
+.tree-scene{font-size:.85rem;color:#e3cda9;text-align:center}
+.tree-graph{flex:1;min-height:100px;overflow:auto;display:flex;justify-content:center;align-items:flex-start}
+.tree-graph svg{width:100%;height:auto;max-height:100%;overflow:visible}
+.tree-edge{fill:none;stroke:#c6a674;stroke-width:2.5;stroke-linecap:round}
+.tree-edge.future,.tree-node.future{opacity:.22;filter:blur(2px)}
+.tree-edge.discarded,.tree-node.discarded{opacity:.12;filter:blur(3px)}
+.tree-node.revealed{stroke:#f2dfb6;stroke-width:1}
+.tree-bottom{margin-top:auto}
+.tree-bottom .honor-meter{margin:0 0 12px}
+.honor-track{height:20px;position:relative;margin:4px 8px 0}
+.honor-track:before{content:"";position:absolute;top:10px;left:0;right:0;height:1px;background:#b99b6b}
+.honor-scale{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:15px;color:#d9bd8c;background:#1a1b20;line-height:20px}
+.honor-point{position:absolute;top:6px;width:9px;height:9px;border-radius:50%;background:#e8c98f;border:1px solid #fff0c8;transform:translateX(-50%);box-shadow:0 0 6px #d5aa64;transition:left .35s ease}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -700,15 +715,26 @@ let tree=document.createElement('aside');tree.className='story-tree';tree.setAtt
 let seen=new Set([0,...storyChoices.map(x=>x.to),page]);
 let honor=storyChoices.reduce((s,x)=>s+x.honor,0);
 let alignment=storyChoices.map(x=>x.alignment).filter(Boolean).at(-1)||'';
-function branch(i,depth=0,visited=new Set()){
- if(depth>pages.length||visited.has(i)||!pages[i])return '';
- let q=pages[i],known=seen.has(i),title=known?esc((q.title||'Escena').replace(/^Camino [12] · /,'')):'◇ ···';
- let next=(q.choices||[]).map(x=>Number(x.next)).filter(n=>Number.isInteger(n)&&n>=0&&n<pages.length);
+
+let chosen=new Map(storyChoices.map(x=>[Number(x.from),Number(x.to)]));
+let nodes=[],edges=[],cursor=0,maxDepth=0;
+function walk(i,depth,parent,muted=false,visited=new Set()){
+ if(!pages[i]||visited.has(i)||depth>pages.length)return null;
+ let q=pages[i],next=(q.choices||[]).map(x=>Number(x.next)).filter(n=>Number.isInteger(n)&&n>=0&&n<pages.length);
  if(!next.length&&i<pages.length-1)next=[i+1];
  let v=new Set(visited);v.add(i);
- return '<li class="'+(known?'known':'fog')+'"><span>'+title+'</span>'+(known&&next.length?'<ol>'+next.map(n=>branch(n,depth+1,v)).join('')+'</ol>':'')+'</li>';
+ let n={i,depth,known:seen.has(i),muted,children:[],x:0,y:0};nodes.push(n);maxDepth=Math.max(maxDepth,depth);
+ for(let j of next){let m=walk(j,depth+1,n,muted||(chosen.has(i)&&chosen.get(i)!==j),v);if(m){n.children.push(m);edges.push([n,m])}}
+ if(n.children.length)n.x=(n.children[0].x+n.children.at(-1).x)/2;else n.x=cursor++;
+ return n;
 }
-tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+branch(0)+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><div class="honor-meter" role="img" aria-label="'+(honor<0?'Honor negativo':honor>0?'Honor positivo':'Honor neutral')+'"><div class="honor-labels"><span>− Honor</span><span>+ Honor</span></div><svg viewBox="0 0 160 55" aria-hidden="true"><path d="M80 12 L80 47 M65 48 H95" stroke="#b99b6b" stroke-width="2.5" fill="none"/><g transform="rotate('+Math.max(-25,Math.min(25,-honor*5))+' 80 13)"><path d="M27 13 H133 M35 13 L22 34 H48 Z M125 13 L112 34 H138 Z" stroke="#d6b77e" stroke-width="2" fill="#a1845733"/><circle cx="80" cy="13" r="4" fill="#d6b77e"/></g></svg></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
+walk(0,0,null);
+let width=Math.max(2,cursor),step=180/(width-1),height=Math.max(100,30+maxDepth*42);
+for(let n of nodes){n.x=10+n.x*step;n.y=15+n.depth*42}
+let lines=edges.map(([a,b])=>'<path d="M'+a.x+' '+a.y+' C'+a.x+' '+(a.y+21)+' '+b.x+' '+(b.y-21)+' '+b.x+' '+b.y+'" class="tree-edge '+(b.muted?'discarded':b.known?'revealed':'future')+'"/>').join('');
+let dots=nodes.map(n=>{let title=n.known?esc((pages[n.i].title||'Escena').replace(/^Camino [12] · /,'')):'Destino oculto';let color=n.i===0?'#d9bd8c':n.depth===1?'#5599ff':(pages[n.i].choices||[]).length===4?'#e95d65':n.depth===2?'#e9c74b':'#e95d65';return '<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.i===page&&!n.muted?6:4.5)+'" fill="'+color+'" class="tree-node '+(n.muted?'discarded':n.known?'revealed':'future')+'"><title>'+title+'</title></circle>'}).join('');
+let position=50+Math.max(-46,Math.min(46,honor*6));
+tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><div class="tree-scene">'+esc((p.title||'Escena').replace(/^Camino [12] · /,''))+'</div><div class="tree-graph"><svg viewBox="0 0 200 '+height+'" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Árbol de decisiones; las rutas futuras y descartadas permanecen difusas">'+lines+dots+'</svg></div><div class="tree-bottom"><div class="honor-meter" role="img" aria-label="'+(honor<0?'Honor negativo':honor>0?'Honor positivo':'Honor neutral')+'"><div class="honor-labels"><span>− Honor</span><span>+ Honor</span></div><div class="honor-track"><span class="honor-scale">⚖</span><span class="honor-point" style="left:'+position+'%"></span></div></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button></div>';
 layout.prepend(tree);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.portrait-empty img');if(img)img.src=safeUrl(scene);else document.querySelector('.portrait-placeholder').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
