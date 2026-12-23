@@ -103,6 +103,17 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 .story-panel .story{padding-top:24px}
 .story-panel .story-actions:has(.story-next){justify-content:center;border-top:0}
 .story-panel .story-next{font-size:1.6rem;line-height:1;padding:2px 12px;border:0;background:transparent;color:#d9bd8c;letter-spacing:0}
+
+.story-layout{max-width:1120px;grid-template-columns:minmax(150px,.48fr) repeat(2,minmax(0,1fr));align-items:start}
+.story-tree{border:1px solid #67563f;background:#17171b;padding:14px;color:#d9bd8c;max-height:620px;overflow:auto}
+.tree-title{text-align:center;font-size:.8rem;letter-spacing:.08em}.story-tree ol{list-style:none;padding:0;margin:14px 0}.story-tree li{border-left:1px solid #806b4c;padding:5px 8px;font-size:.75rem}.story-tree .fog{color:#777;filter:blur(1px)}.tree-hint{font-size:.72rem;color:#a89a83}.sound-toggle{font-size:.7rem;padding:5px}
+.story-term{color:#e5c28a;font-style:normal;text-shadow:0 0 8px #a77a4655}
+.story-enter .story{animation:story-reveal .35s ease-out}
+@keyframes story-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.decision-option[data-identity="0"]{border-left:3px solid #a68b60}.decision-option[data-identity="1"]{border-left:3px solid #8e789e}.decision-option[data-identity="2"]{border-left:3px solid #688b8a}.decision-option[data-identity="3"]{border-left:3px solid #a27a62}
+@media(max-width:850px){.story-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.story-tree{grid-column:1/-1;max-height:130px}}
+@media(max-width:700px){.story-layout{grid-template-columns:1fr}.story-tree{grid-column:auto;max-height:110px}}
+@media(prefers-reduced-motion:reduce){.story-enter .story{animation:none}}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -141,8 +152,9 @@ return '<div class="sheet">'+
 '<section class="sheet-panel"><h2 class="sheet-title">Reliquia</h2><div class="artifact"><h3>𖡄 Pluma de la Alcurnia</h3><p><i>Levantador · Sub DPS · Baja vida</i></p><p>Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.</p><p><b>Poder:</b> La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p><p><b>Acción:</b> A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p><p><b>Maldición de la alcurnia.</b> Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p><p class="muted">Los efectos aparentemente permanentes de los objetos legendarios, como la ceguera, son psicológicos y podrían revertirse en algún momento de reconciliación con el objeto.</p></div></section>'+
 '<details class="sheet-panel"><summary>♧　Inventario</summary><p class="empty-inventory">No hay objetos en el inventario.</p></details><div class="sheet-foot">✦ CRÓNICAS · D&D ✦</div></div>'}
 function showSheet(){location.href='ficha.html?p='+encodeURIComponent(token)}
-function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')}
+function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
 let storyPart=0;
+let storyChoices=[];let audioPlayer=null;let soundOn=false;
 // Modo de prueba: las decisiones solo viven en esta sesión de la página.
 const STORY_TEST=true;
 let testTrail=[0];
@@ -168,14 +180,24 @@ app.innerHTML='<div class="story-shell"><button class="story-close" aria-label="
 document.querySelector('.story-close').onclick=back;
 let close=document.querySelector('.story-close');document.querySelector('.story-panel').append(close);
 let area=document.querySelector('#choices');
+let layout=document.querySelector('.story-layout');
+let tree=document.createElement('aside');tree.className='story-tree';tree.setAttribute('aria-label','Árbol narrativo');
+let seen=new Set([0,...storyChoices.map(x=>x.to),page]);
+let nodes=pages.map((q,i)=>{let known=seen.has(i);return '<li class="'+(known?'known':'fog')+'">'+(known?esc((q.title||'Escena').replace(/^Camino [12] · /,'')):'◇ ···')+'</li>'}).join('');
+tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+nodes+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
+layout.prepend(tree);
+tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
+let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.story-portrait img');if(img)img.src=safeUrl(scene);else document.querySelector('.story-portrait-inner').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
+let panel=document.querySelector('.story-panel');panel.classList.add('story-enter');
+
 function add(label,fn){let b=document.createElement('button');b.textContent=label==='Siguiente'?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(label==='Siguiente'){b.classList.add('story-next');b.setAttribute('aria-label','Siguiente');b.title='Siguiente'}b.onclick=fn;area.append(b)}
 if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
 if(readOnly){let trail=JSON.parse(localStorage.getItem('dnd-trail-'+token)||'[0]');let pos=trail.indexOf(page);if(pos>0)add('Anterior',()=>{page=trail[pos-1];storyPart=0;showStory(true)});if(pos>=0&&pos<trail.length-1)add('Siguiente',()=>{page=trail[pos+1];storyPart=0;showStory(true)});void 0}
-else{let choices=p.choices||[];let decision=choices.length>1;if(decision){area.classList.add('decision-area');let selected=null;let heading=document.createElement('div');heading.className='decision-heading';heading.textContent='';let options=document.createElement('div');options.className='decision-options';area.append(options);let confirm=document.createElement('button');confirm.className='decision-confirm';confirm.textContent='Confirmar decisión';confirm.disabled=true;choices.forEach((c,i)=>{let b=document.createElement('button');b.className='decision-option';b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});confirm.onclick=()=>{if(selected)advance(selected.next)};area.append(confirm)}else if(choices.length)add('Continuar',()=>advance(choices[0].next));else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1))}
+else{let choices=p.choices||[];let decision=choices.length>1;if(decision){area.classList.add('decision-area');let selected=null;let heading=document.createElement('div');heading.className='decision-heading';heading.textContent='';let options=document.createElement('div');options.className='decision-options';area.append(options);let confirm=document.createElement('button');confirm.className='decision-confirm';confirm.textContent='Confirmar decisión';confirm.disabled=true;choices.forEach((c,i)=>{let b=document.createElement('button');b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});confirm.onclick=()=>{if(selected){storyChoices.push({from:page,to:Number(selected.next),label:selected.label});advance(selected.next)}};area.append(confirm)}else if(choices.length)add('Continuar',()=>advance(choices[0].next));else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1))}
 }
 function advance(next){
 let pages=character.story||[];let n=Number(next);if(!Number.isInteger(n)||n<0)n=page+1;
-if(n>=pages.length){if(!STORY_TEST)localStorage.setItem('dnd-done-'+token,'1');page=0;storyPart=0;testTrail=[0];showSheet();return}
+if(n>=pages.length){if(!STORY_TEST)localStorage.setItem('dnd-done-'+token,'1');page=0;storyPart=0;testTrail=[0];storyChoices=[];showSheet();return}
 if(STORY_TEST){testTrail.push(n)}else{let trail=JSON.parse(localStorage.getItem('dnd-trail-'+token)||'[0]');let pos=trail.indexOf(page);trail=pos>=0?trail.slice(0,pos+1):[0];trail.push(n);localStorage.setItem('dnd-trail-'+token,JSON.stringify(trail));localStorage.setItem('dnd-page-'+token,String(n))}
 page=n;storyPart=0;showStory(false)
 }
