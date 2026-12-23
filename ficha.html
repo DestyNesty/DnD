@@ -603,6 +603,12 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .reading-mode .story-actions .decision-option{display:block;max-width:100%;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;border:0!important;box-shadow:none;background:transparent;color:#d9bd8c;padding:5px 12px;font-size:clamp(.65rem,1vw,.78rem)}
 .reading-mode .story-actions .decision-option:hover,.reading-mode .story-actions .decision-option.selected{background:#493b2c;color:#ffe4ad;box-shadow:inset 0 0 0 1px #b89a65!important}
 .honor-labels{display:none}
+
+/* Narrative controls */
+.reading-mode .story-tree .sound-toggle{display:block;align-self:center;margin:8px auto 0;text-align:center}
+.reading-mode .story-actions .decision-option,.reading-mode .story-actions .decision-option:hover{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:#d9bd8c;transition:background .18s,border-color .18s,box-shadow .18s}
+.reading-mode .story-actions .decision-option.selected,.reading-mode .story-actions .decision-option[aria-pressed="true"]{background:linear-gradient(110deg,rgba(109,79,43,.34),rgba(35,30,26,.94))!important;border:1px solid #947346!important;box-shadow:inset 0 0 12px rgba(195,155,93,.10),0 0 7px rgba(195,155,93,.12)!important;color:#ead4ae}
+.reading-mode .story-actions .decision-option:focus-visible{outline:1px solid #d9bd8c;outline-offset:2px}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
