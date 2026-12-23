@@ -300,7 +300,7 @@ body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem;line-height:1
 /* Equilibrio de columnas y márgenes de escritorio */
 @media(min-width:1051px){
  main{padding-left:clamp(38px,5vw,90px);padding-right:clamp(38px,5vw,90px)}
- .sheet-layout:not(.mode-open){gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr);height:clamp(530px,calc(100vh - 150px),760px);align-items:stretch}
+ .sheet-layout:not(.mode-open){gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr);height:clamp(530px,calc(100vh - 150px),760px);align-items:stretch}
  .sheet-layout:not(.mode-open)>.column{height:100%;min-height:0;gap:8px}
  .sheet-layout:not(.mode-open) .left-column>.sheet-panel,
  .sheet-layout:not(.mode-open) .right-column>.sheet-panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
