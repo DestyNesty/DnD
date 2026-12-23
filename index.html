@@ -55,6 +55,22 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 .story-panel{overflow-y:auto;justify-self:stretch}
 .story-panel .story{flex:1 0 auto}
 @media(max-width:700px){.story-layout{grid-template-columns:1fr;max-width:480px}.story-portrait,.story-panel{aspect-ratio:3/4}.story-portrait img{max-height:100%}}
+
+/* Compact, responsive story spread */
+.story-layout{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 auto;align-items:start}
+.story-portrait,.story-panel{aspect-ratio:3/4;min-height:0;min-width:0;width:100%;box-sizing:border-box;overflow:hidden}
+.story-portrait-inner{min-height:0;height:100%;width:100%;max-height:none;aspect-ratio:auto}
+.story-portrait img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.story-panel{padding:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.story-panel .story{flex:1 1 0;min-height:0;overflow-y:auto;font-size:.83rem;line-height:1.5}
+.story-panel h2{font-size:1.25rem;padding-bottom:6px;flex-shrink:0}
+.story-page,.story-actions{flex-shrink:0}
+.story-actions{padding-top:6px;gap:5px}
+.story-actions button{font-size:.78rem;padding:6px 9px}
+.decision-options{gap:4px;overflow-y:auto;min-height:0}
+.decision-area{max-height:48%;overflow-y:auto}
+.story-heading{padding:4px 0 14px}
+@media(max-width:700px){.story-layout{grid-template-columns:1fr;max-width:360px}.story-portrait,.story-panel{aspect-ratio:3/4}.story-panel{padding:14px}}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
