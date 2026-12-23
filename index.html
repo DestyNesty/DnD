@@ -114,6 +114,8 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 @media(max-width:850px){.story-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.story-tree{grid-column:1/-1;max-height:130px}}
 @media(max-width:700px){.story-layout{grid-template-columns:1fr}.story-tree{grid-column:auto;max-height:110px}}
 @media(prefers-reduced-motion:reduce){.story-enter .story{animation:none}}
+.story-panel .story-paragraph + .story-paragraph:before{content:'◇';display:block;text-align:center;text-indent:0;color:#a18457;font-size:.7em;margin:.3em 0}
+.story-tree .known{border-color:#d9bd8c;color:#ead9bb}.story-tree .fog{user-select:none}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -184,16 +186,27 @@ let layout=document.querySelector('.story-layout');
 let tree=document.createElement('aside');tree.className='story-tree';tree.setAttribute('aria-label','Árbol narrativo');
 let seen=new Set([0,...storyChoices.map(x=>x.to),page]);
 let nodes=pages.map((q,i)=>{let known=seen.has(i);return '<li class="'+(known?'known':'fog')+'">'+(known?esc((q.title||'Escena').replace(/^Camino [12] · /,'')):'◇ ···')+'</li>'}).join('');
-tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+nodes+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
+let honor=storyChoices.reduce((s,x)=>s+x.honor,0);
+let alignment=storyChoices.map(x=>x.alignment).filter(Boolean).at(-1)||'';
+tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+nodes+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><p class="tree-hint">Honor: '+(honor>0?'+':'')+honor+' · '+esc(alignment||'Senda por revelar')+'</p><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
 layout.prepend(tree);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.story-portrait img');if(img)img.src=safeUrl(scene);else document.querySelector('.story-portrait-inner').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
 let panel=document.querySelector('.story-panel');panel.classList.add('story-enter');
+let prose=panel.querySelector('.story');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),nodes=[],n;
+ while(n=walker.nextNode())nodes.push([n,n.textContent]);
+ let total=nodes.reduce((s,x)=>s+x[1].length,0),start=performance.now(),duration=Math.min(1800,total*4),skip=false;
+ nodes.forEach(([n])=>n.textContent='');
+ function reveal(now){if(!prose.isConnected||skip)return;let count=Math.floor(total*Math.min(1,(now-start)/duration));for(let [n,t] of nodes){n.textContent=t.slice(0,Math.max(0,count));count-=t.length}if(now-start<duration)requestAnimationFrame(reveal)}
+ requestAnimationFrame(reveal);prose.onclick=()=>{skip=true;nodes.forEach(([n,t])=>n.textContent=t)};
+}
 
 function add(label,fn){let b=document.createElement('button');b.textContent=label==='Siguiente'?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(label==='Siguiente'){b.classList.add('story-next');b.setAttribute('aria-label','Siguiente');b.title='Siguiente'}b.onclick=fn;area.append(b)}
 if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
 if(readOnly){let trail=JSON.parse(localStorage.getItem('dnd-trail-'+token)||'[0]');let pos=trail.indexOf(page);if(pos>0)add('Anterior',()=>{page=trail[pos-1];storyPart=0;showStory(true)});if(pos>=0&&pos<trail.length-1)add('Siguiente',()=>{page=trail[pos+1];storyPart=0;showStory(true)});void 0}
-else{let choices=p.choices||[];let decision=choices.length>1;if(decision){area.classList.add('decision-area');let selected=null;let heading=document.createElement('div');heading.className='decision-heading';heading.textContent='';let options=document.createElement('div');options.className='decision-options';area.append(options);let confirm=document.createElement('button');confirm.className='decision-confirm';confirm.textContent='Confirmar decisión';confirm.disabled=true;choices.forEach((c,i)=>{let b=document.createElement('button');b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});confirm.onclick=()=>{if(selected){storyChoices.push({from:page,to:Number(selected.next),label:selected.label});advance(selected.next)}};area.append(confirm)}else if(choices.length)add('Continuar',()=>advance(choices[0].next));else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1))}
+else{let choices=p.choices||[];let decision=choices.length>1;if(decision){area.classList.add('decision-area');let selected=null;let heading=document.createElement('div');heading.className='decision-heading';heading.textContent='';let options=document.createElement('div');options.className='decision-options';area.append(options);let confirm=document.createElement('button');confirm.className='decision-confirm';confirm.textContent='Confirmar decisión';confirm.disabled=true;choices.forEach((c,i)=>{let b=document.createElement('button');b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});confirm.onclick=()=>{if(selected){storyChoices.push({from:page,to:Number(selected.next),label:selected.label,honor:Number(selected.honor||0),alignment:selected.alignment||''});advance(selected.next)}};area.append(confirm)}else if(choices.length)add('Continuar',()=>advance(choices[0].next));else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1))}
 }
 function advance(next){
 let pages=character.story||[];let n=Number(next);if(!Number.isInteger(n)||n<0)n=page+1;
