@@ -164,6 +164,21 @@ main{padding:38px 32px 38px}
 @media(max-width:1050px){.sheet-layout{height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.column{height:auto;overflow:visible}.portrait-empty{min-height:360px}.sheet-layout.mode-open{height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mode-open .center-column{height:auto}.mode-open .portrait-empty{max-height:65vh}.mode-open .detail-view{height:auto;min-height:400px}}
 @media(max-width:620px){main{padding:16px 10px 24px}.sheet-head{padding-bottom:18px}.sheet-layout{display:flex;flex-direction:column;height:auto}.center-column{order:0}.left-column{order:1}.right-column{order:2}.portrait-empty{aspect-ratio:3/5;max-height:560px;min-height:0}.sheet-layout.mode-open{display:flex;flex-direction:column;gap:12px}.mode-open .center-column{display:flex;order:0;width:100%;height:auto}.mode-open .portrait-empty{width:min(100%,280px);max-height:360px}.mode-open .detail-view{display:flex;order:1;width:100%;min-height:60vh}.mode-open .detail-panel{min-height:60vh}.quality-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Tipografía renovada y escala general más compacta */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{font-size:13px}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem;line-height:1.28}
+.sheet-name,.sheet-title,.artifact-trigger,.artifact-copy h2,.detail-panel h2,.weapon-card h3,.weapon-copy h3,.sheet-class,.history-button,.sheet-panel h2{font-family:'Cinzel',Georgia,serif}
+.sheet-name{font-weight:600;letter-spacing:.055em}
+.sheet-title{font-weight:600;letter-spacing:.16em}
+.sheet-class{font-size:.92rem}
+.sheet-panel{font-size:1rem}
+.vital-row,.need-head,.inv-row,.weapon-card p,.weapon-description,.trait-tip,.artifact-copy p{line-height:1.3}
+.artifact-copy .artifact-role{font-size:.95rem}
+.artifact-copy p{font-size:.88rem}
+.history-button,.artifact-trigger{font-size:.82rem}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
