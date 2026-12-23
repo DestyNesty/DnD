@@ -708,52 +708,42 @@ return parts.length?parts:[original];
 let treeMotion=null,treeFrame=0;
 function makeNarrativeGraph(pages,choices,current){
  const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
- let active=null,leaf=0;
- const gold='#d9bd8c',step=34;
- function node(id,x,y,state){let n={id,x,y,state,color:gold,current:false};nodes.push(n);return n}
+ const step=36,spacing=42,gold='#d9bd8c';let active=null,leaf=0;
+ const partsFor=i=>{let q=pages[i],parts=storyParts(q.text);if((q.choices||[]).length===4){let w=String(q.text||'').trim().split(/\s+/);if(w.length>40){let cut=Math.floor(w.length*.65);parts=[w.slice(0,cut).join(' '),w.slice(cut).join(' ')]}}return parts};
+ function node(id,fragment,y,state){let n={id,fragment,x:0,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&state!=='discarded')active=n;return n}
  function edge(a,b,state){edges.push({a,b,state})}
- function visit(i,depth,muted,trail){
+ function visit(i,y,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
-  let known=i===0||choices.some(c=>Number(c.to)===i),state=muted?'discarded':known?'revealed':'future';
-  let q=pages[i],opts=(q.choices||[]).filter(o=>Number.isInteger(Number(o.next))&&pages[Number(o.next)]);
-  let next=opts.length?opts.map(o=>Number(o.next)):(i<pages.length-1?[i+1]:[]);
-  
-  let count=storyParts(q.text).length;
-  if((q.choices||[]).length===4&&String(q.text||'').trim().split(/\s+/).length>40)count=2;
-  let n=node(i,0,18+depth*step,state),tail=n;
-  n.fragment=0;
-  if(i===current&&!muted&&storyPart===0)active=n;
-  for(let k=1;k<count;k++){
-   let d=node(i,0,n.y+k*step,state);d.fragment=k;edge(tail,d,state);tail=d;
-   if(i===current&&!muted&&storyPart===k)active=d;
-  }
+  let q=pages[i],known=i===0||choices.some(c=>Number(c.to)===i),state=muted?'discarded':known?'revealed':'future';
+  let first=node(i,0,y,state),last=first,parts=partsFor(i);
+  for(let k=1;k<parts.length;k++){let n=node(i,k,y+k*step,state);edge(last,n,state);last=n}
+  let opts=(q.choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);
+  let next=opts.length?opts:(i<pages.length-1?[i+1]:[]);
+  let descendants=[];
   if(next.length===4){
-   // Four deities are four stops on one vertical line.
-   let x=leaf++*48;n.x=x;let last=tail;
-   next.forEach((dest,j)=>{
-    let m=muted||(selected.has(i)&&selected.get(i)!==dest);
-    let st=m?'discarded':selected.get(i)===dest?'revealed':'future';
-    let d=node(dest,x,tail.y+step*(j+1)*.52,st);edge(last,d,st);last=d;
-    if(dest===current&&!m)active=d;
-   });
-   // The story continues from the chosen deity, without four parallel stems.
-   let pick=selected.get(i);
-   if(pick!==undefined&&next.includes(pick)){
-    let after=pick+1;
-    if(pages[after]&&!trail.includes(after)){
-     let child=visit(after,depth+4,muted,[...trail,i,...next]);
-     if(child){let dx=x-child.x;shift(child,dx);edge(last,child,child.state)}
-    }
+   // A four-way decision is a vertical selector, followed by the shared continuation.
+   let x=leaf++*spacing,base=last.y,choice=selected.get(i);
+   for(let j=0;j<next.length;j++){
+    let dest=next[j],st=muted||(choice!==undefined&&choice!==dest)?'discarded':choice===dest?'revealed':'future';
+    let d=node(dest,0,base+step*(j+1)*.65,st);d.x=x;
+    // The spine is structural; each option is a separate stop, not a branch.
+    edge(last,d,st);last=d;
    }
-  }else if(next.length){
-   let children=next.map(dest=>visit(dest,depth+1,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i])).filter(Boolean);
-   if(children.length){n.x=(children[0].x+children.at(-1).x)/2;children.forEach(ch=>edge(tail,ch,ch.state))}
-  }else n.x=leaf++*48;
-  let chain=edges.filter(e=>e.a===n||e.a.id===i&&e.b.id===i);for(let e of chain){if(e.b.id===i)e.b.x=n.x}
-  return n;
+   let pick=selected.get(i),after=Math.max(...next)+1;
+   if(pick!==undefined&&pages[after]&&!trail.includes(after)){
+    let child=visit(after,last.y+step,muted,[...trail,i,...next]);
+    if(child){let dx=x-child.first.x;child.shift(dx);edge(last,child.first,child.first.state);descendants.push(child)}
+   }
+   let group=[first];for(let e of edges){if(e.a===first||group.includes(e.a)){if(!group.includes(e.b))group.push(e.b)}}
+   group.forEach(n=>{if(n.x===0)n.x=x});
+   return {first,shift(dx){group.forEach(n=>n.x+=dx)}};
+  }
+  for(let dest of next){let child=visit(dest,last.y+step,muted||(selected.has(i)&&selected.get(i)!==dest),[...trail,i]);if(child){descendants.push(child);edge(last,child.first,child.first.state)}}
+  let x=descendants.length?(descendants[0].first.x+descendants.at(-1).first.x)/2:leaf++*spacing;
+  let own=nodes.filter(n=>n.id===i&&n.y>=y&&n.y<=last.y);own.forEach(n=>n.x=x);
+  return {first,shift(dx){own.forEach(n=>n.x+=dx);descendants.forEach(d=>d.shift(dx))}};
  }
- function shift(root,dx){let seen=new Set(),todo=[root];while(todo.length){let n=todo.pop();if(seen.has(n))continue;seen.add(n);n.x+=dx;for(let e of edges)if(e.a===n)todo.push(e.b)}}
- visit(0,0,false,[]);
+ visit(0,18,false,[]);
  let min=Math.min(...nodes.map(n=>n.x)),max=Math.max(...nodes.map(n=>n.x));
  let offset=100-(min+max)/2;nodes.forEach(n=>{n.x+=offset;n.current=n===active});
  return {nodes,edges,active:active||nodes[0]};
@@ -763,27 +753,20 @@ function animateNarrativeTree(tree,graph){
  if(!target)return;
  cancelAnimationFrame(treeFrame);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let start=treeMotion||{x:target.x,y:target.y,id:target.id,fragment:target.fragment||0},end={x:target.x,y:target.y,id:target.id};
- let route=[start],at=graph.nodes.find(n=>n.id===start.id&&(n.fragment||0)===(start.fragment||0)&&n.state!=='discarded');
- if(at&&at!==target){
-  let queue=[[at,[]]],seen=new Set([at]),found=null;
-  while(queue.length){let [n,path]=queue.shift();if(n===target){found=path;break}for(let e of graph.edges){if(e.a===n&&!seen.has(e.b)&&e.b.state!=='discarded'){seen.add(e.b);queue.push([e.b,[...path,e.b]])}}}
-  if(found)route.push(...found);
- }
- if(route.length===1||route.at(-1)!==target)route.push(end);
+ let start=treeMotion||{x:target.x,y:target.y,id:target.id,fragment:target.fragment||0};
+ let at=graph.nodes.find(n=>n.id===start.id&&(n.fragment||0)===(start.fragment||0)&&n.state!=='discarded');
+ let route=[{x:start.x,y:start.y}],queue=at?[[at,[]]]:[],seen=new Set(at?[at]:[]),found=null;
+ while(queue.length){let [n,path]=queue.shift();if(n===target){found=path;break}for(let e of graph.edges){if(e.a===n&&!seen.has(e.b)&&e.b.state!=='discarded'){seen.add(e.b);queue.push([e.b,[...path,e.b]])}}}
+ if(found)route.push(...found);else route.push(target);
+ if(route.length===1)route.push(target);
  let lengths=[],total=0;for(let i=1;i<route.length;i++){let d=Math.hypot(route[i].x-route[i-1].x,route[i].y-route[i-1].y);lengths.push(d);total+=d}
- const duration=reduced?0:Math.min(1400,Math.max(350,total*12)),begin=performance.now();
- function paint(x,y){
-  cursor.setAttribute('cx',x);cursor.setAttribute('cy',y);
-  // A fixed camera, with only a short distance visible ahead of the cursor.
-  svg.setAttribute('viewBox',(x-62)+' '+(y-42)+' 124 170');
-  let mask=svg.querySelector('.visibility-gradient');if(mask){mask.setAttribute('x1',x);mask.setAttribute('x2',x);mask.setAttribute('y1',y+12);mask.setAttribute('y2',y+75)}
-  treeMotion={x,y,id:target.id,fragment:target.fragment||0};
- }
- function frame(now){if(!tree.isConnected)return;let t=duration?Math.min(1,(now-begin)/duration):1;t=t*t*(3-2*t);let d=total*t,x=end.x,y=end.y;
+ const duration=reduced?0:Math.min(1200,Math.max(300,total*9)),begin=performance.now();
+ function paint(x,y){cursor.setAttribute('cx',x);cursor.setAttribute('cy',y);svg.setAttribute('viewBox',(x-62)+' '+(y-42)+' 124 170');
+ let mask=svg.querySelector('.visibility-gradient');if(mask){mask.setAttribute('x1',x);mask.setAttribute('x2',x);mask.setAttribute('y1',y+12);mask.setAttribute('y2',y+75)}
+ treeMotion={x,y,id:target.id,fragment:target.fragment||0};}
+ function frame(now){if(!tree.isConnected)return;let t=duration?Math.min(1,(now-begin)/duration):1;t=t*t*(3-2*t);let d=total*t,x=target.x,y=target.y;
  for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){let f=lengths[i]?Math.min(1,d/lengths[i]):1;x=route[i].x+(route[i+1].x-route[i].x)*f;y=route[i].y+(route[i+1].y-route[i].y)*f;break}d-=lengths[i]}
- paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);
- }
+ paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);}
  frame(begin);
 }
 function showStory(readOnly=false){
