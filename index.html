@@ -71,6 +71,13 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 .decision-area{max-height:48%;overflow-y:auto}
 .story-heading{padding:4px 0 14px}
 @media(max-width:700px){.story-layout{grid-template-columns:1fr;max-width:360px}.story-portrait,.story-panel{aspect-ratio:3/4}.story-panel{padding:14px}}
+
+/* Clean story spread: same portrait treatment as the character sheet */
+.story-panel:before,.story-panel:after{content:none!important;display:none!important}
+.story-portrait{padding:0;border:1px solid #67563f;outline:none;background:radial-gradient(ellipse at center,#353039 0,#17171b 68%);box-shadow:0 10px 28px #0008}
+.story-portrait-inner{border:0;box-shadow:none;background:transparent}
+.story-placeholder{color:#94784f;font-size:1.4rem}
+.story-placeholder small{color:#96836b;font-size:.62rem}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -117,7 +124,7 @@ let pages=character.story||[];
 const back=()=>showSheet();
 if(!pages.length){app.innerHTML='<div class="story-shell"><h1>Historia de '+esc(character.name||'Silvaire')+'</h1><p class="muted">No hay historia disponible todavía.</p><button id="back">Volver a la ficha</button></div>';document.querySelector('#back').onclick=back;return}
 let p=pages[page]||pages[0];let parts=storyParts(p.text);storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
-app.innerHTML='<div class="story-shell"><div class="story-heading"><small>CRÓNICAS · HISTORIA DEL PERSONAJE</small><h1>'+esc(character.name||'Silvaire')+'</h1></div><div class="story-layout"><aside class="story-portrait"><div class="story-portrait-inner">'+(character.image?'<img src="'+esc(character.image)+'" alt="Ilustración del personaje">':'<div class="story-placeholder">◇<small>Ilustración pendiente</small></div>')+'</div></aside><section class="story-panel"><div class="story-page">Historia · '+(page+1)+' / '+pages.length+' · Fragmento '+(storyPart+1)+' / '+parts.length+'</div><h2>'+esc((p.title||'Página '+(page+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,''))+'</h2><div class="story">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div></section></div></div>';
+app.innerHTML='<div class="story-shell"><div class="story-heading"><small>CRÓNICAS · HISTORIA DEL PERSONAJE</small><h1>'+esc(character.name||'Silvaire')+'</h1></div><div class="story-layout"><aside class="story-portrait"><div class="story-portrait-inner">'+(character.image?'<img src="'+esc(character.image)+'" alt="Ilustración del personaje">':'<div class="story-placeholder">◇<small>Ilustración pendiente</small></div>')+'</div></aside><section class="story-panel"><div class="story">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div></section></div></div>';
 let area=document.querySelector('#choices');
 function add(label,fn){let b=document.createElement('button');b.textContent=label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.onclick=fn;area.append(b)}
 if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
