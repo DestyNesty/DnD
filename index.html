@@ -83,6 +83,13 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 .story-panel .story{display:flex;flex-direction:column;justify-content:safe center;align-items:stretch;flex:1 1 0;min-height:0;overflow-y:auto}
 .story-panel .story-paragraph{flex:none}
 .story-panel .story-paragraph:last-child{margin-bottom:0}
+
+/* Narrative typography */
+.story-panel .story{display:block;align-content:center;overflow-y:auto}
+.story-panel .story-paragraph{margin:0 0 .85em;text-indent:1em}
+.story-panel .story-paragraph:last-child{margin-bottom:0}
+.story-panel .story-first{text-indent:0}
+.story-panel .story-first:first-letter{float:left;font-size:2.8em;line-height:.85;color:#d9bd8c;margin:.08em .12em 0 0;font-weight:bold}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -121,13 +128,7 @@ return '<div class="sheet">'+
 '<section class="sheet-panel"><h2 class="sheet-title">Reliquia</h2><div class="artifact"><h3>𖡄 Pluma de la Alcurnia</h3><p><i>Levantador · Sub DPS · Baja vida</i></p><p>Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.</p><p><b>Poder:</b> La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p><p><b>Acción:</b> A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p><p><b>Maldición de la alcurnia.</b> Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p><p class="muted">Los efectos aparentemente permanentes de los objetos legendarios, como la ceguera, son psicológicos y podrían revertirse en algún momento de reconciliación con el objeto.</p></div></section>'+
 '<details class="sheet-panel"><summary>♧　Inventario</summary><p class="empty-inventory">No hay objetos en el inventario.</p></details><div class="sheet-foot">✦ CRÓNICAS · D&D ✦</div></div>'}
 function showSheet(){location.href='ficha.html?p='+encodeURIComponent(token)}
-function formatStory(s){
-return String(s||'').split(/\n\s*\n/).flatMap(p=>{
-let words=p.match(/[^.!?]+[.!?]+(?:[”"»]|$)?|[^.!?]+$/g)||[p], groups=[],buf='';
-for(let sentence of words){if(buf && (buf+' '+sentence).length>210){groups.push(buf);buf=''}buf+=(buf?' ':'')+sentence.trim()}
-if(buf)groups.push(buf);return groups;
-}).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')
-}
+function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')}
 let storyPart=0;
 function storyParts(s){let out=[],buf='';for(let para of String(s||'').split(/\n\s*\n/)){let sentences=para.match(/[^.!?]+[.!?]+(?:[”"»]|$)?|[^.!?]+$/g)||[para];for(let sentence of sentences){if(buf && (buf+' '+sentence).length>520){out.push(buf);buf=''}buf+=(buf?' ':'')+sentence.trim()}buf+='\n\n'}if(buf.trim())out.push(buf.trim());return out.length?out:[s||'']}
 function showStory(readOnly=false){
