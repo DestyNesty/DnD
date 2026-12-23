@@ -551,6 +551,19 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .reading-mode .portrait-placeholder img{max-width:100%;max-height:100%;object-fit:contain}
 @media(max-width:900px){.sheet-layout.reading-mode{height:auto;grid-template-columns:1fr 1fr}.reading-mode .center-column{grid-column:1;grid-row:1}.reading-mode .story-panel{grid-column:2;grid-row:1;min-height:450px}.reading-mode .story-tree{grid-column:1/-1;grid-row:2;height:auto;max-height:240px}}
 @media(max-width:620px){.sheet-layout.reading-mode{display:flex;flex-direction:column}.reading-mode .story-panel{min-height:360px}.reading-mode .story-tree{max-height:200px}}
+
+/* Narrative spread uses the exact character-sheet grid, not a second grid. */
+@media(min-width:901px){
+ .sheet-layout.reading-mode:not(.mode-open){
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr);
+  gap:12px; height:clamp(530px,calc(100vh - 150px),760px); min-height:0;max-height:none;align-items:stretch;
+ }
+ .sheet-layout.reading-mode:not(.mode-open)>.center-column{grid-column:2;grid-row:1;height:100%;min-height:0;align-items:stretch}
+ .sheet-layout.reading-mode:not(.mode-open)>.story-tree{grid-column:1;grid-row:1;height:100%;max-height:none;min-width:0;box-sizing:border-box}
+ .sheet-layout.reading-mode:not(.mode-open)>.story-panel{grid-column:3;grid-row:1;height:100%;min-height:0;min-width:0;box-sizing:border-box}
+}
+.reading-mode .sound-toggle{background:#292322;color:#d9bd8c;border:1px solid #806b4c;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}
+.reading-mode .story-actions:has(.story-next){justify-content:center;align-items:center}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
