@@ -779,6 +779,10 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout.artifact-reading-mode>.column{height:var(--artifact-height)!important;min-height:0!important;align-self:start!important}
 .sheet-layout.artifact-reading-mode>.left-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.right-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.center-column>.portrait-empty{height:var(--artifact-height)!important;min-height:var(--artifact-height)!important;max-height:var(--artifact-height)!important;flex:0 0 var(--artifact-height)!important;box-sizing:border-box!important}
 }
+/* Centrar verticalmente los desplegables sobre su columna, sin crecer fuera. */
+.sheet-layout .column.has-popup>.column-detail-view{
+ top:5%!important;bottom:5%!important;height:90%!important;
+}
 /* El desplegable ocupa únicamente el espacio disponible bajo su anclaje. */
 .sheet-layout .column.has-popup>.column-detail-view{
  bottom:0!important;height:auto!important;min-height:0!important;max-height:none!important;
@@ -873,7 +877,7 @@ function enterMode(mode){
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
  target.appendChild(view);target.classList.add('has-popup');
  const targetRect=target.getBoundingClientRect(), anchorRect=anchor.getBoundingClientRect();
- view.style.setProperty('--popup-anchor',Math.max(0,anchorRect.top-targetRect.top)+'px');
+ view.style.setProperty('--popup-anchor','5%');
 }
 const statusData=[
 ['Desangrado','Afecta a la Vida. Cada casilla que te desplazas resta un punto de vida y se reducen 10 cada turno, hasta que se detiene la hemorragia.'],
