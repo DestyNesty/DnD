@@ -798,6 +798,13 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;
 }
 .sheet-layout .column.has-popup>.column-detail-view .detail-bottom-close{flex-shrink:0}
+/* Revelar desde el pie hasta el borde superior de toda la columna. */
+.sheet-layout .column.has-popup>.column-detail-view{
+ top:0!important;bottom:0!important;height:100%!important;max-height:100%!important;
+}
+.sheet-layout .column.has-popup>.column-detail-view .detail-panel{
+ height:100%!important;max-height:100%!important;
+}
 /* Los desplegables se superponen sin ensanchar ninguna columna. */
 .sheet-layout .column.has-popup>.column-detail-view{left:8%!important;right:auto!important;bottom:auto!important;width:84%!important;max-width:84%!important;box-sizing:border-box!important}
 .sheet-layout .column-detail-view .detail-panel{padding:10px 12px!important;box-sizing:border-box!important;min-width:0!important}
@@ -877,7 +884,7 @@ function enterMode(mode){
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
  target.appendChild(view);target.classList.add('has-popup');
  const targetRect=target.getBoundingClientRect(), anchorRect=anchor.getBoundingClientRect();
- view.style.setProperty('--popup-anchor','5%');
+ view.style.setProperty('--popup-anchor','0px');
 }
 const statusData=[
 ['Desangrado','Afecta a la Vida. Cada casilla que te desplazas resta un punto de vida y se reducen 10 cada turno, hasta que se detiene la hemorragia.'],
