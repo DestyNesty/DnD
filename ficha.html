@@ -760,7 +760,7 @@ function makeNarrativeGraph(pages,choices,current){
  const visited=new Set();let at=0;
  while(pages[at]&&!visited.has(at)){visited.add(at);if(at===current)break;let next=nextFor(at);if(!next.length)break;at=selected.has(at)?selected.get(at):next.length===1?next[0]:-1}
  function node(id,fragment,x,y,muted){let state=muted?'discarded':visited.has(id)&&(id!==current||fragment<=storyPart)?'revealed':'future';let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&!muted)active=n;return n}
- function edge(a,b,muted){edges.push({a,b,state:muted?'discarded':b.state})}
+ function edge(a,b,muted){edges.push({a,b,state:muted||a.state==='discarded'||b.state==='discarded'?'discarded':a.state==='revealed'&&b.state==='revealed'?'revealed':'future'})}
  function visit(i,y,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
   let own=[],first=node(i,0,0,y,muted),last=first;own.push(first);
@@ -806,7 +806,7 @@ function animateNarrativeTree(tree,graph){
  let at=graph.nodes.find(n=>n.id===start.id&&(n.fragment||0)===(start.fragment||0)&&n.state!=='discarded');
  let route=[{x:start.x,y:start.y}],queue=at?[[at,[]]]:[],seen=new Set(at?[at]:[]),found=null;
  while(queue.length){let [n,path]=queue.shift();if(n===target){found=path;break}for(let e of graph.edges){if(e.a===n&&!seen.has(e.b)){seen.add(e.b);queue.push([e.b,[...path,e.b]])}}}
- if(found)route.push(...found);else route.push(target);
+ if(found)route.push(...found);else {route=[{x:target.x,y:target.y}];}
  if(route.length===1)route.push(target);
  let lengths=[],total=0;for(let i=1;i<route.length;i++){let d=Math.hypot(route[i].x-route[i-1].x,route[i].y-route[i-1].y);lengths.push(d);total+=d}
  const duration=reduced?0:Math.min(1200,Math.max(300,total*9)),begin=performance.now();
