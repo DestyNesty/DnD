@@ -759,7 +759,7 @@ function makeNarrativeGraph(pages,choices,current){
  const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);if(opts.length===2){if(opts.includes(2)&&opts.includes(3))opts=[3,2];else opts.reverse();}return opts.length?opts:(i<pages.length-1?[i+1]:[])};
  const visited=new Set();let at=0;
  while(pages[at]&&!visited.has(at)){visited.add(at);if(at===current)break;let next=nextFor(at);if(!next.length)break;at=selected.has(at)?selected.get(at):next.length===1?next[0]:-1}
- function node(id,fragment,x,y,muted){let state=muted?'discarded':visited.has(id)?'revealed':'future';let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&!muted)active=n;return n}
+ function node(id,fragment,x,y,muted){let state=muted?'discarded':visited.has(id)&&(id!==current||fragment<=storyPart)?'revealed':'future';let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&!muted)active=n;return n}
  function edge(a,b,muted){edges.push({a,b,state:muted?'discarded':b.state})}
  function visit(i,y,muted,trail){
   if(!pages[i]||trail.includes(i))return null;
@@ -812,7 +812,10 @@ function animateNarrativeTree(tree,graph){
  const duration=reduced?0:Math.min(1200,Math.max(300,total*9)),begin=performance.now();
  const ns='http://www.w3.org/2000/svg';
  const glow=document.createElementNS(ns,'g');glow.setAttribute('class','tree-route-glow');svg.insertBefore(glow,cursor);
- const past=graph.edges.filter(e=>e.state==='revealed');
+ const incoming=graph.edges.find(e=>e.b===target&&e.state==='revealed');
+ const past=graph.edges.filter(e=>e.state==='revealed'&&e!==incoming);
+ const edgeEls=svg.querySelectorAll('.tree-edge');const incomingEl=incoming?edgeEls[graph.edges.indexOf(incoming)]:null;
+ if(incomingEl)incomingEl.style.visibility='hidden';
  function drawLine(p,q,f=1){
   const line=document.createElementNS(ns,'path');line.setAttribute('d','M'+p.x+' '+p.y+' L'+(p.x+(q.x-p.x)*f)+' '+(p.y+(q.y-p.y)*f));glow.append(line);
  }
@@ -823,9 +826,11 @@ function animateNarrativeTree(tree,graph){
   s.setAttribute('d','M0 '+(-z)+' Q0 0 '+z+' 0 Q0 0 0 '+z+' Q0 0 '+(-z)+' 0 Q0 0 0 '+(-z));
   s.setAttribute('transform','translate('+(x+(Math.random()-.5)*5)+' '+(y+(Math.random()-.5)*5)+')');s.setAttribute('class','tree-route-star');svg.append(s);setTimeout(()=>s.remove(),850);
  }
+ let done=false;
  function sparkleLoop(){
   if(!tree.isConnected)return;
-  if(past.length&&!reduced){let e=past[Math.floor(Math.random()*past.length)];twinkle(e.a,e.b)}
+  let lit=done&&incoming?[...past,incoming]:past;
+  if(lit.length&&!reduced){let e=lit[Math.floor(Math.random()*lit.length)];twinkle(e.a,e.b)}
   setTimeout(sparkleLoop,180);
  }
  setTimeout(sparkleLoop,180);
@@ -835,7 +840,7 @@ function animateNarrativeTree(tree,graph){
  function frame(now){if(!tree.isConnected)return;let t=duration?Math.min(1,(now-begin)/duration):1;t=t*t*(3-2*t);let d=total*t,x=target.x,y=target.y;
  for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){let f=lengths[i]?Math.min(1,d/lengths[i]):1;x=route[i].x+(route[i+1].x-route[i].x)*f;y=route[i].y+(route[i+1].y-route[i].y)*f;break}d-=lengths[i]}
  {let left=total*t;glow.replaceChildren();for(const e of past)drawLine(e.a,e.b);for(let i=0;i<lengths.length;i++){if(left<=0)break;let f=lengths[i]?Math.min(1,left/lengths[i]):1;drawLine(route[i],route[i+1],f);left-=lengths[i]}}
- paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);}
+ paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);else{done=true;if(incomingEl)incomingEl.style.visibility='';}}
  frame(begin);
 }
 function showStory(readOnly=false){
