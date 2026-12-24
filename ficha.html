@@ -773,6 +773,22 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout.artifact-reading-mode>.column{height:100%!important;min-height:0!important;align-self:stretch!important;box-sizing:border-box}
 .sheet-layout.artifact-reading-mode>.left-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.right-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.center-column>.portrait-empty{height:100%!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;flex:1 1 0!important;overflow:auto}
 }
+/* Mantener las dimensiones de la ficha al abrir el artefacto. */
+@media(min-width:1051px){
+.sheet-layout.artifact-reading-mode{grid-template-columns:var(--artifact-columns)!important;height:var(--artifact-height)!important;min-height:var(--artifact-height)!important;max-height:var(--artifact-height)!important}
+.sheet-layout.artifact-reading-mode>.column{height:var(--artifact-height)!important;min-height:0!important;align-self:start!important}
+.sheet-layout.artifact-reading-mode>.left-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.right-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.center-column>.portrait-empty{height:var(--artifact-height)!important;min-height:var(--artifact-height)!important;max-height:var(--artifact-height)!important;flex:0 0 var(--artifact-height)!important;box-sizing:border-box!important}
+}
+/* Los desplegables se superponen sin ensanchar ninguna columna. */
+.sheet-layout .column.has-popup>.column-detail-view{left:8%!important;right:auto!important;bottom:auto!important;width:84%!important;max-width:84%!important;box-sizing:border-box!important}
+.sheet-layout .column-detail-view .detail-panel{padding:10px 12px!important;box-sizing:border-box!important;min-width:0!important}
+.sheet-layout .column-detail-view #detailContent{min-width:0!important}
+.sheet-layout .attributes-popup .attribute-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+.sheet-layout .attributes-popup .attr{padding:4px 2px!important;min-width:0!important}
+.sheet-layout .inventory-popup .inv-row{padding:5px 7px!important;gap:4px!important;min-width:0!important}
+.sheet-layout .inventory-popup .detail-inventory{min-width:0!important}
+.sheet-layout:not(.artifact-reading-mode) .left-column>.sheet-panel:nth-child(2) .quality-grid{gap:4px!important;max-width:100%;min-width:0}
+.sheet-layout:not(.artifact-reading-mode) .left-column>.sheet-panel:nth-child(2) .quality-card{padding:5px 3px!important;min-width:0!important;font-size:.85rem!important}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -819,6 +835,7 @@ function closeExpanded(){const layout=document.querySelector('.sheet-layout'),vi
 function enterMode(mode){
  const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView'),box=document.querySelector('#detailContent');
  if(mode==='artifact'){
+  const originalLayout=getComputedStyle(layout); layout.style.setProperty('--artifact-columns',originalLayout.gridTemplateColumns); layout.style.setProperty('--artifact-height',layout.getBoundingClientRect().height+'px');
   layout.classList.add('artifact-reading-mode');
   const left=layout.querySelector('.left-column'),right=layout.querySelector('.right-column'),center=layout.querySelector('.center-column');
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen cuadrada de la Pluma de la Alcurnia pendiente"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
@@ -840,7 +857,8 @@ function enterMode(mode){
  }
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
  target.appendChild(view);target.classList.add('has-popup');
- view.style.setProperty('--popup-anchor','0px');
+ const targetRect=target.getBoundingClientRect(), anchorRect=anchor.getBoundingClientRect();
+ view.style.setProperty('--popup-anchor',Math.max(0,anchorRect.top-targetRect.top)+'px');
 }
 const statusData=[
 ['Desangrado','Afecta a la Vida. Cada casilla que te desplazas resta un punto de vida y se reducen 10 cada turno, hasta que se detiene la hemorragia.'],
