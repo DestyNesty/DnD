@@ -735,6 +735,14 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .column.has-popup>.column-detail-view{animation:popup-column-in .35s ease both}
 @keyframes popup-column-in{from{clip-path:inset(100% 0 0 0);opacity:.5}to{clip-path:inset(0);opacity:1}}
 .column.has-popup .detail-bottom-close{position:relative;z-index:2;pointer-events:auto}
+/* Cualidades: casillas compactas sin ensanchar la columna */
+@media(min-width:1051px){
+.sheet-layout:not(.mode-open)>.left-column{min-width:0}
+.sheet-layout .attributes-popup .attribute-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+.sheet-layout .attributes-popup .attr{min-width:0;padding:3px 1px}
+.sheet-layout .attributes-popup .attr span{font-size:.60rem;overflow-wrap:anywhere;line-height:1.15}
+.sheet-layout .attributes-popup .attr b{font-size:.94rem;margin-top:1px}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
