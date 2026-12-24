@@ -779,6 +779,21 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout.artifact-reading-mode>.column{height:var(--artifact-height)!important;min-height:0!important;align-self:start!important}
 .sheet-layout.artifact-reading-mode>.left-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.right-column>.sheet-panel,.sheet-layout.artifact-reading-mode>.center-column>.portrait-empty{height:var(--artifact-height)!important;min-height:var(--artifact-height)!important;max-height:var(--artifact-height)!important;flex:0 0 var(--artifact-height)!important;box-sizing:border-box!important}
 }
+/* El desplegable ocupa únicamente el espacio disponible bajo su anclaje. */
+.sheet-layout .column.has-popup>.column-detail-view{
+ bottom:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+}
+.sheet-layout .column.has-popup>.column-detail-view .detail-panel{
+ height:100%!important;min-height:0!important;overflow:hidden!important;
+}
+.sheet-layout .column.has-popup>.column-detail-view #detailContent{
+ height:100%!important;min-height:0!important;overflow:hidden!important;
+}
+.sheet-layout .column.has-popup>.column-detail-view .attribute-list,
+.sheet-layout .column.has-popup>.column-detail-view .detail-inventory{
+ min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+}
+.sheet-layout .column.has-popup>.column-detail-view .detail-bottom-close{flex-shrink:0}
 /* Los desplegables se superponen sin ensanchar ninguna columna. */
 .sheet-layout .column.has-popup>.column-detail-view{left:8%!important;right:auto!important;bottom:auto!important;width:84%!important;max-width:84%!important;box-sizing:border-box!important}
 .sheet-layout .column-detail-view .detail-panel{padding:10px 12px!important;box-sizing:border-box!important;min-width:0!important}
