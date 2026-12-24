@@ -721,6 +721,20 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .artifact-reading-mode .artifact-main-inner,.artifact-reading-mode .artifact-specific-inner{margin:auto;flex:none}
 .artifact-reading-mode .portrait-empty{aspect-ratio:auto;min-height:0;flex:1}
 }
+/* PC: las tres columnas comparten la misma altura y eje vertical */
+@media(min-width:901px){
+.sheet-layout.artifact-reading-mode{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:calc(100vh - 185px);min-height:600px;max-height:820px;align-items:stretch}
+.sheet-layout.artifact-reading-mode>.column{grid-row:1;height:100%;min-height:0;align-self:stretch}
+.sheet-layout.artifact-reading-mode>.left-column{grid-column:1}
+.sheet-layout.artifact-reading-mode>.center-column{grid-column:2}
+.sheet-layout.artifact-reading-mode>.right-column{grid-column:3}
+.sheet-layout.artifact-reading-mode .center-column>.portrait-empty{height:100%;width:100%;flex:1;aspect-ratio:auto;min-height:0;max-height:none}
+.sheet-layout.artifact-reading-mode .left-column>.sheet-panel,.sheet-layout.artifact-reading-mode .right-column>.sheet-panel{position:relative;display:flex;flex:1;height:100%;min-height:0;align-items:center;justify-content:center;overflow:auto}
+.sheet-layout.artifact-reading-mode .artifact-main-inner,.sheet-layout.artifact-reading-mode .artifact-specific-inner{margin:auto;flex:0 0 auto;justify-content:center}
+}
+.column.has-popup>.column-detail-view{animation:popup-column-in .35s ease both}
+@keyframes popup-column-in{from{clip-path:inset(100% 0 0 0);opacity:.5}to{clip-path:inset(0);opacity:1}}
+.column.has-popup .detail-bottom-close{position:relative;z-index:2;pointer-events:auto}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -763,6 +777,7 @@ const skillItems=pathChoice==='1.2'?[{name:'Nigromante',description:'Cuando se a
 if(divinity==='Jesucristo')skillItems.push({name:'Traza divina · Jesucristo',description:'+3 en las tiradas de Salvación.'});
 const weaknessItems=[];if(pathChoice==='1.2')weaknessItems.push({name:'Cuerpo entre la vida y la muerte',description:'Su cuerpo permanece en conflicto entre la vida y la muerte. Cuando cae abatido y debe reanimarse, necesita un turno adicional.'});if(divinity==='Jesucristo')weaknessItems.push({name:'Voto de Jesucristo',description:'No puede comer ni curarse durante el periodo restringido por su deidad (día o noche, según la deidad elegida).'});
 const inventory=character.inventory||[];
+function closeExpanded(){const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView');document.querySelectorAll('.column').forEach(col=>col.classList.remove('has-popup'));view.className='detail-view';view.style.removeProperty('--popup-anchor');layout.appendChild(view);if(layout.classList.contains('artifact-reading-mode'))showCharacterSheet();}
 function enterMode(mode){
  const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView'),box=document.querySelector('#detailContent');
  if(mode==='artifact'){
@@ -821,7 +836,7 @@ el.addEventListener('mouseenter',()=>showTip(el,txt));el.addEventListener('mouse
 if(el.classList.contains('status-chip')||el.classList.contains('vital-row')||el.classList.contains('need-diamond')||el.classList.contains('weapon-dexterity'))el.addEventListener('click',()=>tip.hidden?showTip(el,txt):hideTip());
 });
 window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);
-document.querySelectorAll('.trait-open').forEach(b=>b.onclick=()=>enterMode(b.dataset.mode));document.querySelectorAll('.quality-card').forEach(b=>b.onclick=()=>enterMode('attributes'));document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');document.querySelector('#openInventory').onclick=()=>enterMode('inventory');document.querySelector('#openAttributes').onclick=()=>enterMode('attributes');function closeExpanded(){const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView');document.querySelectorAll('.column').forEach(col=>col.classList.remove('has-popup'));view.className='detail-view';view.style.removeProperty('--popup-anchor');layout.appendChild(view);if(layout.classList.contains('artifact-reading-mode'))showCharacterSheet();}
+document.querySelectorAll('.trait-open').forEach(b=>b.onclick=()=>enterMode(b.dataset.mode));document.querySelectorAll('.quality-card').forEach(b=>b.onclick=()=>enterMode('attributes'));document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');document.querySelector('#openInventory').onclick=()=>enterMode('inventory');document.querySelector('#openAttributes').onclick=()=>enterMode('attributes');
 document.querySelector('#closeDetail').onclick=closeExpanded;
 document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.closest('#closeDetailBottom')){e.preventDefault();e.stopPropagation();closeExpanded();}});
 }
