@@ -743,6 +743,30 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .attr span{font-size:.60rem;overflow-wrap:anywhere;line-height:1.15}
 .sheet-layout .attributes-popup .attr b{font-size:.94rem;margin-top:1px}
 }
+
+/* Artefacto: las tres columnas comparten la misma altura y no se estiran por el contenido. */
+@media(min-width:1051px){
+.sheet-layout.artifact-reading-mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(68vh,620px);min-height:520px;max-height:660px;align-items:stretch}
+.sheet-layout.artifact-reading-mode>.column{height:100%;min-height:0;min-width:0;grid-row:1}
+.sheet-layout.artifact-reading-mode .left-column>.sheet-panel,.sheet-layout.artifact-reading-mode .right-column>.sheet-panel{box-sizing:border-box;flex:1 1 0;min-height:0;height:100%;overflow:auto}
+.sheet-layout.artifact-reading-mode .center-column>.portrait-empty{box-sizing:border-box;flex:1 1 0;min-height:0;height:100%;max-height:none;aspect-ratio:auto}
+}
+@media(min-width:651px) and (max-width:1050px){
+.sheet-layout.artifact-reading-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;height:auto;min-height:0;max-height:none}
+.sheet-layout.artifact-reading-mode>.center-column{grid-column:1/-1;grid-row:1;height:auto}
+.sheet-layout.artifact-reading-mode>.left-column{grid-column:1;grid-row:2;height:100%}
+.sheet-layout.artifact-reading-mode>.right-column{grid-column:2;grid-row:2;height:100%}
+.sheet-layout.artifact-reading-mode .left-column>.sheet-panel,.sheet-layout.artifact-reading-mode .right-column>.sheet-panel{height:100%;box-sizing:border-box}
+}
+@media(max-width:650px){
+.sheet-layout.artifact-reading-mode{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none}
+.sheet-layout.artifact-reading-mode>.column{height:auto;min-height:0;width:100%}
+.sheet-layout.artifact-reading-mode>.center-column{order:0}
+.sheet-layout.artifact-reading-mode>.left-column{order:1}
+.sheet-layout.artifact-reading-mode>.right-column{order:2}
+.sheet-layout.artifact-reading-mode .center-column>.portrait-empty{height:auto;min-height:0;aspect-ratio:3/5;max-height:420px;flex:none}
+.sheet-layout.artifact-reading-mode .left-column>.sheet-panel,.sheet-layout.artifact-reading-mode .right-column>.sheet-panel{height:auto;min-height:0;flex:none;overflow:visible}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -794,7 +818,7 @@ function enterMode(mode){
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen cuadrada de la Pluma de la Alcurnia pendiente"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
   right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3>Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div><p class="artifact-note">Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.</p></div></section>';
   center.querySelector('#openArtifact').style.display='none';
-  const history=center.querySelector('#history');history.textContent='✦　FICHA DE PERSONAJE　✦';history.onclick=showCharacterSheet;
+  const history=center.querySelector('#history');history.textContent='✦　TRASFONDO　✦';history.onclick=showCharacterSheet;
   return;
  }
  const target=mode==='inventory'?document.querySelector('.right-column'):document.querySelector('.left-column');
@@ -983,7 +1007,7 @@ layout.querySelector('.left-column').style.display='none';
 layout.querySelector('.right-column').style.display='none';
 const center=layout.querySelector('.center-column');
 center.querySelector('#openArtifact').style.display='none';
-center.querySelector('#history').textContent='✦　FICHA DE PERSONAJE　✦';
+center.querySelector('#history').textContent='✦　TRASFONDO　✦';
 center.querySelector('#history').onclick=showCharacterSheet;
 let panel=document.createElement('section');panel.className='story-panel';
 panel.innerHTML='<div class="story" style="visibility:hidden">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div>';
