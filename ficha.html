@@ -594,6 +594,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .tree-cursor{fill:#f3d9a5;stroke:#fff1d2}
 
 .tree-edge{stroke-width:.85!important}
+.tree-edge.future,.tree-edge.discarded{stroke-width:.42!important}
 .tree-node{stroke-width:.8!important}
 .tree-cursor{filter:drop-shadow(0 0 2px #e5bf78)}
 
@@ -814,8 +815,7 @@ function animateNarrativeTree(tree,graph){
  const glow=document.createElementNS(ns,'g');glow.setAttribute('class','tree-route-glow');svg.insertBefore(glow,cursor);
  const incoming=graph.edges.find(e=>e.b===target&&e.state==='revealed');
  const past=graph.edges.filter(e=>e.state==='revealed'&&e!==incoming);
- const edgeEls=svg.querySelectorAll('.tree-edge');const incomingEl=incoming?edgeEls[graph.edges.indexOf(incoming)]:null;
- if(incomingEl)incomingEl.style.visibility='hidden';
+ 
  function drawLine(p,q,f=1){
   const line=document.createElementNS(ns,'path');line.setAttribute('d','M'+p.x+' '+p.y+' L'+(p.x+(q.x-p.x)*f)+' '+(p.y+(q.y-p.y)*f));glow.append(line);
  }
@@ -829,7 +829,7 @@ function animateNarrativeTree(tree,graph){
  let done=false;
  function sparkleLoop(){
   if(!tree.isConnected)return;
-  let lit=done&&incoming?[...past,incoming]:past;
+  let lit=past;
   if(lit.length&&!reduced){let e=lit[Math.floor(Math.random()*lit.length)];twinkle(e.a,e.b)}
   setTimeout(sparkleLoop,180);
  }
@@ -840,7 +840,7 @@ function animateNarrativeTree(tree,graph){
  function frame(now){if(!tree.isConnected)return;let t=duration?Math.min(1,(now-begin)/duration):1;t=t*t*(3-2*t);let d=total*t,x=target.x,y=target.y;
  for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){let f=lengths[i]?Math.min(1,d/lengths[i]):1;x=route[i].x+(route[i+1].x-route[i].x)*f;y=route[i].y+(route[i+1].y-route[i].y)*f;break}d-=lengths[i]}
  {let left=total*t;glow.replaceChildren();for(const e of past)drawLine(e.a,e.b);for(let i=0;i<lengths.length;i++){if(left<=0)break;let f=lengths[i]?Math.min(1,left/lengths[i]):1;drawLine(route[i],route[i+1],f);left-=lengths[i]}}
- paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);else{done=true;if(incomingEl)incomingEl.style.visibility='';}}
+ paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);}
  frame(begin);
 }
 function showStory(readOnly=false){
