@@ -1444,7 +1444,7 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
-let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;
+let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEventsBound=false;
 function mountViewNavigation(active){
  const illustration=app.querySelector('.center-column .portrait-empty');if(!illustration)return;
  illustration.querySelector('.view-navigation')?.remove();
@@ -1524,7 +1524,7 @@ function enterMode(mode){
   return;
  }
  const target=mode==='inventory'?document.querySelector('.right-column'):document.querySelector('.left-column');
- const anchor=mode==='inventory'?target.querySelector('.inventory-panel'):target.querySelectorAll('.sheet-panel')[1];
+ if(!layout||!view||!box||!target)return;
  closeExpanded();
  view.className='detail-view column-detail-view '+(mode==='inventory'?'inventory-popup':'attributes-popup');
  view.querySelector('.detail-panel').classList.remove('artifact-detail-panel');
@@ -1537,7 +1537,7 @@ function enterMode(mode){
  }
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
  target.appendChild(view);target.classList.add('has-popup');
- const targetRect=target.getBoundingClientRect(), anchorRect=anchor.getBoundingClientRect();
+ // El panel se posiciona respecto a la columna completa; no depende de la geometría del botón de origen.
  view.style.setProperty('--popup-anchor','0px');
 }
 const statusData=[
@@ -1572,7 +1572,16 @@ el.addEventListener('mouseenter',()=>showTip(el,txt));el.addEventListener('mouse
 if(el.classList.contains('status-chip')||el.classList.contains('vital-row')||el.classList.contains('need-diamond')||el.classList.contains('weapon-dexterity'))el.addEventListener('click',()=>tip.hidden?showTip(el,txt):hideTip());
 });
 window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);
-document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');document.querySelector('#openInventory').onclick=()=>enterMode('inventory');document.querySelectorAll('.inventory-summary .inventory-stat').forEach(el=>el.onclick=()=>enterMode('inventory'));document.querySelector('#openAttributes').onclick=()=>enterMode('attributes');document.querySelectorAll('.quality-grid .quality-card').forEach(b=>b.onclick=()=>enterMode('attributes'));
+if(!sheetActionEventsBound){
+ sheetActionEventsBound=true;
+ app.addEventListener('click',e=>{
+  const trigger=e.target.closest('#openArtifact,#openInventory,.inventory-summary .inventory-stat,#openAttributes,.quality-grid .quality-card');
+  if(!trigger||!app.contains(trigger))return;
+  if(trigger.matches('#openArtifact'))enterMode('artifact');
+  else if(trigger.matches('#openInventory,.inventory-summary .inventory-stat'))enterMode('inventory');
+  else if(trigger.matches('#openAttributes,.quality-grid .quality-card'))enterMode('attributes');
+ });
+}
 document.querySelector('#closeDetail').onclick=closeExpanded;
 document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.closest('#closeDetailBottom')){e.preventDefault();e.stopPropagation();closeExpanded();}});
 }
