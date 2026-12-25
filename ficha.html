@@ -1472,6 +1472,29 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 
 
 .center-column{gap:8px!important}.center-column>.view-navigation{position:relative!important;top:auto!important;left:auto!important;transform:none!important;width:min(78%,460px)!important;max-width:100%!important;margin:0 auto 2px!important;padding:0 2px!important;flex:none!important}.center-column>.view-navigation::before{top:13px!important}.center-column .portrait-heading{position:absolute;z-index:2;top:24px;left:8%;right:8%;text-align:center;text-transform:none;letter-spacing:normal;pointer-events:none}.center-column .portrait-heading .sheet-name{margin:0 0 3px;font-size:clamp(1.45rem,2.4vw,2.15rem);line-height:1.15}.center-column .portrait-heading .sheet-class{font-size:.88rem}@media(max-width:650px){.center-column>.view-navigation{width:88%!important;margin-bottom:0!important}.center-column>.view-navigation::before{top:12px!important}.center-column .portrait-heading{top:20px;left:5%;right:5%}.center-column .portrait-heading .sheet-name{font-size:clamp(1.35rem,6vw,1.8rem)}.center-column .portrait-heading .sheet-class{font-size:.78rem}}
+
+/* Guía: las perlas ocupan la franja superior; las tres columnas comparten altura. */
+.guide-page>.view-navigation{
+ position:relative!important;top:auto!important;left:auto!important;transform:none!important;
+ width:min(460px,78%)!important;height:86px;box-sizing:border-box;
+ margin:0 auto!important;padding:10px 0 0!important;
+}
+.guide-page>.view-navigation::before{top:27px!important}
+.guide-page>.view-pearl{min-width:0}
+.guide-page .guide-layout{
+ height:calc(100vh - 106px)!important;min-height:520px;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+}
+.guide-page .guide-layout>.center-column{height:100%;min-height:0;display:flex;flex-direction:column}
+.guide-page .guide-layout>.center-column>.portrait-empty{flex:1 1 0;min-height:0;height:100%;width:100%;aspect-ratio:auto}
+.guide-page .guide-layout>.center-column .portrait-heading{top:24px}
+@media(max-width:620px){
+ .guide-page>.view-navigation{width:88%!important;height:72px;padding-top:7px!important}
+ .guide-page>.view-navigation::before{top:22px!important}
+ .guide-page .guide-layout{height:auto!important;min-height:0}
+ .guide-page .guide-layout>.center-column{height:auto;min-height:360px}
+ .guide-page .guide-layout>.center-column>.portrait-empty{min-height:360px}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1507,10 +1530,10 @@ const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEventsBound=false;
 function mountViewNavigation(active){
  const center=app.querySelector('.center-column');const illustration=center?.querySelector('.portrait-empty');if(!center||!illustration)return;
- illustration.querySelector('.view-navigation')?.remove();
+ app.querySelectorAll('.view-navigation').forEach(x=>x.remove());
  const nav=document.createElement('nav');nav.className='view-navigation';nav.setAttribute('aria-label','Secciones del personaje');
  nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
- center.insertBefore(nav,illustration);
+ if(app.querySelector('.guide-page')){const layout=app.querySelector('.guide-layout');app.querySelector('.guide-page').insertBefore(nav,layout)}else{center.insertBefore(nav,illustration)}
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
@@ -1662,7 +1685,7 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
  mountViewNavigation('character');bindAmbientPlayer();
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
