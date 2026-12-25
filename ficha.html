@@ -1311,6 +1311,9 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 .ambient-toggle:disabled{opacity:.45;cursor:not-allowed}
 .ambient-status{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ambient-status{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;letter-spacing:.045em}
+.ambient-volume{width:58px;max-width:16%;height:4px;accent-color:#cda66b;cursor:pointer;flex:none}
+.ambient-volume:disabled{opacity:.35;cursor:not-allowed}
  .ambient-player.has-youtube{left:5%;width:90%;min-height:0;flex-wrap:wrap;padding:6px;gap:6px}
  .ambient-player.has-youtube iframe{display:block;width:100%;height:120px;border:0}
 .ambient-equalizer{display:flex;align-items:center;gap:2px;height:15px}
@@ -1420,7 +1423,7 @@ const skillCards=(arr)=>arr.length?arr.map(x=>'<button type="button" class="trai
 const detailHtml='<div class="detail-view" id="detailView"><section class="sheet-panel detail-panel"><button class="detail-close" id="closeDetail" aria-label="Volver a la ficha">×</button><div id="detailContent"></div></section></div>';
 return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(shownName)+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div>'+
 '<div class="sheet-layout"><div class="column left-column"><section class="sheet-panel"><h2 class="sheet-title">ATRIBUTOS</h2><div class="vital-rows"><div class="vital-row" tabindex="0" role="img" aria-label="Puntos de vida. Consulta la regla." data-tip="Puntos de vida · Puedes restaurarlos hasta tu máximo. Si llegan a cero, caes; si no te reaniman en dos turnos, mueres. Durante el combate no conoces tu cifra exacta: debes guiarte por tu intuición."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Puntos de vida</span><b>'+esc(statesData.Vida)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Armadura. Consulta la regla." data-tip="Armadura · Cuando recibes un ataque, el daño se descuenta primero de la armadura y después de la vida. La armadura no puede restaurarse durante el combate."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Túnica básica de Duelista</span><b>'+esc(statesData.Armadura)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Agilidad. Consulta la regla." data-tip="Agilidad · Determina el máximo de casillas que puedes avanzar de una vez. En combates bajo el agua obtienes un bono adicional de agilidad."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Agilidad en combate</span><b>'+esc(statesData.Agilidad)+'</b></div></div></section><section class="sheet-panel"><button class="sheet-title title-trigger" id="openAttributes">VER TUS CUALIDADES</button><div class="quality-grid"><button type="button" class="quality-card quality-weak"><span>Debilidad</span><b>Fuerza <strong>'+ (attrsData.Fuerza>0?'+':'')+esc(attrsData.Fuerza)+'</strong></b></button><button type="button" class="quality-card quality-strong"><span>Fortaleza</span><b>Salvación <strong>+'+esc(attrsData.Salvación)+'</strong></b></button></div></section><section class="sheet-panel"><h2 class="sheet-title">Armamento</h2><div class="weapon-dexterity" tabindex="0" data-tip="Destreza · Si empuñas un arma de tu clase, sumas tus puntos de destreza al daño. Cada combate que venzas con ese tipo de arma sin ser abatido te concede +3 puntos de destreza, que se acumula y mejora tus tiradas de ataque.">Bono de destreza con armas de '+esc(d.className||'Duelista')+': <b>'+esc(attrsData.Maniobra)+'</b></div><div class="weapon-list">'+weaponHtml+'</div></section></div>'+
-'<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><div class="ambient-player"><button type="button" class="ambient-toggle" aria-label="Reproducir música ambiental">▶</button><span class="ambient-status">Música ambiental</span><span class="ambient-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div></div>'+
+'<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><div class="ambient-player"><button type="button" class="ambient-toggle" aria-label="Reproducir música ambiental">▶</button><span class="ambient-status">Tema de personaje | audio.mp3</span><input class="ambient-volume" type="range" min="0" max="1" step="0.05" value="0.65" aria-label="Volumen de música ambiental"></div></div></div>'+
 '<div class="column right-column"><section class="sheet-panel survival-panel"><h2 class="sheet-title">Supervivencia</h2><div class="needs">'+needs.map(([k,v,max])=>{let n=Number(String(v).split('/')[0].trim());if(!Number.isFinite(n))n=1;n=Math.max(0,Math.min(max,n));const needTips={Nutrición:'Nutrición · Parte de 100 puntos. Pierdes 10 en cada exploración de una zona. Si llega a cero, entras en inanición y pierdes 10 puntos de vida por turno.',Cordura:'Cordura · Parte de 100 puntos. Pierdes 10 por cada muerte que cometes y 10 permanentes al presenciar la muerte de un compañero. Puedes recuperarla con drogas leves o descansos seguros.',Oxígeno:'Oxígeno · Las máscaras filtradoras y otros equipos te proporcionan aguante para explorar zonas alejadas del abismo. Necesitas suficiente oxígeno para poder acceder a cada zona.'};return '<div class="need-diamond" tabindex="0" data-tip="'+esc(needTips[k])+'"><div class="need-head"><span class="need-name"><i aria-hidden="true">'+svgIcon(k==='Nutrición'?'<path d="M5 3v7m3-7v7m-6-7v7q0 3 3 3v8m13-18q-6 4-6 11h6m0-11v18"/>':k==='Cordura'?'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>':'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>')+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b></div><div class="diamond-track" style="--fill:'+(n/10*100)+'%">'+Array.from({length:10},(_,i)=>'<i class="'+(i<n?'filled':'')+'"></i>').join('')+'</div></div>'}).join('')+'</div><div class="status-strip" aria-label="Estados temporales"></div></section><section class="sheet-panel compact-trait-panel traits-panel"><h2 class="sheet-title">Rasgos</h2><div class="trait-group"><h3 class="trait-group-title">Habilidades</h3><div class="trait-list">'+skillCards(skills)+'</div></div><div class="trait-group"><h3 class="trait-group-title">Debilidades</h3><div class="trait-list">'+skillCards(weaknesses)+'</div></div></section><section class="sheet-panel inventory-panel"><button class="sheet-title title-trigger" id="openInventory">VER TU INVENTARIO</button><div class="inventory-summary"><button type="button" class="quality-card inventory-stat" aria-label="Abrir inventario"><span>Créditos</span><b class="credit-amount">600c</b></button><button type="button" class="quality-card inventory-stat" aria-label="Abrir inventario"><span>Objetos</span><b class="inventory-count">'+inventory.filter(x=>x.name!=='Créditos').length+'</b></button></div><div class="inventory-preview"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div></section></div>'+detailHtml+'</div><div class="sheet-foot"></div></div>';
 }
 
@@ -1446,48 +1449,27 @@ function mountViewNavigation(active){
 }
 function bindAmbientPlayer(){
  const player=app.querySelector('.ambient-player');if(!player)return;
- const button=player.querySelector('.ambient-toggle'),status=player.querySelector('.ambient-status');
+ const button=player.querySelector('.ambient-toggle'),status=player.querySelector('.ambient-status'),volume=player.querySelector('.ambient-volume');
  const url=safeUrl(character?.ambientAudio||'');
- if(!url){button.disabled=true;button.textContent='♪';status.textContent='Sin música ambiental';return}
- button.disabled=false;
- const update=()=>{button.textContent=soundOn?'Ⅱ':'▶';button.setAttribute('aria-label',soundOn?'Pausar música ambiental':'Reproducir música ambiental');player.classList.toggle('is-playing',soundOn);status.textContent=soundOn?'Reproduciendo ambiente':'Música ambiental';};
- update();
- let youtubeFrame=null;
- let youtubeId='';
- try{
-  const parsed=new URL(url);
-  if(parsed.hostname==='youtu.be')youtubeId=parsed.pathname.slice(1).split('/')[0];
-  else if(parsed.hostname.includes('youtube.com')||parsed.hostname==='youtube-nocookie.com')youtubeId=parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1]||'';
- }catch{}
- const isYouTube=/^[A-Za-z0-9_-]{11}$/.test(youtubeId);
+ if(!url){button.disabled=true;button.textContent='♪';status.textContent='Tema de personaje | sin audio';volume.disabled=true;return}
+ let filename='audio.mp3';
+ try{filename=decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop()||'audio.mp3')}catch{}
+ if(!/\.mp3(?:$|\?)/i.test(filename)&&!/[?&](?:alt=media|download)=/i.test(url)){filename=filename||'audio'}
+ status.textContent='Tema de personaje | '+filename;
+ button.disabled=false;volume.disabled=false;
+ if(!audioPlayer){audioPlayer=new Audio();audioPlayer.loop=true;audioPlayer.preload='none';}
+ audioPlayer.src=url;audioPlayer.volume=Number(volume.value);
+ const update=()=>{button.textContent=soundOn?'Ⅱ':'▶';button.setAttribute('aria-label',soundOn?'Pausar música ambiental':'Reproducir música ambiental');player.classList.toggle('is-playing',soundOn);};
+ audioPlayer.onplay=()=>{soundOn=true;update()};
+ audioPlayer.onpause=()=>{soundOn=false;update()};
+ audioPlayer.onerror=()=>{soundOn=false;update();status.textContent='No se pudo cargar el MP3';};
+ volume.oninput=()=>{audioPlayer.volume=Number(volume.value)};
  button.onclick=()=>{
-  if(soundOn){
-   if(youtubeFrame){youtubeFrame.remove();youtubeFrame=null;player.classList.remove('has-youtube');}
-   else audioPlayer?.pause();
-   soundOn=false;update();return;
-  }
-  if(isYouTube){
-   youtubeFrame=document.createElement('iframe');
-   youtubeFrame.title='Reproductor de música ambiental de YouTube';
-   youtubeFrame.allow='autoplay; encrypted-media; picture-in-picture';
-   youtubeFrame.allowFullscreen=true;
-   youtubeFrame.src='https://www.youtube.com/embed/'+youtubeId+'?autoplay=1&controls=1&loop=1&playlist='+youtubeId;
-   player.appendChild(youtubeFrame);player.classList.add('has-youtube');soundOn=true;update();return;
-  }
-  if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true;audioPlayer.addEventListener('play',()=>{soundOn=true;update()});audioPlayer.addEventListener('pause',()=>{soundOn=false;update()});}
-  if(audioPlayer.src!==url)audioPlayer.src=url;
-  audioPlayer.play().then(()=>{soundOn=true;update()}).catch(()=>{status.textContent='No se pudo reproducir el audio';});
+  if(soundOn){audioPlayer.pause();return}
+  audioPlayer.play().then(()=>{soundOn=true;update()}).catch(()=>{status.textContent='No se pudo reproducir el MP3';});
  };
+ update();
 }
-try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
-showCharacterSheet=function(){app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),1500)}mountViewNavigation('sheet');bindSheet()};
-showGuide();
-const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
-const pathChoice=character.pathChoice||'2.2';const divinity=character.divinity||'Jesucristo';
-const skillItems=pathChoice==='1.2'?[{name:'Nigromante',description:'Cuando se aproxima a la muerte, puede controlar su propio cuerpo abatido un turno después, manteniéndose inmune durante ese estado.'}]:pathChoice==='2.2'?[{name:'Druida',description:'Puede hablar y entender a los animales y existe la posibilidad de convencerlos para que actúen a su favor.'}]:[];
-if(divinity==='Jesucristo')skillItems.push({name:'Traza divina · Jesucristo',description:'+3 en las tiradas de Salvación.'});
-const weaknessItems=[];if(pathChoice==='1.2')weaknessItems.push({name:'Cuerpo entre la vida y la muerte',description:'Su cuerpo permanece en conflicto entre la vida y la muerte. Cuando cae abatido y debe reanimarse, necesita un turno adicional.'});if(divinity==='Jesucristo')weaknessItems.push({name:'Voto de Jesucristo',description:'No puede comer ni curarse durante el periodo restringido por su deidad (día o noche, según la deidad elegida).'});
-const inventory=character.inventory||[];
 function closeExpanded(){const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView');document.querySelectorAll('.column').forEach(col=>col.classList.remove('has-popup'));view.className='detail-view';view.style.removeProperty('--popup-anchor');layout.appendChild(view);if(layout.classList.contains('artifact-reading-mode'))showCharacterSheet();}
 // Reparto provisional: solo vive en esta carga de la página.
 const specialistSession={};
