@@ -1116,10 +1116,10 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* Ficha base: dar más espacio a la columna derecha sin cambiar el inventario desplegado. */
 @media(min-width:1051px){
  .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open):not(.guide-layout){
-  grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.25fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
  }
  .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open):not(.guide-layout)>.right-column.has-popup>.inventory-popup{
-  left:auto!important;right:0!important;width:81.31%!important;max-width:100%!important;
+  left:auto!important;right:0!important;width:100%!important;max-width:100%!important;
  }
 }
 
@@ -1161,7 +1161,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* Ficha inicial: conservar el reparto de la ficha base, sin afectar a las demás vistas. */
 @media(min-width:1051px){
  .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout){
-  grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.25fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
   gap:12px!important;
  }
 }
@@ -1199,6 +1199,17 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  }
 }
 
+
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open){
+  transition:none!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
+ }
+ .sheet-layout:not(.mode-open)>.column,
+ .sheet-layout:not(.mode-open)>.column>.sheet-panel{
+  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
