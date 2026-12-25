@@ -1059,6 +1059,18 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .specialist-list .specialist-attr{font:inherit;color:#e5cda6;cursor:pointer;transition:background .15s,box-shadow .15s;min-width:0}
 .specialist-list .specialist-attr[data-level="1"]{background:#3d3024;border-color:#b99561;box-shadow:inset 0 0 12px #b9956133}
 .specialist-list .specialist-attr[data-level="2"]{background:#594329;border-color:#e4bd7c;box-shadow:inset 0 0 18px #e4bd7c66}
+.column-detail-view .specialist-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-content:center!important;flex:1;min-width:0}
+.column-detail-view .specialist-list .specialist-attr{position:relative;display:flex!important;align-items:center;justify-content:space-between;text-align:left!important;min-width:0;min-height:54px!important;padding:9px 11px!important;background:linear-gradient(145deg,#282329,#17171b)!important;border:1px solid #9a805b!important;outline:1px solid #5f4c35!important;outline-offset:-5px!important;border-radius:0!important;box-shadow:none!important;color:#ead3a9!important}
+.column-detail-view .specialist-list .specialist-attr:before,.column-detail-view .specialist-list .specialist-attr:after{content:"✧";position:absolute;top:3px;font-size:10px;line-height:1;color:#c5a475;pointer-events:none}
+.column-detail-view .specialist-list .specialist-attr:before{left:4px}.column-detail-view .specialist-list .specialist-attr:after{right:4px}
+.column-detail-view .specialist-list .specialist-attr[data-level="1"]{background:linear-gradient(145deg,#493a2b,#211e20)!important;box-shadow:inset 0 0 12px #b9956133!important}
+.column-detail-view .specialist-list .specialist-attr[data-level="2"]{background:linear-gradient(145deg,#594329,#29211b)!important;box-shadow:inset 0 0 18px #e4bd7c66!important}
+.column-detail-view .specialist-list .specialist-attr span{font:600 .78rem Georgia,serif!important;letter-spacing:0!important;color:#ead3a9!important}
+.column-detail-view .specialist-list .specialist-attr b{font:normal 1rem Georgia,serif!important;color:#ead3a9!important;flex:none}
+.column-detail-view .specialist-controls{display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center;justify-content:stretch!important;gap:8px!important;width:100%;margin-top:8px}
+.column-detail-view .specialist-controls .specialist-add{justify-self:end}.column-detail-view .specialist-controls .specialist-remove{justify-self:start}
+.column-detail-view .specialist-controls .specialist-add,.column-detail-view .specialist-controls .specialist-remove{display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}
+.column-detail-view .specialist-controls .mouse-icon{width:18px;height:22px;flex:none}.column-detail-view .specialist-controls #learnSpecialist{justify-self:center;white-space:nowrap}
 .specialist-feedback{min-height:1.4em;text-align:center;color:#f0bb83;font-size:.78rem}
 .specialist-controls{display:flex;align-items:center;justify-content:center;gap:12px;color:#cbb99c;font-size:.8rem;flex:none}
 #learnSpecialist{background:#30261e;color:#ead3a9;border:1px solid #9b7c4f;padding:6px 12px;font:inherit;cursor:pointer}
@@ -1506,20 +1518,23 @@ function closeExpanded(){const layout=document.querySelector('.sheet-layout'),vi
 // Reparto provisional: solo vive en esta carga de la página.
 const specialistSession={};
 function setupSpecialist(box){
- const base={...attrsData};
+ const base={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character?.attributes||{})};
  const learned=Object.fromEntries(attrs.map(k=>[k,Number(specialistSession[k]||0)]));
  let draft=Object.fromEntries(attrs.map(k=>[k,0])),timer;
- const remaining=()=>5-Object.values(learned).reduce((a,b)=>a+b,0)-Object.values(draft).reduce((a,b)=>a+b,0);
- const feedback=box.querySelector('.specialist-feedback');
- feedback.setAttribute('aria-live','polite');
+ const remaining=()=>Math.max(0,5-Object.values(learned).reduce((a,b)=>a+b,0)-Object.values(draft).reduce((a,b)=>a+b,0));
+ const feedback=box.querySelector('.specialist-feedback');feedback.setAttribute('aria-live','polite');
  function warn(msg){clearTimeout(timer);feedback.classList.remove('show');feedback.textContent=msg;void feedback.offsetWidth;feedback.classList.add('show');timer=setTimeout(()=>{feedback.classList.remove('show');feedback.textContent=''},1000)}
- function render(){const pending=Object.values(draft).some(Boolean),available=remaining()>0,show=available||pending;box.querySelector('#pointsLeft').textContent=remaining();box.querySelector('#pointsStatus').hidden=!show;box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],initial=Number(base[k]||0),v=initial+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.dataset.initial=String(initial);el.title='Valor inicial: '+(initial>0?'+':'')+initial;el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', valor inicial '+initial+', valor actual '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!pending;box.querySelector('.specialist-controls').hidden=!show}
- box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
- const k=attrs[i];
- el.addEventListener('click',()=>{if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}draft[k]++;render()});
- el.addEventListener('contextmenu',e=>{e.preventDefault();if(draft[k]>0){draft[k]--;render()}});
+ function render(){
+  const pending=Object.values(draft).some(v=>v>0),show=remaining()>0||pending;
+  box.querySelector('#pointsLeft').textContent=remaining();box.querySelector('#pointsStatus').hidden=!show;box.querySelector('.specialist-controls').hidden=!show;
+  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],initial=Number(base[k]||0),v=initial+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.dataset.initial=String(initial);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', valor inicial '+initial+', valor actual '+v+', '+draft[k]+' puntos pendientes')});
+  box.querySelector('#learnSpecialist').disabled=!pending;
+ }
+ box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i];
+  el.addEventListener('click',()=>{if(remaining()<=0){warn('No quedan puntos para repartir.');return}if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}draft[k]++;render()});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();if(draft[k]>0){draft[k]--;render()}else warn('No hay puntos pendientes que quitar en esta cualidad.')});
  });
- box.querySelector('#learnSpecialist').onclick=()=>{attrs.forEach(k=>{learned[k]+=draft[k];specialistSession[k]=learned[k];draft[k]=0});render()};
+ box.querySelector('#learnSpecialist').onclick=()=>{if(!Object.values(draft).some(Boolean))return;attrs.forEach(k=>{learned[k]+=draft[k];specialistSession[k]=learned[k];draft[k]=0});render();warn('Cualidades aprendidas.')};
  render();
 }
 function enterMode(mode,trigger){
