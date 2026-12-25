@@ -1606,7 +1606,7 @@ function enterMode(mode,trigger){
  if(mode==='inventory'){
   const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Inventario';
   const hint=document.createElement('p');hint.className='inventory-hint';hint.textContent='El inventario en esta aventura es común para todo vuestro equipo.';
-  const credit=document.createElement('div');credit.className='inventory-credits-card';
+  const credit=document.createElement('div');credit.className='vital-row inventory-credits-card';
   const label=document.createElement('span');label.textContent='Créditos';
   const value=document.createElement('b');value.textContent=activeCredits+'c';credit.append(label,value);
   const list=document.createElement('div');list.className='detail-inventory';list.style.cssText='display:grid;grid-auto-rows:minmax(38px,auto);align-content:start;gap:7px;flex:1 1 auto;width:100%;min-width:0;min-height:0;overflow:auto;box-sizing:border-box;padding:0 2px 4px';
