@@ -1362,6 +1362,34 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .center-column .pearl-label{font-size:.49rem;letter-spacing:.025em}
 }
 
+
+/* Ajustes de escala de las perlas y del reproductor ambiental. */
+.center-column .view-navigation{width:min(78%,460px)}
+.center-column .view-navigation::before{left:16.666%;right:16.666%;top:13px}
+.center-column .view-pearl{gap:4px}
+.center-column .pearl-orb{width:27px;height:27px;font-size:13px}
+.center-column .view-pearl.is-active .pearl-orb{transform:scale(1.08)}
+.center-column .view-pearl.is-active .pearl-orb:before,
+.center-column .view-pearl.is-active .pearl-orb:after{inset:-5px}
+.center-column .pearl-label{font-size:.52rem;letter-spacing:.07em}
+.center-column .ambient-player{min-height:26px;padding:2px 7px;gap:7px}
+.center-column .ambient-toggle{width:20px;height:20px;font-size:.58rem}
+.center-column .ambient-status{
+ font-size:.58rem!important;line-height:1.1;letter-spacing:.07em;
+ font-weight:normal;text-transform:uppercase;white-space:nowrap;
+}
+.center-column .ambient-equalizer{height:11px}
+.center-column .ambient-equalizer i{width:1.5px}
+@media(max-width:650px){
+ .center-column .view-navigation{width:88%;top:14px}
+ .center-column .view-navigation::before{top:12px}
+ .center-column .pearl-orb{width:24px;height:24px;font-size:12px}
+ .center-column .pearl-label{font-size:.46rem;letter-spacing:.025em}
+ .center-column .ambient-player{min-height:23px;padding:2px 5px;gap:5px}
+ .center-column .ambient-toggle{width:18px;height:18px}
+ .center-column .ambient-status{font-size:.51rem!important}
+}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1400,7 +1428,7 @@ function mountViewNavigation(active){
  const illustration=app.querySelector('.center-column .portrait-empty');if(!illustration)return;
  illustration.querySelector('.view-navigation')?.remove();
  const nav=document.createElement('nav');nav.className='view-navigation';nav.setAttribute('aria-label','Secciones del personaje');
- nav.innerHTML='<button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
  illustration.append(nav);
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
