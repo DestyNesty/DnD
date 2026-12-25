@@ -1094,9 +1094,24 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .specialist-points[hidden]{display:none!important}
 .sheet-layout .attributes-popup .specialist-list{margin:0!important}
 .sheet-layout .attributes-popup .specialist-feedback{margin:0!important;align-self:stretch}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr{position:relative;outline:1px solid #806b4c;outline-offset:-5px;border:1px solid #a48a61!important;background-image:linear-gradient(135deg,#b99a5c14,transparent 55%,#b99a5c12);box-shadow:inset 0 0 10px #b9956122}
-.specialist-list .specialist-attr:before,.specialist-list .specialist-attr:after{content:"✧";position:absolute;top:2px;color:#c5a475;font-size:10px;line-height:1;pointer-events:none}
-.specialist-list .specialist-attr:before{left:3px}.specialist-list .specialist-attr:after{right:3px}
+
+/* Solo las cualidades extremas llevan marco ornamental. */
+.sheet-layout .attributes-popup .specialist-list .specialist-attr{outline:none;border:1px solid #806b4c!important;background-image:none;box-shadow:none}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child,
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child{outline:1px solid #a48a61;outline-offset:-5px;background-image:linear-gradient(135deg,#b99a5c14,transparent 55%,#b99a5c12);box-shadow:inset 0 0 10px #b9956122}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:before,
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:after,
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:before,
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:after{content:"✧";position:absolute;top:2px;color:#c5a475;font-size:10px;line-height:1;pointer-events:none}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:before,
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:before{left:3px}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:after,
+.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:after{right:3px}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr b{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1;margin:0}
+.sheet-layout .attributes-popup .specialist-points{margin:auto 0 6px!important}
+.sheet-layout .attributes-popup .specialist-list{flex:0 0 auto!important;align-content:start!important;overflow:visible!important;margin:0!important}
+.sheet-layout .attributes-popup .specialist-feedback{flex:0 0 auto;margin:3px 0 0!important;min-height:1.6em}
+.sheet-layout .attributes-popup .specialist-controls{margin:0 0 auto}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1180,7 +1195,7 @@ function enterMode(mode){
  if(mode==='inventory'){
   box.innerHTML='<h2>Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
-  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><strong>BONOS DE ESPECIALISTA</strong><p>Solo un especialista puede realizar acciones críticas con éxito.</p></div><div class="specialist-points">Puntos para repartir: <b id="pointsLeft">5</b></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
+  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><p>Solo un especialista puede realizar acciones críticas con éxito.</p></div><div class="specialist-points">Puntos para repartir: <b id="pointsLeft">5</b></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
   setupSpecialist(box);
  }
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
