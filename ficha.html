@@ -870,6 +870,38 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   width:100%!important;height:100%!important;min-height:0!important;flex:1 1 0!important
  }
 }
+
+/* Artefacto: cada panel ocupa la fila completa, sin encoger su contenido. */
+@media(min-width:1051px){
+ .sheet-layout.artifact-reading-mode{
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;
+ }
+ .sheet-layout.artifact-reading-mode>.left-column,
+ .sheet-layout.artifact-reading-mode>.right-column{
+  display:grid!important;grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;gap:0!important;
+  height:100%!important;min-height:0!important;
+ }
+ .sheet-layout.artifact-reading-mode .artifact-main-panel,
+ .sheet-layout.artifact-reading-mode .artifact-specific-panel{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  max-height:none!important;align-self:stretch!important;
+  align-items:center!important;justify-content:center!important;
+  overflow:auto!important;padding:20px!important;
+ }
+ .sheet-layout.artifact-reading-mode .artifact-main-inner,
+ .sheet-layout.artifact-reading-mode .artifact-specific-inner{
+  flex:0 0 auto!important;width:100%!important;min-height:0!important;
+  margin:auto!important;justify-content:center!important;
+ }
+ .sheet-layout.artifact-reading-mode .artifact-main-inner .artifact-image{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;width:min(100%,36vh,340px)!important;
+  aspect-ratio:1/1!important;height:auto!important;flex:none!important;
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
