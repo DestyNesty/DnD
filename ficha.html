@@ -942,6 +942,46 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 .portrait-empty::before{left:8px;right:auto}
 .portrait-empty::after{right:8px;left:auto}
+
+/* Perlas encastradas en las esquinas del marco, no superpuestas. */
+.portrait-empty::before,.portrait-empty::after{
+ top:5px;width:19px;height:19px;font-size:12px;
+ border:1px solid #aa895b;
+ background:radial-gradient(circle at 34% 27%,#fff5dc 0%,#e6d4ad 23%,#b49a70 55%,#65513d 85%,#b79b70 100%);
+ box-shadow:0 0 0 2px #302820,0 0 0 3px #8e714a,inset 0 0 2px #fff5d9;
+}
+.portrait-empty::before{left:5px}
+.portrait-empty::after{right:5px}
+/* Inventario: respetar la caja de la columna durante toda la animación. */
+.sheet-layout .right-column.has-popup{min-width:0!important;isolation:isolate}
+.sheet-layout .right-column.has-popup>.column-detail-view:has(.detail-inventory){
+ left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;box-sizing:border-box!important;transform:none!important;
+ overflow:hidden!important;clip-path:inset(0)!important;
+}
+.sheet-layout .right-column.has-popup>.column-detail-view .detail-panel,
+.sheet-layout .right-column.has-popup>.column-detail-view #detailContent,
+.sheet-layout .right-column.has-popup>.column-detail-view .detail-inventory,
+.sheet-layout .right-column.has-popup>.column-detail-view .inv-row{
+ width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+.sheet-layout .right-column.has-popup>.column-detail-view .inv-row span{min-width:0;overflow-wrap:anywhere}
+.sheet-layout .right-column.has-popup>.column-detail-view .inv-row b{flex:none}
+.sheet-layout .right-column.has-popup>.column-detail-view{animation:inventory-deal .35s ease both!important}
+@keyframes inventory-deal{from{clip-path:inset(100% 0 0 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+/* Las cartas laterales se colocan sobre la mesa; el retrato no se mueve. */
+@media(prefers-reduced-motion:no-preference){
+ .sheet-layout.deal-sides:not(.reading-mode):not(.artifact-reading-mode)>.left-column,
+ .sheet-layout.artifact-reading-mode.deal-sides>.left-column,
+ .sheet-layout.reading-mode.deal-sides>.story-tree{animation:deal-left .48s cubic-bezier(.2,.75,.25,1) both}
+ .sheet-layout.deal-sides:not(.reading-mode):not(.artifact-reading-mode)>.right-column,
+ .sheet-layout.artifact-reading-mode.deal-sides>.right-column,
+ .sheet-layout.reading-mode.deal-sides>.story-panel{animation:deal-right .48s cubic-bezier(.2,.75,.25,1) both}
+ @keyframes deal-left{from{opacity:0;transform:translateX(-20px) translateY(12px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+ @keyframes deal-right{from{opacity:0;transform:translateX(20px) translateY(12px) rotate(1.5deg)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.sheet-layout .right-column.has-popup>.column-detail-view{animation:none!important}}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -969,14 +1009,14 @@ const weaponHtml=weapons.map((w,i)=>'<article class="weapon-entry '+w.align+'"><
 const skillCards=(arr)=>arr.length?arr.map(x=>'<button type="button" class="trait-card trait-open" data-mode="'+(arr===skills?'skills':'weaknesses')+'"><small>'+esc(x.source)+'</small><b>'+esc(x.name)+'</b><span class="trait-indicator" aria-hidden="true">◇</span><span class="trait-tip">'+esc(x.description)+'</span></button>').join(''):'<p class="muted">No hay elementos registrados.</p>';
 const detailHtml='<div class="detail-view" id="detailView"><section class="sheet-panel detail-panel"><button class="detail-close" id="closeDetail" aria-label="Volver a la ficha">×</button><div id="detailContent"></div></section></div>';
 return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(shownName)+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div>'+
-'<div class="sheet-layout"><div class="column left-column"><section class="sheet-panel"><h2 class="sheet-title">ATRIBUTOS</h2><div class="vital-rows"><div class="vital-row" tabindex="0" role="img" aria-label="Puntos de vida. Consulta la regla." data-tip="Puntos de vida · Puedes restaurarlos hasta tu máximo. Si llegan a cero, caes; si no te reaniman en dos turnos, mueres. Durante el combate no conoces tu cifra exacta: debes guiarte por tu intuición."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Puntos de vida</span><b>'+esc(statesData.Vida)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Armadura. Consulta la regla." data-tip="Armadura · Cuando recibes un ataque, el daño se descuenta primero de la armadura y después de la vida. La armadura no puede restaurarse durante el combate."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Túnica básica de Duelista</span><b>'+esc(statesData.Armadura)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Agilidad. Consulta la regla." data-tip="Agilidad · Determina el máximo de casillas que puedes avanzar de una vez. En combates bajo el agua obtienes un bono adicional de agilidad."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Agilidad en combate</span><b>'+esc(statesData.Agilidad)+'</b></div></div></section><section class="sheet-panel"><button class="sheet-title title-trigger" id="openAttributes">Cualidades</button><div class="quality-grid"><button type="button" class="quality-card"><span>Debilidad</span><b>Fuerza <strong>'+ (attrsData.Fuerza>0?'+':'')+esc(attrsData.Fuerza)+'</strong></b></button><button type="button" class="quality-card"><span>Fortaleza</span><b>Salvación <strong>+'+esc(attrsData.Salvación)+'</strong></b></button></div></section><section class="sheet-panel"><h2 class="sheet-title">Armamento</h2><div class="weapon-dexterity" tabindex="0" data-tip="Destreza · Si empuñas un arma de tu clase, sumas tus puntos de destreza al daño. Cada combate que venzas con ese tipo de arma sin ser abatido te concede +1 punto de destreza, que se acumula y mejora tus tiradas de ataque.">Bono de destreza con armas de '+esc(d.className||'Duelista')+': <b>'+esc(attrsData.Maniobra)+'</b></div><div class="weapon-list">'+weaponHtml+'</div></section></div>'+
+'<div class="sheet-layout"><div class="column left-column"><section class="sheet-panel"><h2 class="sheet-title">ATRIBUTOS</h2><div class="vital-rows"><div class="vital-row" tabindex="0" role="img" aria-label="Puntos de vida. Consulta la regla." data-tip="Puntos de vida · Puedes restaurarlos hasta tu máximo. Si llegan a cero, caes; si no te reaniman en dos turnos, mueres. Durante el combate no conoces tu cifra exacta: debes guiarte por tu intuición."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Puntos de vida</span><b>'+esc(statesData.Vida)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Armadura. Consulta la regla." data-tip="Armadura · Cuando recibes un ataque, el daño se descuenta primero de la armadura y después de la vida. La armadura no puede restaurarse durante el combate."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Túnica básica de Duelista</span><b>'+esc(statesData.Armadura)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Agilidad. Consulta la regla." data-tip="Agilidad · Determina el máximo de casillas que puedes avanzar de una vez. En combates bajo el agua obtienes un bono adicional de agilidad."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Agilidad en combate</span><b>'+esc(statesData.Agilidad)+'</b></div></div></section><section class="sheet-panel"><button class="sheet-title title-trigger" id="openAttributes">Cualidades</button><div class="quality-grid"><button type="button" class="quality-card"><span>Debilidad</span><b>Fuerza <strong>'+ (attrsData.Fuerza>0?'+':'')+esc(attrsData.Fuerza)+'</strong></b></button><button type="button" class="quality-card"><span>Fortaleza</span><b>Salvación <strong>+'+esc(attrsData.Salvación)+'</strong></b></button></div></section><section class="sheet-panel"><h2 class="sheet-title">Armamento</h2><div class="weapon-dexterity" tabindex="0" data-tip="Destreza · Si empuñas un arma de tu clase, sumas tus puntos de destreza al daño. Cada combate que venzas con ese tipo de arma sin ser abatido te concede +3 puntos de destreza, que se acumula y mejora tus tiradas de ataque.">Bono de destreza con armas de '+esc(d.className||'Duelista')+': <b>'+esc(attrsData.Maniobra)+'</b></div><div class="weapon-list">'+weaponHtml+'</div></section></div>'+
 '<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><button class="history-overlay" id="history">✦　TRASFONDO　✦</button></div></div>'+
 '<div class="column right-column"><section class="sheet-panel survival-panel"><h2 class="sheet-title">Supervivencia</h2><div class="needs">'+needs.map(([k,v,max])=>{let n=Number(String(v).split('/')[0].trim());if(!Number.isFinite(n))n=1;n=Math.max(0,Math.min(max,n));const needTips={Nutrición:'Nutrición · Parte de 100 puntos. Pierdes 10 en cada exploración de una zona. Si llega a cero, entras en inanición y pierdes 10 puntos de vida por turno.',Cordura:'Cordura · Parte de 100 puntos. Pierdes 10 por cada muerte que cometes y 10 permanentes al presenciar la muerte de un compañero. Puedes recuperarla con drogas leves o descansos seguros.',Oxígeno:'Oxígeno · Las máscaras filtradoras y otros equipos te proporcionan aguante para explorar zonas alejadas del abismo. Necesitas suficiente oxígeno para poder acceder a cada zona.'};return '<div class="need-diamond" tabindex="0" data-tip="'+esc(needTips[k])+'"><div class="need-head"><span class="need-name"><i aria-hidden="true">'+svgIcon(k==='Nutrición'?'<path d="M5 3v7m3-7v7m-6-7v7q0 3 3 3v8m13-18q-6 4-6 11h6m0-11v18"/>':k==='Cordura'?'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>':'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>')+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b></div><div class="diamond-track" style="--fill:'+(n/10*100)+'%">'+Array.from({length:10},(_,i)=>'<i class="'+(i<n?'filled':'')+'"></i>').join('')+'</div></div>'}).join('')+'</div><div class="status-strip" aria-label="Estados temporales"></div></section><section class="sheet-panel compact-trait-panel"><h2 class="sheet-title">Habilidades</h2><div class="trait-list">'+skillCards(skills)+'</div></section><section class="sheet-panel compact-trait-panel"><h2 class="sheet-title">Debilidades</h2><div class="trait-list">'+skillCards(weaknesses)+'</div></section><section class="sheet-panel inventory-panel"><button class="sheet-title title-trigger" id="openInventory">Inventario</button><div class="inventory-summary"><span class="credit-amount">'+svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M14 9c-4-2-5 5 0 6"/>')+'600c</span><small>'+inventory.filter(x=>x.name!=='Créditos').length+' objetos</small></div><div class="inventory-preview"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div></section></div>'+detailHtml+'</div><div class="sheet-foot"></div></div>';
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
 try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};app.innerHTML=sheet(character);
-showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet()};
+showCharacterSheet=function(){const returning=!!document.querySelector('.sheet-layout.reading-mode,.sheet-layout.artifact-reading-mode');if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet();if(returning)app.querySelector('.sheet-layout')?.classList.add('deal-sides')};
 document.querySelector('#history').onclick=()=>{page=0;storyPart=0;storyChoices=[];testTrail=[0];showStory(false)};
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
 const pathChoice=character.pathChoice||'2.2';const divinity=character.divinity||'Jesucristo';
@@ -989,7 +1029,7 @@ function enterMode(mode){
  const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView'),box=document.querySelector('#detailContent');
  if(mode==='artifact'){
   const originalLayout=getComputedStyle(layout); layout.style.setProperty('--artifact-columns',originalLayout.gridTemplateColumns); layout.style.setProperty('--artifact-height',layout.getBoundingClientRect().height+'px');
-  layout.classList.add('artifact-reading-mode');
+  layout.classList.add('artifact-reading-mode','deal-sides');
   const left=layout.querySelector('.left-column'),right=layout.querySelector('.right-column'),center=layout.querySelector('.center-column');
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen cuadrada de la Pluma de la Alcurnia pendiente"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
   right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3>Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div><p class="artifact-note">Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.</p></div></section>';
@@ -1045,7 +1085,7 @@ el.addEventListener('mouseenter',()=>showTip(el,txt));el.addEventListener('mouse
 if(el.classList.contains('status-chip')||el.classList.contains('vital-row')||el.classList.contains('need-diamond')||el.classList.contains('weapon-dexterity'))el.addEventListener('click',()=>tip.hidden?showTip(el,txt):hideTip());
 });
 window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);
-document.querySelectorAll('.trait-open').forEach(b=>b.onclick=()=>enterMode(b.dataset.mode));document.querySelectorAll('.quality-card').forEach(b=>b.onclick=()=>enterMode('attributes'));document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');document.querySelector('#openInventory').onclick=()=>enterMode('inventory');document.querySelector('#openAttributes').onclick=()=>enterMode('attributes');
+document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');document.querySelector('#openInventory').onclick=()=>enterMode('inventory');document.querySelector('#openAttributes').onclick=()=>enterMode('attributes');
 document.querySelector('#closeDetail').onclick=closeExpanded;
 document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.closest('#closeDetailBottom')){e.preventDefault();e.stopPropagation();closeExpanded();}});
 }
@@ -1178,7 +1218,7 @@ let p=pages[page]||pages[0];let parts=storyParts(p.text);
 if((p.choices||[]).length===4){let words=String(p.text||'').trim().split(/\s+/);if(words.length>40){let cut=Math.floor(words.length*.65);parts=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')]}}
 storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
 const layout=document.querySelector('.sheet-layout');
-if(!layout.classList.contains('reading-mode')) layout.style.setProperty('--story-columns',getComputedStyle(layout).gridTemplateColumns);
+const enteringStory=!layout.classList.contains('reading-mode');if(enteringStory) layout.style.setProperty('--story-columns',getComputedStyle(layout).gridTemplateColumns);
 layout.classList.add('reading-mode');
 layout.querySelectorAll('.story-tree,.story-panel').forEach(x=>x.remove());
 layout.querySelector('.left-column').style.display='none';
