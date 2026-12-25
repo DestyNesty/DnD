@@ -1235,6 +1235,17 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .sheet-layout.guide-layout>.right-column{grid-area:achievements!important;display:flex!important;grid-template-rows:none!important}
  .sheet-layout.guide-layout>.column{width:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important}
 }
+</style><style id="guide-illustration-only">
+/* La entrada: constelación | ilustración | logros. */
+.sheet-layout.guide-layout > .guide-illustration {display:flex!important;flex-direction:column!important;min-width:0!important;position:relative!important;overflow:hidden!important}
+.sheet-layout.guide-layout > .guide-illustration > .portrait-empty {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;min-height:0!important;position:relative!important;box-sizing:border-box!important}
+.sheet-layout.guide-layout > .guide-illustration .portrait-placeholder {display:block!important}
+@media(min-width:1051px){
+ .sheet-layout.guide-layout {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;grid-template-areas:none!important;grid-template-rows:minmax(0,1fr)!important;gap:12px!important}
+ .sheet-layout.guide-layout > .left-column {grid-column:1!important;grid-row:1!important}
+ .sheet-layout.guide-layout > .guide-illustration {grid-column:2!important;grid-row:1!important}
+ .sheet-layout.guide-layout > .right-column {grid-column:3!important;grid-row:1!important}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1375,7 +1386,9 @@ function showGuide(){
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" transform="translate('+x+' '+y+')"><circle class="star-halo" r="7"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="2"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></g>').join('');
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
- const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();const button=center.querySelector('#history');button.textContent='✦　FICHA DE PERSONAJE　✦';
+ // La guía tiene su propio retrato: nunca reutiliza el inventario ni sus paneles.
+ const center=document.createElement('div');center.className='column center-column guide-illustration';
+ center.innerHTML='<div class="portrait-empty"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="history-overlay" id="history">✦　FICHA DE PERSONAJE　✦</button></div>';
  app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
  app.querySelector('#history').onclick=showCharacterSheet;
 }
