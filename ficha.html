@@ -1459,7 +1459,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .column-detail-view .specialist-list .specialist-attr.quality-weak:before,.column-detail-view .specialist-list .specialist-attr.quality-weak:after,.column-detail-view .specialist-list .specialist-attr.quality-strong:before,.column-detail-view .specialist-list .specialist-attr.quality-strong:after{content:"✧"!important;display:block!important;position:absolute!important;top:3px!important;font-size:10px!important;line-height:1!important;pointer-events:none}
 .column-detail-view .specialist-list .specialist-attr.quality-weak:before,.column-detail-view .specialist-list .specialist-attr.quality-strong:before{left:3px!important}
 .column-detail-view .specialist-list .specialist-attr.quality-weak:after,.column-detail-view .specialist-list .specialist-attr.quality-strong:after{right:3px!important}
-.column-detail-view .specialist-list .specialist-attr b{font-size:1.35rem!important;line-height:1!important}
+.column-detail-view .specialist-list .specialist-attr b{font-size:1.65rem!important;line-height:1!important}
 .column-detail-view .specialist-controls{grid-template-columns:auto 20px auto 20px auto!important;justify-content:center!important;align-items:center!important;gap:7px!important}
 .column-detail-view .specialist-controls .specialist-add,.column-detail-view .specialist-controls .specialist-remove{display:contents!important}
 .column-detail-view .specialist-controls .specialist-add span,.column-detail-view .specialist-controls .specialist-remove span{display:inline!important;white-space:nowrap!important;font-size:.78rem!important}
@@ -1569,7 +1569,7 @@ function setupSpecialist(box){
   box.querySelector('#learnSpecialist').disabled=!pending;
  }
  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i];
-  el.addEventListener('click',()=>{if(remaining()<=0){warn('No quedan puntos para repartir.');return}if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}draft[k]++;render()});
+  el.addEventListener('click',()=>{if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}draft[k]++;render()});
   el.addEventListener('contextmenu',e=>{e.preventDefault();if(draft[k]>0){draft[k]--;render()}else warn('No hay puntos pendientes que quitar en esta cualidad.')});
  });
  box.querySelector('#learnSpecialist').onclick=()=>{if(!Object.values(draft).some(Boolean))return;attrs.forEach(k=>{learned[k]+=draft[k];specialistSession[k]=learned[k];draft[k]=0});render();warn('Cualidades aprendidas.')};
