@@ -913,6 +913,20 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .sheet-layout.reading-mode:not(.mode-open)>.center-column{grid-column:2!important;grid-row:1!important}
  .sheet-layout.reading-mode:not(.mode-open)>.story-panel{grid-column:3!important;grid-row:1!important}
 }
+
+/* Inventario: el desplegable queda dentro del borde de su columna. */
+.sheet-layout .right-column.has-popup > .column-detail-view:has(.detail-inventory) {
+  position:absolute!important; inset:0!important;
+  width:auto!important; height:auto!important;
+  min-width:0!important; max-width:100%!important;
+  box-sizing:border-box!important; margin:0!important;
+  overflow:hidden!important;
+}
+.sheet-layout .right-column.has-popup > .column-detail-view:has(.detail-inventory) .detail-panel,
+.sheet-layout .right-column.has-popup > .column-detail-view:has(.detail-inventory) #detailContent,
+.sheet-layout .right-column.has-popup > .column-detail-view:has(.detail-inventory) .detail-inventory {
+  box-sizing:border-box!important; min-width:0!important; max-width:100%!important;
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
