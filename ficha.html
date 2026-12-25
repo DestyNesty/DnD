@@ -1332,6 +1332,36 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .ambient-player.is-playing .ambient-equalizer i{animation:none}
 }
 
+
+/* Las tres perlas viven dentro del marco de ilustración y comparten una guía fina. */
+.center-column .portrait-empty{position:relative}
+.center-column .view-navigation{
+ position:absolute;z-index:5;top:clamp(22px,5%,48px);left:50%;
+ transform:translateX(-50%);width:min(86%,520px);max-width:520px;
+ display:flex;justify-content:space-between;align-items:flex-start;
+ gap:0;margin:0;padding:0 2px;
+}
+.center-column .view-navigation::before{
+ content:"";position:absolute;z-index:0;left:16.666%;right:16.666%;top:17px;
+ height:1px;background:linear-gradient(90deg,transparent,#9b8057 12%,#d1b27b 50%,#9b8057 88%,transparent);
+ box-shadow:0 0 4px #d4ae6d66;pointer-events:none;
+}
+.center-column .view-pearl{
+ z-index:1;flex:0 1 33.333%;min-width:0;padding:0 3px 4px;
+ display:flex;align-items:center;gap:5px;
+}
+.center-column .pearl-orb{width:34px;height:34px;flex:none}
+.center-column .pearl-label{
+ white-space:normal;text-align:center;line-height:1.2;font-size:.58rem;
+ max-width:100%;text-shadow:0 1px 5px #000;
+}
+@media(max-width:650px){
+ .center-column .view-navigation{width:94%;top:16px}
+ .center-column .view-navigation::before{top:15px}
+ .center-column .pearl-orb{width:29px;height:29px;font-size:14px}
+ .center-column .pearl-label{font-size:.49rem;letter-spacing:.025em}
+}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1367,11 +1397,11 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
 let audioPlayer=null;let soundOn=false;
 function mountViewNavigation(active){
- const head=app.querySelector('.sheet-head');if(!head)return;
- head.querySelector('.view-navigation')?.remove();
+ const illustration=app.querySelector('.center-column .portrait-empty');if(!illustration)return;
+ illustration.querySelector('.view-navigation')?.remove();
  const nav=document.createElement('nav');nav.className='view-navigation';nav.setAttribute('aria-label','Secciones del personaje');
  nav.innerHTML='<button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
- head.append(nav);
+ illustration.append(nav);
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
