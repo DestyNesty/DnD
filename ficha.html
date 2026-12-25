@@ -1396,8 +1396,8 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
-const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
+const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
+const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
 const safeUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 const app=document.querySelector('#app');const token=new URLSearchParams(location.search).get('p');
@@ -1559,7 +1559,10 @@ document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.c
 if(new URLSearchParams(location.search).get('historia')==='1')showCharacterSheet();
 if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.querySelectorAll('.effect-badge').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}
 
-const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
+if(!token)throw Error('Falta el identificador de la ficha en el enlace.');
+const rpcResponse=await fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_player_character',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({token})});
+if(!rpcResponse.ok){const detail=await rpcResponse.text();throw Error('Supabase respondió '+rpcResponse.status+': '+detail.slice(0,240));}
+const data=await rpcResponse.json();if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
 showCharacterSheet=function(){app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),1500)}mountViewNavigation('sheet');bindSheet()};
 showGuide();
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
