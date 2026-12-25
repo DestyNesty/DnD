@@ -1145,6 +1145,44 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 @media(prefers-reduced-motion:reduce){
  .sheet.sheet-entry .sheet-layout > .column > .sheet-panel{animation:none!important}
 }
+/* Ajuste de jerarquía vertical: títulos alineados, rasgos sin solapamientos y armas compactas. */
+.sheet-panel > .sheet-title,
+.sheet-panel > .title-trigger{
+  margin-top:0!important;
+  margin-bottom:8px!important;
+}
+.survival-panel > .sheet-title{margin-top:0!important}
+.traits-panel{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start!important;
+  gap:4px;
+}
+.traits-panel .trait-group{flex:none;min-width:0}
+.traits-panel .trait-group+.trait-group{margin-top:4px;padding-top:7px}
+.traits-panel .trait-group-title{margin:0 0 5px}
+.traits-panel .trait-list{gap:3px}
+.traits-panel .trait-card{min-height:0;padding:4px 7px}
+.weapon-entry{align-items:center;padding:4px;gap:6px}
+.weapon-image{min-height:0!important;height:54px;max-height:54px;aspect-ratio:2/1;overflow:hidden}
+.weapon-copy{gap:2px}
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open)>.right-column{
+  grid-template-rows:minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,.95fr)!important;
+ }
+ .sheet-layout:not(.mode-open)>.right-column>.inventory-panel{
+  grid-row:3!important;height:100%!important;align-self:stretch!important;
+ }
+ .sheet-layout:not(.mode-open)>.right-column>.traits-panel{
+  grid-row:2!important;
+ }
+ .sheet-layout:not(.mode-open)>.right-column>.survival-panel{
+  grid-row:1!important;
+ }
+}
+@media(max-width:1050px){
+ .weapon-image{height:58px;max-height:58px}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1477,42 +1515,3 @@ page=n;storyPart=0;showStory(false)
 }
 
 </script></main></body></html>
-
-/* Ajuste de jerarquía vertical: títulos alineados, rasgos sin solapamientos y armas compactas. */
-.sheet-panel > .sheet-title,
-.sheet-panel > .title-trigger{
-  margin-top:0!important;
-  margin-bottom:8px!important;
-}
-.survival-panel > .sheet-title{margin-top:0!important}
-.traits-panel{
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start!important;
-  gap:4px;
-}
-.traits-panel .trait-group{flex:none;min-width:0}
-.traits-panel .trait-group+.trait-group{margin-top:4px;padding-top:7px}
-.traits-panel .trait-group-title{margin:0 0 5px}
-.traits-panel .trait-list{gap:3px}
-.traits-panel .trait-card{min-height:0;padding:4px 7px}
-.weapon-entry{align-items:center;padding:4px;gap:6px}
-.weapon-image{min-height:0!important;height:54px;max-height:54px;aspect-ratio:2/1;overflow:hidden}
-.weapon-copy{gap:2px}
-@media(min-width:1051px){
- .sheet-layout:not(.mode-open)>.right-column{
-  grid-template-rows:minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,.95fr)!important;
- }
- .sheet-layout:not(.mode-open)>.right-column>.inventory-panel{
-  grid-row:3!important;height:100%!important;align-self:stretch!important;
- }
- .sheet-layout:not(.mode-open)>.right-column>.traits-panel{
-  grid-row:2!important;
- }
- .sheet-layout:not(.mode-open)>.right-column>.survival-panel{
-  grid-row:1!important;
- }
-}
-@media(max-width:1050px){
- .weapon-image{height:58px;max-height:58px}
-}
