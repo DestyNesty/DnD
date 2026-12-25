@@ -1126,6 +1126,7 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
+let audioPlayer=null;let soundOn=false;
 try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
 showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet()};
 showGuide();
@@ -1243,7 +1244,7 @@ function choiceEffect(from,to,choice){
  const effects={1:{honor:-2,alignment:'Nigromante'},4:{honor:1,alignment:'Druida'},2:{honor:2,alignment:'Druida'},3:{honor:-2,alignment:'Nigromante'},5:{honor:1,alignment:'Druida'},6:{honor:-2,alignment:'Nigromante'},8:{honor:0},9:{honor:1},10:{honor:0},11:{honor:0}};
  return {honor:Number(choice.honor??effects[to]?.honor??0),alignment:choice.alignment||effects[to]?.alignment||''};
 }
-let storyChoices=[];let audioPlayer=null;let soundOn=false;
+let storyChoices=[];
 // Modo de prueba: las decisiones solo viven en esta sesión de la página.
 const STORY_TEST=true;
 let testTrail=[0];
