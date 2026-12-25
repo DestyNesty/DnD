@@ -1460,9 +1460,7 @@ function mountViewNavigation(active){
    if(view==='character')showGuide();
    else if(view==='sheet')showCharacterSheet();
    else {
-    // Trasfondo necesita la estructura de la ficha; si venimos de la guía,
-    // reconstruirla antes de activar la vista narrativa.
-    if(!document.querySelector('.sheet-layout'))showCharacterSheet();
+    showCharacterSheet();
     showStory(false);
    }
   });
@@ -1579,16 +1577,11 @@ el.addEventListener('mouseenter',()=>showTip(el,txt));el.addEventListener('mouse
 if(el.classList.contains('status-chip')||el.classList.contains('vital-row')||el.classList.contains('need-diamond')||el.classList.contains('weapon-dexterity'))el.addEventListener('click',()=>tip.hidden?showTip(el,txt):hideTip());
 });
 window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);
-if(!sheetActionEventsBound){
- sheetActionEventsBound=true;
- app.addEventListener('click',e=>{
-  const trigger=e.target.closest('#openArtifact,#openInventory,.inventory-summary .inventory-stat,#openAttributes,.quality-grid .quality-card');
-  if(!trigger||!app.contains(trigger))return;
-  if(trigger.matches('#openArtifact'))enterMode('artifact');
-  else if(trigger.matches('#openInventory,.inventory-summary .inventory-stat'))enterMode('inventory');
-  else if(trigger.matches('#openAttributes,.quality-grid .quality-card'))enterMode('attributes');
- });
-}
+document.querySelector('#openArtifact')?.addEventListener('click',()=>enterMode('artifact'));
+document.querySelector('#openInventory')?.addEventListener('click',()=>enterMode('inventory'));
+document.querySelectorAll('.inventory-summary .inventory-stat').forEach(el=>el.addEventListener('click',()=>enterMode('inventory')));
+document.querySelector('#openAttributes')?.addEventListener('click',()=>enterMode('attributes'));
+document.querySelectorAll('.quality-grid .quality-card').forEach(el=>el.addEventListener('click',()=>enterMode('attributes')));
 document.querySelector('#closeDetail').onclick=closeExpanded;
 document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.closest('#closeDetailBottom')||e.target===e.currentTarget){e.preventDefault();e.stopPropagation();closeExpanded();}});
 }
@@ -1752,7 +1745,8 @@ layout.querySelectorAll('.story-tree,.story-panel').forEach(x=>x.remove());
 layout.querySelector('.left-column').style.display='none';
 layout.querySelector('.right-column').style.display='none';
 const center=layout.querySelector('.center-column');
-center.querySelector('#openArtifact').style.display='none';
+const artifactButton=center.querySelector('#openArtifact');
+if(artifactButton)artifactButton.style.display='none';
 mountViewNavigation('story');bindAmbientPlayer();
 let panel=document.createElement('section');panel.className='story-panel';
 panel.innerHTML='<div class="story" style="visibility:hidden">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div>';
