@@ -1138,6 +1138,22 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .specialist-list .specialist-attr span{
  font-size:clamp(.95rem,1.15vw,1.2rem)!important;
 }
+
+/* Mismo reparto de columnas en todas las vistas de la ficha. */
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open){
+  grid-template-columns:minmax(0,.8fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1.25fr)!important;
+  gap:12px!important;
+ }
+ .sheet-layout.reading-mode:not(.mode-open)>.story-tree,
+ .sheet-layout.reading-mode:not(.mode-open)>.story-panel,
+ .sheet-layout.artifact-reading-mode>.column,
+ .sheet-layout.guide-layout>.guide-card{min-width:0!important;box-sizing:border-box}
+}
+/* Nombres de cualidades: incremento discreto de 2 px. */
+.sheet-layout .attributes-popup .specialist-list .specialist-attr span{
+ font-size:calc(.60rem + 2px)!important;
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
