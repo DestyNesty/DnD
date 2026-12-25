@@ -1135,13 +1135,11 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .inventory-summary [role="button"]:focus-visible{outline:1px solid #d9bd8c;outline-offset:3px}
 
 /* Entrada de las cartas: aparición individual desde abajo, sin recortes. */
-.sheet.sheet-entry .sheet-layout > .column > .sheet-panel,
-.sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty {
+.sheet.sheet-entry .sheet-layout > .column > .sheet-panel {
  animation:sheet-card-rise .65s cubic-bezier(.16,1,.3,1) both;
 }
 .sheet.sheet-entry .sheet-layout > .left-column > .sheet-panel:nth-child(1){animation-delay:.05s}
 .sheet.sheet-entry .sheet-layout > .left-column > .sheet-panel:nth-child(2){animation-delay:.16s}
-.sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty{animation-delay:.22s}
 .sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(1){animation-delay:.28s}
 .sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(2){animation-delay:.36s}
 .sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(3){animation-delay:.44s}
@@ -1151,8 +1149,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  to{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
- .sheet.sheet-entry .sheet-layout > .column > .sheet-panel,
- .sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty{animation:none!important}
+ .sheet.sheet-entry .sheet-layout > .column > .sheet-panel{animation:none!important}
 }
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
