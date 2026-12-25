@@ -1360,14 +1360,47 @@ const skillCards=(arr)=>arr.length?arr.map(x=>'<button type="button" class="trai
 const detailHtml='<div class="detail-view" id="detailView"><section class="sheet-panel detail-panel"><button class="detail-close" id="closeDetail" aria-label="Volver a la ficha">×</button><div id="detailContent"></div></section></div>';
 return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(shownName)+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div>'+
 '<div class="sheet-layout"><div class="column left-column"><section class="sheet-panel"><h2 class="sheet-title">ATRIBUTOS</h2><div class="vital-rows"><div class="vital-row" tabindex="0" role="img" aria-label="Puntos de vida. Consulta la regla." data-tip="Puntos de vida · Puedes restaurarlos hasta tu máximo. Si llegan a cero, caes; si no te reaniman en dos turnos, mueres. Durante el combate no conoces tu cifra exacta: debes guiarte por tu intuición."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Puntos de vida</span><b>'+esc(statesData.Vida)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Armadura. Consulta la regla." data-tip="Armadura · Cuando recibes un ataque, el daño se descuenta primero de la armadura y después de la vida. La armadura no puede restaurarse durante el combate."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Túnica básica de Duelista</span><b>'+esc(statesData.Armadura)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Agilidad. Consulta la regla." data-tip="Agilidad · Determina el máximo de casillas que puedes avanzar de una vez. En combates bajo el agua obtienes un bono adicional de agilidad."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Agilidad en combate</span><b>'+esc(statesData.Agilidad)+'</b></div></div></section><section class="sheet-panel"><button class="sheet-title title-trigger" id="openAttributes">VER TUS CUALIDADES</button><div class="quality-grid"><button type="button" class="quality-card quality-weak"><span>Debilidad</span><b>Fuerza <strong>'+ (attrsData.Fuerza>0?'+':'')+esc(attrsData.Fuerza)+'</strong></b></button><button type="button" class="quality-card quality-strong"><span>Fortaleza</span><b>Salvación <strong>+'+esc(attrsData.Salvación)+'</strong></b></button></div></section><section class="sheet-panel"><h2 class="sheet-title">Armamento</h2><div class="weapon-dexterity" tabindex="0" data-tip="Destreza · Si empuñas un arma de tu clase, sumas tus puntos de destreza al daño. Cada combate que venzas con ese tipo de arma sin ser abatido te concede +3 puntos de destreza, que se acumula y mejora tus tiradas de ataque.">Bono de destreza con armas de '+esc(d.className||'Duelista')+': <b>'+esc(attrsData.Maniobra)+'</b></div><div class="weapon-list">'+weaponHtml+'</div></section></div>'+
-'<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><button class="history-overlay" id="history">✦　TRASFONDO　✦</button></div></div>'+
+'<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><div class="ambient-player"><button type="button" class="ambient-toggle" aria-label="Reproducir música ambiental">▶</button><span class="ambient-status">Música ambiental</span><span class="ambient-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div></div>'+
 '<div class="column right-column"><section class="sheet-panel survival-panel"><h2 class="sheet-title">Supervivencia</h2><div class="needs">'+needs.map(([k,v,max])=>{let n=Number(String(v).split('/')[0].trim());if(!Number.isFinite(n))n=1;n=Math.max(0,Math.min(max,n));const needTips={Nutrición:'Nutrición · Parte de 100 puntos. Pierdes 10 en cada exploración de una zona. Si llega a cero, entras en inanición y pierdes 10 puntos de vida por turno.',Cordura:'Cordura · Parte de 100 puntos. Pierdes 10 por cada muerte que cometes y 10 permanentes al presenciar la muerte de un compañero. Puedes recuperarla con drogas leves o descansos seguros.',Oxígeno:'Oxígeno · Las máscaras filtradoras y otros equipos te proporcionan aguante para explorar zonas alejadas del abismo. Necesitas suficiente oxígeno para poder acceder a cada zona.'};return '<div class="need-diamond" tabindex="0" data-tip="'+esc(needTips[k])+'"><div class="need-head"><span class="need-name"><i aria-hidden="true">'+svgIcon(k==='Nutrición'?'<path d="M5 3v7m3-7v7m-6-7v7q0 3 3 3v8m13-18q-6 4-6 11h6m0-11v18"/>':k==='Cordura'?'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>':'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>')+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b></div><div class="diamond-track" style="--fill:'+(n/10*100)+'%">'+Array.from({length:10},(_,i)=>'<i class="'+(i<n?'filled':'')+'"></i>').join('')+'</div></div>'}).join('')+'</div><div class="status-strip" aria-label="Estados temporales"></div></section><section class="sheet-panel compact-trait-panel traits-panel"><h2 class="sheet-title">Rasgos</h2><div class="trait-group"><h3 class="trait-group-title">Habilidades</h3><div class="trait-list">'+skillCards(skills)+'</div></div><div class="trait-group"><h3 class="trait-group-title">Debilidades</h3><div class="trait-list">'+skillCards(weaknesses)+'</div></div></section><section class="sheet-panel inventory-panel"><button class="sheet-title title-trigger" id="openInventory">VER TU INVENTARIO</button><div class="inventory-summary"><button type="button" class="quality-card inventory-stat" aria-label="Abrir inventario"><span>Créditos</span><b class="credit-amount">600c</b></button><button type="button" class="quality-card inventory-stat" aria-label="Abrir inventario"><span>Objetos</span><b class="inventory-count">'+inventory.filter(x=>x.name!=='Créditos').length+'</b></button></div><div class="inventory-preview"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div></section></div>'+detailHtml+'</div><div class="sheet-foot"></div></div>';
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
 let audioPlayer=null;let soundOn=false;
+function mountViewNavigation(active){
+ const head=app.querySelector('.sheet-head');if(!head)return;
+ head.querySelector('.view-navigation')?.remove();
+ const nav=document.createElement('nav');nav.className='view-navigation';nav.setAttribute('aria-label','Secciones del personaje');
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
+ head.append(nav);
+ nav.querySelectorAll('.view-pearl').forEach(button=>{
+  const selected=button.dataset.view===active;
+  button.classList.toggle('is-active',selected);
+  button.setAttribute('aria-pressed',String(selected));
+  button.addEventListener('click',()=>{
+   const view=button.dataset.view;
+   if(view==='character')showGuide();
+   else if(view==='sheet')showCharacterSheet();
+   else showStory(false);
+  });
+ });
+}
+function bindAmbientPlayer(){
+ const player=app.querySelector('.ambient-player');if(!player)return;
+ const button=player.querySelector('.ambient-toggle'),status=player.querySelector('.ambient-status');
+ const url=safeUrl(character?.ambientAudio||'');
+ if(!url){button.disabled=true;button.textContent='♪';status.textContent='Sin música ambiental';return}
+ button.disabled=false;
+ const update=()=>{button.textContent=soundOn?'Ⅱ':'▶';button.setAttribute('aria-label',soundOn?'Pausar música ambiental':'Reproducir música ambiental');player.classList.toggle('is-playing',soundOn);status.textContent=soundOn?'Reproduciendo ambiente':'Música ambiental';};
+ update();
+ button.onclick=()=>{
+  if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true;audioPlayer.addEventListener('play',()=>{soundOn=true;update()});audioPlayer.addEventListener('pause',()=>{soundOn=false;update()});}
+  if(soundOn){audioPlayer.pause();return}
+  if(audioPlayer.src!==url)audioPlayer.src=url;
+  audioPlayer.play().then(()=>{soundOn=true;update()}).catch(()=>{status.textContent='No se pudo reproducir el audio';});
+ };
+}
 try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
-showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),1500)}bindSheet()};
+showCharacterSheet=function(){app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),1500)}mountViewNavigation('sheet');bindSheet()};
 showGuide();
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
 const pathChoice=character.pathChoice||'2.2';const divinity=character.divinity||'Jesucristo';
@@ -1445,7 +1478,7 @@ svgIcon('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12"
 svgIcon('<circle cx="12" cy="12" r="8"/><path d="M4 12h16M8 9v6m4-6v6m4-6v6"/>')
 ];
 function bindSheet(){
-document.querySelector('#history').onclick=()=>{page=0;storyPart=0;storyChoices=[];testTrail=[0];showStory(false)};
+bindAmbientPlayer();
 const strip=document.querySelector('.status-strip');
 if(strip){strip.innerHTML='<span class="status-label">Estados temporales</span>'+statusData.map(([n,d],i)=>'<button type="button" class="status-chip is-active" aria-label="'+esc(n)+'" data-tip="'+esc(n+' · '+d)+'"><span aria-hidden="true">'+statusIcons[i]+'</span></button>').join('');}
 const tip=document.createElement('div');tip.className='floating-tip';tip.hidden=true;document.body.appendChild(tip);
@@ -1474,9 +1507,9 @@ function showGuide(){
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" transform="translate('+x+' '+y+')"><circle class="star-halo" r="7"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="2"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></g>').join('');
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
- const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();const button=center.querySelector('#history');button.textContent='✦　FICHA DE PERSONAJE　✦';
+ const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();
  app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
- app.querySelector('#history').onclick=showCharacterSheet;
+ mountViewNavigation('character');bindAmbientPlayer();
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
 let storyPart=0;
@@ -1609,8 +1642,7 @@ layout.querySelector('.left-column').style.display='none';
 layout.querySelector('.right-column').style.display='none';
 const center=layout.querySelector('.center-column');
 center.querySelector('#openArtifact').style.display='none';
-center.querySelector('#history').textContent='✦　FICHA DE PERSONAJE　✦';
-center.querySelector('#history').onclick=showCharacterSheet;
+mountViewNavigation('story');bindAmbientPlayer();
 let panel=document.createElement('section');panel.className='story-panel';
 panel.innerHTML='<div class="story" style="visibility:hidden">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div>';
 layout.append(panel);
