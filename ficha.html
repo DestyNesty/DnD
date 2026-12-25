@@ -902,6 +902,17 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   aspect-ratio:1/1!important;height:auto!important;flex:none!important;
  }
 }
+
+@media(min-width:1051px){
+ .sheet-layout.reading-mode:not(.mode-open){
+  grid-template-columns:var(--story-columns)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;
+ }
+ .sheet-layout.reading-mode:not(.mode-open)>.story-tree{grid-column:1!important;grid-row:1!important}
+ .sheet-layout.reading-mode:not(.mode-open)>.center-column{grid-column:2!important;grid-row:1!important}
+ .sheet-layout.reading-mode:not(.mode-open)>.story-panel{grid-column:3!important;grid-row:1!important}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1138,6 +1149,7 @@ let p=pages[page]||pages[0];let parts=storyParts(p.text);
 if((p.choices||[]).length===4){let words=String(p.text||'').trim().split(/\s+/);if(words.length>40){let cut=Math.floor(words.length*.65);parts=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')]}}
 storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
 const layout=document.querySelector('.sheet-layout');
+if(!layout.classList.contains('reading-mode')) layout.style.setProperty('--story-columns',getComputedStyle(layout).gridTemplateColumns);
 layout.classList.add('reading-mode');
 layout.querySelectorAll('.story-tree,.story-panel').forEach(x=>x.remove());
 layout.querySelector('.left-column').style.display='none';
