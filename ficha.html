@@ -1485,7 +1485,11 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   box-sizing:border-box!important;
  }
 }
-</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+</style><style>
+/* Las descripciones de armas se muestran completas, sin elipsis. */
+.weapon-description{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
+</style>
+</head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
@@ -1537,9 +1541,9 @@ const statesData={Vida:20,Armadura:3,Agilidad:8,Nutrición:10,Cordura:10,Oxígen
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(d.attributes||{})};
 const mainData=d.main||{};const mainName=mainData.name||'Espada curvada';
 const chosen=WEAPON_CATALOG.find(w=>w.name===mainName)||{type:mainData.type||'CaC',damage:mainData.damage||'15',range:mainData.range||'3',optimalRange:mainData.optimalRange||mainData.range||'3',effect:mainData.effect||'',description:mainData.description||''};
-const normalizeWeapon=w=>{const legacy=String(w.type||'');return {...w,description:String(w.description||WEAPON_CATALOG.find(x=>x.name===w.name)?.description||'').slice(0,40),attackTypes:Array.isArray(w.attackTypes)?w.attackTypes:['CaC','DaD'].filter(t=>legacy.includes(t)),effects:Array.isArray(w.effects)?w.effects:[w.effect,...(legacy.includes('??')?['??']:[]),...(w.reload?['Recarga']:[])].filter(Boolean)}};const mainWeapon={...normalizeWeapon({...chosen,...mainData}),name:mainName,rarity:chosen.rarity||'Común',weaponClass:mainData.weaponClass||mainData.className||chosen.className||'Duelista',align:'left'};
+const normalizeWeapon=w=>{const legacy=String(w.type||'');return {...w,description:String(w.description||WEAPON_CATALOG.find(x=>x.name===w.name)?.description||'').slice(0,50),attackTypes:Array.isArray(w.attackTypes)?w.attackTypes:['CaC','DaD'].filter(t=>legacy.includes(t)),effects:Array.isArray(w.effects)?w.effects:[w.effect,...(legacy.includes('??')?['??']:[]),...(w.reload?['Recarga']:[])].filter(Boolean)}};const mainWeapon={...normalizeWeapon({...chosen,...mainData}),name:mainName,rarity:chosen.rarity||'Común',weaponClass:mainData.weaponClass||mainData.className||chosen.className||'Duelista',align:'left'};
 const supportData=d.secondary||d.support||{};const supportName=supportData.name||'Cuchillo básico';const supportBase=WEAPON_CATALOG.find(w=>w.name===supportName)||{};
-const supportWeapon={...normalizeWeapon({...supportBase,...supportData}),name:supportName,damage:supportData.damage??supportBase.damage??'6',range:supportData.range??supportBase.range??'1',optimalRange:supportData.optimalRange??supportBase.optimalRange??supportData.range??'1',description:String(supportData.description||supportBase.description||'Hoja sencilla, gastada por el uso cotidiano.').slice(0,40),attackTypes:Array.isArray(supportData.attackTypes)?supportData.attackTypes:(supportBase.attackTypes||['CaC']),effects:Array.isArray(supportData.effects)?supportData.effects:(supportBase.effects||[]),rarity:supportBase.rarity||'Común',weaponClass:supportBase.className||supportData.weaponClass||supportData.className||'secundarias',align:'right'};
+const supportWeapon={...normalizeWeapon({...supportBase,...supportData}),name:supportName,damage:supportData.damage??supportBase.damage??'6',range:supportData.range??supportBase.range??'1',optimalRange:supportData.optimalRange??supportBase.optimalRange??supportData.range??'1',description:String(supportData.description||supportBase.description||'Hoja sencilla, gastada por el uso cotidiano.').slice(0,50),attackTypes:Array.isArray(supportData.attackTypes)?supportData.attackTypes:(supportBase.attackTypes||['CaC']),effects:Array.isArray(supportData.effects)?supportData.effects:(supportBase.effects||[]),rarity:supportBase.rarity||'Común',weaponClass:supportBase.className||supportData.weaponClass||supportData.className||'secundarias',align:'right'};
 const weapons=[mainWeapon,supportWeapon];
 const needs=[['Nutrición',statesData.Nutrición,10],['Cordura',statesData.Cordura,10],['Oxígeno',statesData.Oxígeno,10]];
 const pathChoice=d.pathChoice||'1.2';const divinity=d.divinity||'Jesucristo';
