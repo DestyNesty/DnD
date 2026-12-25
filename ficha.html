@@ -1309,7 +1309,12 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 .ambient-toggle:disabled{opacity:.45;cursor:not-allowed}
 .ambient-status{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.ambient-status{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;letter-spacing:.045em}
+.ambient-status{
+ overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;
+ max-width:calc(100% - 115px);letter-spacing:.045em;text-align:center;
+ line-height:1.2;align-self:center;
+}
+.ambient-toggle,.ambient-volume{align-self:center;position:relative;top:-3px}
 .ambient-volume{
  width:58px;max-width:16%;height:4px;cursor:pointer;flex:none;
  accent-color:currentColor;color:inherit;
@@ -1402,7 +1407,8 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .center-column .pearl-label{font-size:.46rem;letter-spacing:.025em}
  .center-column .ambient-player{min-height:23px;padding:2px 5px;gap:5px}
  .center-column .ambient-toggle{width:18px;height:18px}
- .center-column .ambient-status{font-size:.51rem!important}
+ .center-column .ambient-status{font-size:.51rem!important;max-width:calc(100% - 90px)}
+ .center-column .ambient-toggle,.center-column .ambient-volume{top:-2px}
 }
 
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
