@@ -1111,8 +1111,7 @@ document.querySelector('#openArtifact').onclick=()=>enterMode('artifact');docume
 document.querySelector('#closeDetail').onclick=closeExpanded;
 document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.closest('#closeDetailBottom')){e.preventDefault();e.stopPropagation();closeExpanded();}});
 }
-bindSheet();
-if(new URLSearchParams(location.search).get('historia')==='1')document.querySelector('#history').click();
+if(new URLSearchParams(location.search).get('historia')==='1')showCharacterSheet();
 if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.querySelectorAll('.effect-badge').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}
 
 let characterRef=character;
