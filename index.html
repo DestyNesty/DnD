@@ -106,7 +106,7 @@ body:has(.story-shell){background:radial-gradient(ellipse at 50% 0,#26313b,#0b11
 
 .story-layout{max-width:1120px;grid-template-columns:minmax(150px,.48fr) repeat(2,minmax(0,1fr));align-items:start}
 .story-tree{border:1px solid #67563f;background:#17171b;padding:14px;color:#d9bd8c;max-height:620px;overflow:auto}
-.tree-title{text-align:center;font-size:.8rem;letter-spacing:.08em}.story-tree ol{list-style:none;padding:0;margin:14px 0}.story-tree li{border-left:1px solid #806b4c;padding:5px 8px;font-size:.75rem}.story-tree .fog{color:#777;filter:blur(1px)}.tree-hint{font-size:.72rem;color:#a89a83}.sound-toggle{font-size:.7rem;padding:5px}
+.tree-title{text-align:center;font-size:.8rem;letter-spacing:.08em}.story-tree ol{list-style:none;padding:0;margin:14px 0}.story-tree li{border-left:1px solid #806b4c;padding:5px 8px;font-size:.75rem}.story-tree .fog{color:#777;filter:blur(1px)}.tree-hint{font-size:.72rem;color:#a89a83}.sound-toggle{font-size:.7rem;padding:5px}.ambient-player{margin-top:9px;width:100%;aspect-ratio:16/9;max-height:180px;border:1px solid #806b4c;background:#000}.ambient-player iframe{display:block;width:100%;height:100%;border:0}
 .story-term{color:#e5c28a;font-style:normal;text-shadow:0 0 8px #a77a4655}
 .story-enter .story{animation:story-reveal .35s ease-out}
 @keyframes story-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -177,7 +177,7 @@ function choiceEffect(from,to,choice){
  const effects={1:{honor:-2,alignment:'Nigromante'},4:{honor:1,alignment:'Druida'},2:{honor:2,alignment:'Druida'},3:{honor:-2,alignment:'Nigromante'},5:{honor:1,alignment:'Druida'},6:{honor:-2,alignment:'Nigromante'},8:{honor:0},9:{honor:1},10:{honor:0},11:{honor:0}};
  return {honor:Number(choice.honor??effects[to]?.honor??0),alignment:choice.alignment||effects[to]?.alignment||''};
 }
-let storyChoices=[];let audioPlayer=null;let soundOn=false;
+let storyChoices=[];let soundOn=false;
 // Modo de prueba: las decisiones solo viven en esta sesión de la página.
 const STORY_TEST=true;
 let testTrail=[0];
@@ -222,7 +222,31 @@ function branch(i,depth=0,visited=new Set()){
 }
 tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><ol>'+branch(0)+'</ol><p class="tree-hint">'+(storyChoices.length?'Decisiones tomadas: '+storyChoices.length:'El destino permanece oculto.')+'</p><div class="honor-meter" role="img" aria-label="'+(honor<0?'Honor negativo':honor>0?'Honor positivo':'Honor neutral')+'"><div class="honor-labels"><span>− Honor</span><span>+ Honor</span></div><svg viewBox="0 0 160 55" aria-hidden="true"><path d="M80 12 L80 47 M65 48 H95" stroke="#b99b6b" stroke-width="2.5" fill="none"/><g transform="rotate('+Math.max(-25,Math.min(25,-honor*5))+' 80 13)"><path d="M27 13 H133 M35 13 L22 34 H48 Z M125 13 L112 34 H138 Z" stroke="#d6b77e" stroke-width="2" fill="#a1845733"/><circle cx="80" cy="13" r="4" fill="#d6b77e"/></g></svg></div><button class="sound-toggle" type="button">'+(soundOn?'Silenciar ambiente':'Activar ambiente')+'</button>';
 layout.prepend(tree);
-tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint').textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
+const soundButton=tree.querySelector('.sound-toggle');
+soundButton.onclick=()=>{
+ const raw=String(character.ambientAudio||'').trim();
+ if(!raw){tree.querySelector('.tree-hint').textContent='Sin pista ambiental asignada.';return}
+ let videoId='';
+ try{
+  const u=new URL(raw);
+  if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))videoId=u.pathname.split('/').filter(Boolean)[0]||'';
+  else if(u.hostname.includes('youtube.com'))videoId=u.searchParams.get('v')||u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1]||'';
+ }catch(_){}
+ if(!/^[A-Za-z0-9_-]{11}$/.test(videoId)){tree.querySelector('.tree-hint').textContent='Enlace de YouTube no válido. Usa un enlace normal de vídeo.';return}
+ if(soundOn){
+  tree.querySelector('.ambient-player')?.remove();soundOn=false;
+  soundButton.textContent='Activar ambiente';return;
+ }
+ const frame=document.createElement('div');frame.className='ambient-player';
+ const iframe=document.createElement('iframe');
+ iframe.title='Reproductor de música ambiental de YouTube';
+ iframe.allow='autoplay; encrypted-media; picture-in-picture; web-share';
+ iframe.referrerPolicy='strict-origin-when-cross-origin';
+ iframe.allowFullscreen=true;
+ iframe.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&controls=1&loop=1&playlist='+videoId;
+ frame.append(iframe);soundButton.insertAdjacentElement('afterend',frame);
+ soundOn=true;soundButton.textContent='Detener ambiente';
+};
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.story-portrait img');if(img)img.src=safeUrl(scene);else document.querySelector('.story-portrait-inner').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
 let panel=document.querySelector('.story-panel');panel.classList.add('story-enter');
 let prose=panel.querySelector('.story');
