@@ -1447,7 +1447,7 @@ tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambie
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.portrait-empty img');if(img)img.src=safeUrl(scene);else document.querySelector('.portrait-placeholder').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
 let activePanel=document.querySelector('.story-panel');if(enteringStory)activePanel.classList.add('story-enter');
 let prose=activePanel.querySelector('.story');
-if(enteringStory&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  // Measure the rendered lines without changing the layout or the text.
  const walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),runs=[];let n;
  while(n=walker.nextNode()){
