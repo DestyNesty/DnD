@@ -1058,6 +1058,27 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .inventory-popup .inv-row span{min-width:0;overflow-wrap:anywhere}
 @keyframes inventory-rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.sheet-layout .right-column.has-popup>.inventory-popup{animation:none!important}}
+
+.specialist-intro{text-align:center;color:#e5cda6;font-size:.85rem;line-height:1.35;flex:none}
+.specialist-intro p{margin:5px 0 10px}.specialist-intro strong{letter-spacing:.08em}
+.specialist-list .specialist-attr{font:inherit;color:#e5cda6;cursor:pointer;transition:background .15s,box-shadow .15s;min-width:0}
+.specialist-list .specialist-attr[data-level="1"]{background:#3d3024;border-color:#b99561;box-shadow:inset 0 0 12px #b9956133}
+.specialist-list .specialist-attr[data-level="2"]{background:#594329;border-color:#e4bd7c;box-shadow:inset 0 0 18px #e4bd7c66}
+.specialist-feedback{min-height:1.4em;text-align:center;color:#f0bb83;font-size:.78rem}
+.specialist-controls{display:flex;align-items:center;justify-content:center;gap:12px;color:#cbb99c;font-size:.8rem;flex:none}
+#learnSpecialist{background:#30261e;color:#ead3a9;border:1px solid #9b7c4f;padding:6px 12px;font:inherit;cursor:pointer}
+#learnSpecialist:disabled{opacity:.5;cursor:default}
+.guide-layout .guide-sigil{fill:none;stroke:#987449;stroke-width:.35;opacity:.8}
+.guide-layout .guide-star .star-halo{fill:#b99561;opacity:.12;stroke:none}
+.guide-layout .guide-star .star-ray,.guide-layout .guide-star .star-core{fill:#a28b68;stroke:none}
+.guide-layout .guide-star .star-spark{stroke:#ad9065;fill:none;stroke-width:.8}
+.guide-layout .guide-star.lit .star-halo{fill:#ffd68b;opacity:.6;filter:blur(3px)}
+.guide-layout .guide-star.lit .star-ray,.guide-layout .guide-star.lit .star-core{fill:#fff0c8;stroke:none;filter:drop-shadow(0 0 3px #ffc66d)}
+.guide-layout .guide-star.lit .star-spark{stroke:#ffe0a2;animation:star-twinkle 1.8s ease-in-out infinite alternate}
+@keyframes star-twinkle{from{opacity:.25}to{opacity:1}}
+.guide-progress span{border:1px solid #806b4c;background:#17171b;padding:8px 4px;flex:1}
+.guide-progress{border:0}
+@media(prefers-reduced-motion:reduce){.guide-layout .guide-star .star-spark{animation:none!important}}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1101,6 +1122,23 @@ if(divinity==='Jesucristo')skillItems.push({name:'Traza divina · Jesucristo',de
 const weaknessItems=[];if(pathChoice==='1.2')weaknessItems.push({name:'Cuerpo entre la vida y la muerte',description:'Su cuerpo permanece en conflicto entre la vida y la muerte. Cuando cae abatido y debe reanimarse, necesita un turno adicional.'});if(divinity==='Jesucristo')weaknessItems.push({name:'Voto de Jesucristo',description:'No puede comer ni curarse durante el periodo restringido por su deidad (día o noche, según la deidad elegida).'});
 const inventory=character.inventory||[];
 function closeExpanded(){const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView');document.querySelectorAll('.column').forEach(col=>col.classList.remove('has-popup'));view.className='detail-view';view.style.removeProperty('--popup-anchor');layout.appendChild(view);if(layout.classList.contains('artifact-reading-mode'))showCharacterSheet();}
+function setupSpecialist(box){
+ const key='dnd-specialist-'+token, base={...attrsData};
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ const learned=Object.fromEntries(attrs.map(k=>[k,Math.max(0,Math.min(2,Number(saved[k])||0))]));
+ let draft=Object.fromEntries(attrs.map(k=>[k,0])),timer;
+ const remaining=()=>5-Object.values(learned).reduce((a,b)=>a+b,0)-Object.values(draft).reduce((a,b)=>a+b,0);
+ const feedback=box.querySelector('.specialist-feedback');
+ function warn(msg){feedback.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>feedback.textContent='',1200)}
+ function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
+ box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
+ const k=attrs[i];
+ el.addEventListener('click',()=>{if(draft[k]>=2){warn('No puedes asignar más de 2 puntos a una misma cualidad por reparto.');return}if(remaining()<=0){warn('No quedan puntos por repartir.');return}draft[k]++;render()});
+ el.addEventListener('contextmenu',e=>{e.preventDefault();if(draft[k]>0){draft[k]--;render()}});
+ });
+ box.querySelector('#learnSpecialist').onclick=()=>{attrs.forEach(k=>{learned[k]+=draft[k];draft[k]=0});try{localStorage.setItem(key,JSON.stringify(learned))}catch(e){warn('No se pudo guardar el reparto en este navegador.')}render()};
+ render();
+}
 function enterMode(mode){
  const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView'),box=document.querySelector('#detailContent');
  if(mode==='artifact'){
@@ -1122,7 +1160,8 @@ function enterMode(mode){
  if(mode==='inventory'){
   box.innerHTML='<h2>Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
-  box.innerHTML='<h2>Cualidades</h2><div class="attribute-list">'+attrs.map(k=>'<div class="attr"><span>'+esc(k)+'</span><b>'+(attrsData[k]>0?'+':'')+esc(attrsData[k])+'</b></div>').join('')+'</div>';
+  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><strong>BONOS DE ESPECIALISTA</strong><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div>Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span>◧ | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span>◨ | quitar</span></div>';
+  setupSpecialist(box);
  }
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
  target.appendChild(view);target.classList.add('has-popup');
@@ -1175,8 +1214,8 @@ function showGuide(){
  const d=character, symbol=d.artifactSymbol||'𖡄';
  const count=6, unlocked=1;
  const points=[[109,52],[139,76],[112,102],[86,85],[79,139],[116,163]];
- const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'"><circle cx="'+x+'" cy="'+y+'" r="4"/><path d="M'+x+' '+(y-7)+'v14 M'+(x-7)+' '+y+'h14"/></g>').join('');
- const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width="1"/>'+stars+'</svg>';
+ const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" transform="translate('+x+' '+y+')"><circle class="star-halo" r="7"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="2"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></g>').join('');
+ const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();const button=center.querySelector('#history');button.textContent='✦　FICHA DE PERSONAJE　✦';
  app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
