@@ -1157,6 +1157,22 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .specialist-list .specialist-attr span{
  font-size:calc(.60rem + 2px)!important;
 }
+
+/* Ficha inicial: conservar el reparto de la ficha base, sin afectar a las demás vistas. */
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout){
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.25fr)!important;
+  gap:12px!important;
+ }
+}
+.sheet-layout>.left-column.has-popup>.attributes-popup{
+ left:0!important;right:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+.sheet-layout .attributes-popup .detail-panel,
+.sheet-layout .attributes-popup #detailContent,
+.sheet-layout .attributes-popup .specialist-list,
+.sheet-layout .attributes-popup .specialist-attr{min-width:0!important;box-sizing:border-box}
+.sheet-layout .attributes-popup .specialist-attr span{overflow-wrap:anywhere}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
