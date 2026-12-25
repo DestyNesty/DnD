@@ -1485,6 +1485,8 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   box-sizing:border-box!important;
  }
 }
+.guide-level{min-height:58px;display:flex;align-items:center;justify-content:center;width:100%;background:linear-gradient(90deg,#28232a,#3a302b,#28232a);border:1px solid #806b4c;color:#ead9bb;letter-spacing:.2em;font-family:Georgia,serif;font-size:.92rem}
+.guide-sessions{text-align:center;color:#d5c7b1;margin:8px 0 0;font-size:.8rem}
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
@@ -1565,14 +1567,15 @@ let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEve
 function mountViewNavigation(active){
  const nav=app.querySelector('.center-column .view-navigation');if(!nav)return;
  nav.innerHTML='';
- nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
   button.setAttribute('aria-pressed',String(selected));
   button.addEventListener('click',()=>{
    const view=button.dataset.view;
-   if(view==='character')showGuide();
+   if(view==='artifact'){showCharacterSheet();enterMode('artifact');}
+   else if(view==='character')showGuide();
    else if(view==='sheet')showCharacterSheet();
    else {
     showCharacterSheet();
@@ -1646,9 +1649,7 @@ function enterMode(mode,trigger){
   right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3>Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div><p class="artifact-note">Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.</p></div></section>';
   const artifactButton=center.querySelector('#openArtifact');
   if(artifactButton)artifactButton.style.display='none';
-  let back=center.querySelector('.artifact-return');
-  if(!back){back=document.createElement('button');back.type='button';back.className='artifact-return';back.textContent='Volver a la ficha';center.querySelector('.portrait-empty')?.append(back);}
-  back.onclick=()=>showCharacterSheet();
+  mountViewNavigation('artifact');
   return;
  }
  if(mode!=='inventory'&&mode!=='attributes')return;
@@ -1746,7 +1747,7 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();center.querySelector('.portrait-heading')?.remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress vital-rows"><div class="vital-row"><span>Nivel</span><b>'+esc(d.level??1)+'</b></div><div class="vital-row"><span>Sesiones sobrevividas</span><b>'+esc(d.sessionsSurvived??0)+'</b></div></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav></div>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav></div>';
  mountViewNavigation('character');bindAmbientPlayer();
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
