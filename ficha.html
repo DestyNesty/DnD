@@ -822,7 +822,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* Ancho de la columna izquierda independiente del contenido y de los desplegables. */
 @media(min-width:1051px){
  .sheet-layout:not(.mode-open):not(.artifact-reading-mode){
-  grid-template-columns:minmax(0,.78fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr)!important;
  }
  .sheet-layout:not(.mode-open):not(.artifact-reading-mode)>.left-column{min-width:0!important}
  .sheet-layout:not(.mode-open):not(.artifact-reading-mode)>.left-column>.sheet-panel{min-width:0;box-sizing:border-box}
@@ -1002,7 +1002,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 
 /* La guía comparte la retícula y el retrato de la ficha. */
 .guide-page{max-width:none;padding:0;margin:0}
-.sheet-layout.guide-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr);gap:14px;align-items:stretch}
+.sheet-layout.guide-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .guide-layout .guide-card{height:100%;min-height:0;justify-content:center;overflow:auto;gap:12px}
 .guide-layout .guide-card .sheet-title{margin:0;text-align:center}
 .guide-layout .guide-constellation{flex:1;min-height:0;width:100%;max-width:100%}
