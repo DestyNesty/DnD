@@ -1290,6 +1290,34 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   flex:none!important; height:auto!important; aspect-ratio:3/4!important; min-height:300px!important; max-height:none!important;
  }
 }
+</style><style id="sheet-layout-final">
+/* Explicit layout: the character portrait is never an implicit grid area. */
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode){
+ display:grid!important;grid-template-areas:none!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr)!important;
+ grid-template-rows:auto!important;align-items:stretch!important;gap:12px!important;
+}
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)> .left-column{grid-area:1/1/2/2!important;min-width:0!important}
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)> .center-column{grid-area:1/2/2/3!important;display:flex!important;min-width:0!important;min-height:0!important;visibility:visible!important;opacity:1!important;align-self:stretch!important}
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)> .right-column{grid-area:1/3/2/4!important;min-width:0!important}
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.center-column>.portrait-empty{
+ display:grid!important;position:relative!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;min-height:400px!important;max-height:none!important;aspect-ratio:auto!important;flex:1 1 auto!important;
+}
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) .portrait-empty .artifact-trigger{position:absolute!important;bottom:60px!important;left:8%!important;width:84%!important;display:block!important}
+.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) .portrait-empty .history-overlay{position:absolute!important;bottom:10px!important;left:8%!important;width:84%!important;display:block!important}
+@media(max-width:1050px) and (min-width:621px){
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.center-column{grid-area:1/2/3/3!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.right-column{grid-area:2/1/3/2!important}
+}
+@media(max-width:620px){
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.center-column{grid-area:1/1/2/2!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.left-column{grid-area:2/1/3/2!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.right-column{grid-area:3/1/4/2!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode)>.center-column>.portrait-empty{height:auto!important;aspect-ratio:3/4!important;min-height:300px!important;flex:none!important}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
