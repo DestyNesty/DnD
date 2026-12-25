@@ -1520,15 +1520,16 @@ function enterMode(mode,trigger){
  document.querySelectorAll('.column.has-popup').forEach(col=>{col.classList.remove('has-popup');col.querySelector('.column-detail-view')?.remove()});
  const view=document.createElement('div');view.className='detail-view column-detail-view';
  const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
- const close=document.createElement('button');close.type='button';close.className='detail-close';close.setAttribute('aria-label','Volver a la ficha');close.textContent='×';
- close.addEventListener('click',()=>{source.classList.remove('has-popup');view.remove()});
  const content=document.createElement('div');content.id='detailContent';
  if(mode==='inventory'){
   content.innerHTML='<h2 class="sheet-title">Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
   content.innerHTML='<h2 class="sheet-title">Cualidades</h2><div class="specialist-intro"><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div>Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr '+(k==='Fuerza'?'quality-weak':k==='Salvación'?'quality-strong':'')+'" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span>Añadir: clic izquierdo</span><button type="button" id="learnSpecialist">Aprender</button><span>Quitar: clic derecho</span></div>';
  }
- panel.append(close,content);view.append(panel);source.append(view);source.classList.add('has-popup');
+ const close=document.createElement('button');close.type='button';close.className='detail-bottom-close';close.setAttribute('aria-label','Cerrar ventana');close.title='Cerrar';
+ close.innerHTML='<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+ close.addEventListener('click',()=>{source.classList.remove('has-popup');view.remove()});
+ panel.append(content,close);view.append(panel);source.append(view);source.classList.add('has-popup');
  if(mode==='attributes')setupSpecialist(content);
 }
 
