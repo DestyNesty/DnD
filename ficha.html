@@ -1261,6 +1261,35 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) > .right-column{grid-area:1 / 3 / 2 / 4!important}
  .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) > .center-column > .portrait-empty{display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;flex:1 1 0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
 }
+</style><style id="visible-character-portrait">
+/* El retrato y sus dos botones deben ocupar una superficie visible. */
+.sheet-layout:not(.mode-open):not(.reading-mode) > .center-column {
+ display:flex!important; flex-direction:column!important; visibility:visible!important;
+ opacity:1!important; overflow:visible!important; min-width:0!important;
+}
+.sheet-layout:not(.mode-open):not(.reading-mode) > .center-column > .portrait-empty {
+ display:grid!important; place-items:center!important; position:relative!important;
+ visibility:visible!important; opacity:1!important; width:100%!important;
+ box-sizing:border-box!important; overflow:hidden!important;
+}
+.sheet-layout:not(.mode-open):not(.reading-mode) > .center-column .portrait-placeholder {
+ display:block!important; visibility:visible!important; opacity:1!important;
+}
+.sheet-layout:not(.mode-open):not(.reading-mode) > .center-column .artifact-trigger,
+.sheet-layout:not(.mode-open):not(.reading-mode) > .center-column .history-overlay {
+ display:block!important; visibility:visible!important; opacity:1!important; position:absolute!important; z-index:5!important;
+}
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open):not(.reading-mode) > .center-column > .portrait-empty {
+  flex:1 1 0!important; min-height:300px!important; height:100%!important; max-height:none!important;
+ }
+}
+@media(max-width:1050px){
+ .sheet-layout:not(.mode-open):not(.reading-mode) > .center-column {height:auto!important; min-height:0!important;}
+ .sheet-layout:not(.mode-open):not(.reading-mode) > .center-column > .portrait-empty {
+  flex:none!important; height:auto!important; aspect-ratio:3/4!important; min-height:300px!important; max-height:none!important;
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
