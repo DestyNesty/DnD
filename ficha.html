@@ -1088,11 +1088,15 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .specialist-list .specialist-attr{min-height:44px!important;padding:7px 10px!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .specialist-attr span{font-size:clamp(.85rem,1.05vw,1.1rem);letter-spacing:.045em;font-weight:600;color:#ead3a9}
 .specialist-attr b{font-size:1.2rem}
-.quality-grid .quality-card{position:relative;outline:1px solid #79603d;outline-offset:-5px}
-.quality-grid .quality-card:first-child{box-shadow:inset 0 0 14px #814b4544,0 0 5px #814b4533!important;outline-color:#a77669!important}
-.quality-grid .quality-card:last-child{box-shadow:inset 0 0 14px #56775c44,0 0 5px #56775c33!important;outline-color:#809c76!important}
-.quality-grid .quality-card:before,.quality-grid .quality-card:after{content:"✧";position:absolute;top:2px;font-size:10px;line-height:1;color:#c5a475}
-.quality-grid .quality-card:before{left:3px}.quality-grid .quality-card:after{right:3px}
+
+/* La ornamentación se reserva para las cualidades desplegadas. */
+.specialist-points{text-align:center;color:#e5cda6;font-size:.95rem;flex:none;margin:0 0 4px}
+.specialist-points[hidden]{display:none!important}
+.sheet-layout .attributes-popup .specialist-list{margin:0!important}
+.sheet-layout .attributes-popup .specialist-feedback{margin:0!important;align-self:stretch}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr{position:relative;outline:1px solid #806b4c;outline-offset:-5px;border:1px solid #a48a61!important;background-image:linear-gradient(135deg,#b99a5c14,transparent 55%,#b99a5c12);box-shadow:inset 0 0 10px #b9956122}
+.specialist-list .specialist-attr:before,.specialist-list .specialist-attr:after{content:"✧";position:absolute;top:2px;color:#c5a475;font-size:10px;line-height:1;pointer-events:none}
+.specialist-list .specialist-attr:before{left:3px}.specialist-list .specialist-attr:after{right:3px}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1146,7 +1150,7 @@ function setupSpecialist(box){
  const feedback=box.querySelector('.specialist-feedback');
  feedback.setAttribute('aria-live','polite');
  function warn(msg){clearTimeout(timer);feedback.classList.remove('show');feedback.textContent=msg;void feedback.offsetWidth;feedback.classList.add('show');timer=setTimeout(()=>{feedback.classList.remove('show');feedback.textContent=''},1500)}
- function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
+ function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelector('.specialist-points').hidden=remaining()<=0;box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
  const k=attrs[i];
  el.addEventListener('click',()=>{if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}draft[k]++;render()});
@@ -1176,7 +1180,7 @@ function enterMode(mode){
  if(mode==='inventory'){
   box.innerHTML='<h2>Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
-  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><strong>BONOS DE ESPECIALISTA</strong><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div>Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
+  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><strong>BONOS DE ESPECIALISTA</strong><p>Solo un especialista puede realizar acciones críticas con éxito.</p></div><div class="specialist-points">Puntos para repartir: <b id="pointsLeft">5</b></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
   setupSpecialist(box);
  }
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
