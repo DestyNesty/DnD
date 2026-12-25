@@ -1112,6 +1112,16 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .specialist-list{flex:0 0 auto!important;align-content:start!important;overflow:visible!important;margin:0!important}
 .sheet-layout .attributes-popup .specialist-feedback{flex:0 0 auto;margin:3px 0 0!important;min-height:1.6em}
 .sheet-layout .attributes-popup .specialist-controls{margin:0 0 auto}
+
+/* Ficha base: dar más espacio a la columna derecha sin cambiar el inventario desplegado. */
+@media(min-width:1051px){
+ .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open):not(.guide-layout){
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.25fr)!important;
+ }
+ .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open):not(.guide-layout)>.right-column.has-popup>.inventory-popup{
+  left:auto!important;right:0!important;width:81.31%!important;max-width:100%!important;
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
