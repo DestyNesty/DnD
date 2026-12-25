@@ -1183,6 +1183,38 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 @media(max-width:1050px){
  .weapon-image{height:58px;max-height:58px}
 }
+
+
+/* Segundo ajuste: más espacio para Rasgos y armamento de tamaño intermedio. */
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open)>.right-column{
+  grid-template-rows:minmax(0,1.65fr) minmax(0,1.4fr) minmax(0,.95fr)!important;
+  grid-auto-rows:minmax(0,1fr);
+  align-content:stretch;
+  gap:12px;
+ }
+ .sheet-layout:not(.mode-open)>.right-column>.survival-panel{
+  grid-row:1!important;min-height:0!important;
+ }
+ .sheet-layout:not(.mode-open)>.right-column>.traits-panel{
+  grid-row:2!important;min-height:0!important;
+  overflow-y:auto;overscroll-behavior:contain;
+ }
+ .sheet-layout:not(.mode-open)>.right-column>.inventory-panel{
+  grid-row:3!important;height:100%!important;min-height:0!important;
+  align-self:stretch!important;
+ }
+}
+.weapon-entry{padding:6px 7px;gap:8px}
+.weapon-image{
+ min-height:66px!important;height:66px!important;max-height:66px!important;
+ width:36%;aspect-ratio:2/1;
+}
+.weapon-copy{gap:3px}
+@media(max-width:1050px){
+ .weapon-image{min-height:60px!important;height:60px!important;max-height:60px!important}
+}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
