@@ -1134,23 +1134,25 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .inventory-summary .credit-amount,.inventory-summary small{cursor:pointer}
 .inventory-summary [role="button"]:focus-visible{outline:1px solid #d9bd8c;outline-offset:3px}
 
-/* Entrada de las cartas de la ficha, sin alterar la cuadrícula. */
+/* Entrada de las cartas: aparición individual desde abajo, sin recortes. */
 .sheet.sheet-entry .sheet-layout > .column > .sheet-panel,
-.sheet.sheet-entry .sheet-layout > .center-column > .artifact-trigger,
 .sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty {
- animation:sheet-card-reveal .48s cubic-bezier(.2,.75,.25,1) both;
+ animation:sheet-card-rise .65s cubic-bezier(.16,1,.3,1) both;
 }
-.sheet.sheet-entry .sheet-layout > .left-column > .sheet-panel {animation-delay:.06s}
-.sheet.sheet-entry .sheet-layout > .center-column > * {animation-delay:.15s}
-.sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel {animation-delay:.24s}
-@keyframes sheet-card-reveal {
- from {opacity:0;clip-path:inset(0 0 12% 0)}
- to {opacity:1;clip-path:inset(0)}
+.sheet.sheet-entry .sheet-layout > .left-column > .sheet-panel:nth-child(1){animation-delay:.05s}
+.sheet.sheet-entry .sheet-layout > .left-column > .sheet-panel:nth-child(2){animation-delay:.16s}
+.sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty{animation-delay:.22s}
+.sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(1){animation-delay:.28s}
+.sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(2){animation-delay:.36s}
+.sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(3){animation-delay:.44s}
+.sheet.sheet-entry .sheet-layout > .right-column > .sheet-panel:nth-child(4){animation-delay:.52s}
+@keyframes sheet-card-rise{
+ from{opacity:0;transform:translateY(22px) scale(.985)}
+ to{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
  .sheet.sheet-entry .sheet-layout > .column > .sheet-panel,
- .sheet.sheet-entry .sheet-layout > .center-column > .artifact-trigger,
- .sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty {animation:none!important}
+ .sheet.sheet-entry .sheet-layout > .center-column > .portrait-empty{animation:none!important}
 }
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
@@ -1187,7 +1189,7 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
 let audioPlayer=null;let soundOn=false;
 try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
-showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),900)}bindSheet()};
+showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),1500)}bindSheet()};
 showGuide();
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
 const pathChoice=character.pathChoice||'2.2';const divinity=character.divinity||'Jesucristo';
