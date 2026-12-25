@@ -1101,6 +1101,19 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.sheet-panel{
  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;align-self:stretch!important;
 }
+
+/* Igualar la columna de ficha con la columna de lectura del artefacto. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open){
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr)!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.sheet-panel{
+  justify-self:stretch!important;
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
