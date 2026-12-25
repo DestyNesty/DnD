@@ -1490,6 +1490,23 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .portrait-heading .sheet-name{font-size:clamp(1.35rem,6vw,1.8rem)}
  .portrait-heading .sheet-class{font-size:.78rem}
 }
+
+/* Paneles de cualidades e inventario: un solo borde exterior, sin doble marco. */
+.column-detail-view .detail-panel{box-shadow:none!important;border:1px solid #9b7c4f!important;outline:0!important}
+.column-detail-view.attributes-popup .detail-panel{box-shadow:none!important}
+.column-detail-view.inventory-popup{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;min-width:0!important;transform:none!important;overflow:hidden!important;box-sizing:border-box!important}
+.column-detail-view.inventory-popup .detail-panel{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding:18px 14px 12px!important}
+.column-detail-view.inventory-popup #detailContent{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+.column-detail-view.inventory-popup #detailContent>h2{flex:none!important;margin:0 0 8px!important;text-align:center!important}
+.column-detail-view.inventory-popup .inventory-hint{flex:none!important;margin:0 0 12px!important}
+.column-detail-view.inventory-popup .inventory-credits-card{display:flex!important;flex:none!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;padding:12px 14px!important;margin:0 0 10px!important;background:#211e20!important;border:1px solid #9b7c4f!important;color:#ead3a9!important;box-sizing:border-box!important}
+.column-detail-view.inventory-popup .inventory-credits-card span{font-size:.82rem!important;letter-spacing:.08em!important;text-transform:uppercase}
+.column-detail-view.inventory-popup .inventory-credits-card b{font-size:1.05rem!important}
+.column-detail-view.inventory-popup .detail-inventory{display:grid!important;grid-auto-rows:minmax(38px,auto)!important;align-content:start!important;gap:7px!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 2px 4px!important;box-sizing:border-box!important}
+.column-detail-view.inventory-popup .inv-row.item-row{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;min-width:0!important;width:100%!important;padding:9px 11px!important;background:transparent!important;border:1px solid #79603d!important;color:#ead3a9!important;box-sizing:border-box!important}
+.column-detail-view.inventory-popup .inv-row.item-row span{min-width:0!important;overflow-wrap:anywhere}
+.column-detail-view.inventory-popup .inv-row.item-row b{flex:none!important;color:#d9bd8c!important}
+@media(max-width:620px){.column-detail-view.inventory-popup .detail-panel{padding:14px 10px 10px!important}.column-detail-view.inventory-popup .inventory-credits-card{padding:10px!important}}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1597,11 +1614,11 @@ function enterMode(mode,trigger){
  const source=trigger?.closest('.column')||(mode==='inventory'?document.querySelector('.inventory-panel')?.closest('.column'):document.querySelector('#openAttributes')?.closest('.column'));
  if(!source)return;
  document.querySelectorAll('.column.has-popup').forEach(col=>{col.classList.remove('has-popup');col.querySelector('.column-detail-view')?.remove()});
- const view=document.createElement('div');view.className='detail-view column-detail-view';
+ const view=document.createElement('div');view.className='detail-view column-detail-view '+(mode==='inventory'?'inventory-popup':'attributes-popup');
  const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
  const content=document.createElement('div');content.id='detailContent';
  if(mode==='inventory'){
-  content.innerHTML='<h2 class="sheet-title">Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row credits-row"><span>Créditos</span><b>'+esc(credits)+'c</b></div>'+inventory.map(x=>'<div class="inv-row item-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
+  content.innerHTML='<h2 class="sheet-title">Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="inventory-credits-card"><span>Créditos</span><b>'+esc(credits)+'c</b></div><div class="detail-inventory">'+inventory.filter(x=>x.name.toLowerCase()!=='créditos'&&x.name.toLowerCase()!=='creditos').map(x=>'<div class="inv-row item-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
   content.innerHTML='<h2 class="sheet-title">Cualidades</h2><div class="specialist-intro"><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div class="specialist-points" id="pointsStatus">Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr '+(k==='Fuerza'?'quality-weak':k==='Salvación'?'quality-strong':'')+'" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span class="specialist-add"><svg class="mouse-icon" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 1 19 13 12 25 5 13Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/><path d="M12 2.2 5.7 13H12Z" fill="currentColor"/><path d="M12 2.2V23.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Añadir</span></span><button type="button" id="learnSpecialist">Aprender</button><span class="specialist-remove"><svg class="mouse-icon" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 1 19 13 12 25 5 13Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/><path d="M12 2.2 18.3 13H12Z" fill="currentColor"/><path d="M12 2.2V23.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Quitar</span></span></div>';
  }
