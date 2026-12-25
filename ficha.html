@@ -1520,6 +1520,23 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout>.center-column>.portrait-heading .sheet-name{margin:0 0 3px;font-size:clamp(1.45rem,2.4vw,2.15rem);line-height:1.15}
 .sheet-layout>.center-column>.portrait-heading .sheet-class{font-size:.88rem}
 @media(max-width:650px){.sheet-layout>.center-column>.portrait-heading .sheet-name{font-size:clamp(1.35rem,6vw,1.8rem)}.sheet-layout>.center-column>.portrait-heading .sheet-class{font-size:.78rem}}
+
+/* El título ocupa su propio espacio encima del retrato; el marco conserva la altura completa. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.center-column{
+  height:calc(100% + 76px)!important;min-height:0!important;align-self:start!important;
+  overflow:visible!important;justify-content:flex-start!important
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.center-column>.portrait-heading{
+  position:relative!important;flex:0 0 66px!important;height:66px!important;min-height:66px!important;
+  margin:0!important;padding:0 4px!important;display:flex;flex-direction:column;justify-content:center
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.center-column>.portrait-empty{
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  flex:1 1 0!important;width:100%!important
+ }
+ .sheet:not(.guide-page)>.view-navigation{margin-top:90px!important}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
