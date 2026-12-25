@@ -1122,6 +1122,22 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   left:auto!important;right:0!important;width:81.31%!important;max-width:100%!important;
  }
 }
+
+/* Mantener el reparto en su sitio aunque no queden puntos. */
+.sheet-layout .attributes-popup .specialist-points{
+ display:block!important;visibility:visible;margin:auto 0 6px!important;
+ min-height:1.4em;flex:0 0 auto;
+}
+.sheet-layout .attributes-popup .specialist-points.points-empty{visibility:hidden!important}
+.sheet-layout .attributes-popup .specialist-feedback{
+ margin:7px 0 0!important;color:#e5cda6!important;flex:0 0 auto;
+}
+.sheet-layout .attributes-popup .specialist-controls{
+ margin:auto 0 0!important;flex:0 0 auto;
+}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr span{
+ font-size:clamp(.95rem,1.15vw,1.2rem)!important;
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1175,7 +1191,7 @@ function setupSpecialist(box){
  const feedback=box.querySelector('.specialist-feedback');
  feedback.setAttribute('aria-live','polite');
  function warn(msg){clearTimeout(timer);feedback.classList.remove('show');feedback.textContent=msg;void feedback.offsetWidth;feedback.classList.add('show');timer=setTimeout(()=>{feedback.classList.remove('show');feedback.textContent=''},1500)}
- function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelector('.specialist-points').hidden=remaining()<=0;box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
+ function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelector('.specialist-points').classList.toggle('points-empty',remaining()<=0);box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
  const k=attrs[i];
  el.addEventListener('click',()=>{if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}draft[k]++;render()});
