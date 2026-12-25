@@ -1215,6 +1215,48 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .weapon-image{min-height:60px!important;height:60px!important;max-height:60px!important}
 }
 
+
+
+/* Corrección final de alturas: Inventario = Cualidades; Rasgos sin scroll. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1.65fr) minmax(0,1.4fr) minmax(0,.65fr)!important;
+  grid-auto-rows:unset!important;
+  align-content:stretch!important;
+  gap:10px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel{grid-row:1!important;min-height:0!important}
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel{
+  grid-row:2!important;min-height:0!important;overflow:visible!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.inventory-panel{
+  grid-row:3!important;height:100%!important;min-height:0!important;align-self:stretch!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.left-column>.sheet-panel:nth-child(2){
+  grid-row:3!important;
+ }
+}
+@media(min-width:901px){
+ .sheet-layout.artifact-reading-mode>.right-column{
+  display:flex!important;flex-direction:column!important;
+  grid-column:3!important;grid-row:1!important;
+  align-self:stretch!important;height:100%!important;min-height:0!important;
+  overflow:visible!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>.artifact-specific-panel{
+  display:flex!important;flex:1 1 auto!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  max-height:none!important;align-self:stretch!important;
+  overflow:auto!important;
+ }
+ .sheet-layout.artifact-reading-mode .artifact-specific-inner{
+  width:100%!important;flex:0 0 auto!important;
+  margin:0 auto!important;justify-content:flex-start!important;
+ }
+}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
