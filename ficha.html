@@ -1447,9 +1447,9 @@ layout.prepend(tree);if(enteringStory)layout.classList.add('deal-sides');
 animateNarrativeTree(tree,graph);
 tree.querySelector('.sound-toggle').onclick=()=>{let url=safeUrl(character.ambientAudio||'');if(!url){tree.querySelector('.tree-hint')?.remove();let hint=document.createElement('span');hint.className='tree-hint';tree.append(hint);hint.textContent='Sin pista ambiental asignada.';return}if(!audioPlayer){audioPlayer=new Audio(url);audioPlayer.loop=true}if(soundOn){audioPlayer.pause();soundOn=false}else{audioPlayer.play().then(()=>{soundOn=true;tree.querySelector('.sound-toggle').textContent='Silenciar ambiente'}).catch(()=>{tree.querySelector('.tree-hint')?.remove();let hint=document.createElement('span');hint.className='tree-hint';tree.append(hint);hint.textContent='No se pudo reproducir la pista.'});return}tree.querySelector('.sound-toggle').textContent='Activar ambiente'};
 let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.portrait-empty img');if(img)img.src=safeUrl(scene);else document.querySelector('.portrait-placeholder').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
-let activePanel=document.querySelector('.story-panel');activePanel.classList.add('story-enter');
+let activePanel=document.querySelector('.story-panel');if(enteringStory)activePanel.classList.add('story-enter');
 let prose=activePanel.querySelector('.story');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(enteringStory&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  // Measure the rendered lines without changing the layout or the text.
  const walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),runs=[];let n;
  while(n=walker.nextNode()){
