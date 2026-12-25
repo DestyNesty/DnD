@@ -1514,37 +1514,27 @@ function setupSpecialist(box){
  render();
 }
 function enterMode(mode){
- const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView'),box=document.querySelector('#detailContent');
- if(mode==='artifact'){
-  const originalLayout=getComputedStyle(layout); layout.style.setProperty('--artifact-columns',originalLayout.gridTemplateColumns); layout.style.setProperty('--artifact-height',layout.getBoundingClientRect().height+'px');
-  layout.classList.add('artifact-reading-mode','unified-entry');
-  setTimeout(()=>layout.classList.remove('unified-entry'),1500);
-  const left=layout.querySelector('.left-column'),right=layout.querySelector('.right-column'),center=layout.querySelector('.center-column');
-  left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen cuadrada de la Pluma de la Alcurnia pendiente"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
-  right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3>Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div><p class="artifact-note">Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.</p></div></section>';
-  center.querySelector('#openArtifact').style.display='none';
-  /* La navegación entre vistas permanece fija en la cabecera. */
-  return;
- }
- const target=mode==='inventory'?document.querySelector('.right-column'):document.querySelector('.left-column');
- if(!layout||!view||!box||!target)return;
- closeExpanded();
- view.className='detail-view column-detail-view '+(mode==='inventory'?'inventory-popup':'attributes-popup');
- view.querySelector('.detail-panel').classList.remove('artifact-detail-panel');
- const close=view.querySelector('#closeDetail');close.textContent='';close.setAttribute('aria-label','Cerrar');close.className='detail-close';
+ if(mode!=='inventory'&&mode!=='attributes')return;
+ document.getElementById('dndDetailDialog')?.remove();
+ const dialog=document.createElement('dialog');dialog.id='dndDetailDialog';
+ dialog.style.cssText='position:fixed;inset:0;margin:auto;padding:0;width:min(560px,calc(100vw - 28px));height:min(620px,calc(100dvh - 32px));max-width:none;max-height:none;overflow:hidden;background:#1e1c1e;color:#e8e1d4;border:1px solid #9b7c4f;box-shadow:0 18px 70px #000e;z-index:2147483647;';
+ const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
+ panel.style.cssText='position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:auto;padding:28px 20px 24px;background:linear-gradient(145deg,#2a2627,#111317);border:0;outline:0;box-shadow:none;';
+ const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Cerrar');
+ close.style.cssText='position:absolute;right:12px;top:8px;background:none;border:0;color:#d9bd8c;font-size:30px;cursor:pointer;z-index:2;';
+ close.addEventListener('click',()=>dialog.close());panel.append(close);
+ const content=document.createElement('div');content.id='dndDetailContent';content.style.cssText='width:100%;overflow:auto;min-height:0;';
  if(mode==='inventory'){
-  box.innerHTML='<h2>Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
+  content.innerHTML='<h2 style="text-align:center;color:#d9bd8c">Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
-  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div>Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr '+(k==='Fuerza'?'quality-weak':k==='Salvación'?'quality-strong':'')+'" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
-  setupSpecialist(box);
+  content.innerHTML='<h2 style="text-align:center;color:#d9bd8c">Cualidades</h2><div class="specialist-intro"><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div>Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr '+(k==='Fuerza'?'quality-weak':k==='Salvación'?'quality-strong':'')+'" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span>Añadir: clic izquierdo</span><button type="button" id="learnSpecialist">Aprender</button><span>Quitar: clic derecho</span></div>';
  }
- box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
- document.body.appendChild(view);
- // El desplegable sale del contexto de apilamiento de las columnas y se muestra por encima de toda la ficha.
- view.style.cssText='display:grid!important;place-items:center!important;position:fixed!important;z-index:2147483647!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:18px!important;transform:none!important;opacity:1!important;visibility:visible!important;background:rgba(0,0,0,.76)!important;backdrop-filter:blur(4px)!important;box-sizing:border-box!important;';
- const panel=view.querySelector('.detail-panel');
- panel.style.cssText='display:flex!important;flex-direction:column!important;width:min(560px,100%)!important;height:min(620px,100%)!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;margin:0!important;box-sizing:border-box!important;background:#1e1c1e!important;border:1px solid #9b7c4f!important;box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #806b4c,0 18px 70px #000!important;';
+ panel.append(content);dialog.append(panel);document.body.append(dialog);
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.showModal();if(mode==='attributes')setupSpecialist(content);
 }
+
 const statusData=[
 ['Desangrado','Afecta a la Vida. Cada casilla que te desplazas resta un punto de vida y se reducen 10 cada turno, hasta que se detiene la hemorragia.'],
 ['Asfixia','Afecta a la Armadura. Si el oxígeno es insuficiente o recibes un ataque asfixiante, necesitas despojarte de tu armadura para aliviar esa pesadez y agobio.'],
@@ -1577,13 +1567,12 @@ el.addEventListener('mouseenter',()=>showTip(el,txt));el.addEventListener('mouse
 if(el.classList.contains('status-chip')||el.classList.contains('vital-row')||el.classList.contains('need-diamond')||el.classList.contains('weapon-dexterity'))el.addEventListener('click',()=>tip.hidden?showTip(el,txt):hideTip());
 });
 window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);
-document.querySelector('#openArtifact')?.addEventListener('click',()=>enterMode('artifact'));
-document.querySelector('#openInventory')?.addEventListener('click',()=>enterMode('inventory'));
-document.querySelectorAll('.inventory-summary .inventory-stat').forEach(el=>el.addEventListener('click',()=>enterMode('inventory')));
-document.querySelector('#openAttributes')?.addEventListener('click',()=>enterMode('attributes'));
-document.querySelectorAll('.quality-grid .quality-card').forEach(el=>el.addEventListener('click',()=>enterMode('attributes')));
-document.querySelector('#closeDetail').onclick=closeExpanded;
-document.querySelector('#detailView').addEventListener('click',e=>{if(e.target.closest('#closeDetailBottom')||e.target===e.currentTarget){e.preventDefault();e.stopPropagation();closeExpanded();}});
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('#openInventory,.inventory-summary .inventory-stat,#openAttributes,.quality-grid .quality-card');
+ if(!trigger)return;
+ if(trigger.matches('#openInventory,.inventory-summary .inventory-stat'))enterMode('inventory');
+ else enterMode('attributes');
+});
 }
 if(new URLSearchParams(location.search).get('historia')==='1')showCharacterSheet();
 if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.querySelectorAll('.effect-badge').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}
