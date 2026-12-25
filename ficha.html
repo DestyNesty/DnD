@@ -1246,6 +1246,21 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .sheet-layout.guide-layout > .guide-illustration {grid-column:2!important;grid-row:1!important}
  .sheet-layout.guide-layout > .right-column {grid-column:3!important;grid-row:1!important}
 }
+</style><style id="character-three-columns">
+/* Ficha y artefacto comparten siempre la misma retícula. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode){
+  display:grid!important;
+  grid-template-areas:none!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) > .left-column{grid-area:1 / 1 / 2 / 2!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) > .center-column{grid-area:1 / 2 / 2 / 3!important;display:flex!important;flex-direction:column!important;visibility:visible!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) > .right-column{grid-area:1 / 3 / 2 / 4!important}
+ .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode) > .center-column > .portrait-empty{display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;flex:1 1 0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
