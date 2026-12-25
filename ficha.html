@@ -1527,7 +1527,6 @@ function mountViewNavigation(active){
  const nav=app.querySelector('.sheet>.view-navigation');if(!nav)return;
  nav.innerHTML='';
  nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
- illustration.append(nav);
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
@@ -1678,7 +1677,7 @@ function showGuide(){
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" transform="translate('+x+' '+y+')"><circle class="star-halo" r="7"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="2"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></g>').join('');
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
- const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();center.querySelector('.portrait-empty').insertAdjacentHTML('afterbegin','<div class="portrait-heading"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></div>');
+ const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();center.querySelector('.portrait-heading .sheet-class').textContent=(d.className||'Duelista')+' · Guía del personaje';
  app.innerHTML='<div class="sheet guide-page"><nav class="view-navigation" aria-label="Secciones del personaje"></nav><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
  mountViewNavigation('character');bindAmbientPlayer();
 }
