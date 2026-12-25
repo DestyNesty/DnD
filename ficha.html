@@ -982,6 +982,27 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  @keyframes deal-right{from{opacity:0;transform:translateX(20px) translateY(12px) rotate(1.5deg)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.sheet-layout .right-column.has-popup>.column-detail-view{animation:none!important}}
+
+.guide-page{max-width:1600px;margin:auto;padding:20px}
+.guide-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.guide-card{min-width:0;border:1px solid #9b7c4f;outline:1px solid #66543e;outline-offset:-6px;background:radial-gradient(ellipse at center,#28272d,#15161a 75%);padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#d9bd8c}
+.guide-card h2{text-align:center;font-size:1.05rem;text-transform:uppercase;letter-spacing:.1em;margin:0 0 20px}
+.guide-constellation{width:100%;max-width:360px;overflow:visible}
+.guide-wings{color:#987244;opacity:.65}
+.guide-star circle{fill:#49413a;stroke:#9b7c4f}.guide-star path{stroke:#92764f;stroke-width:1}
+.guide-star.lit circle{fill:#fff0c8;stroke:#f6d79a;filter:drop-shadow(0 0 6px #f7bd65)}
+.guide-star.lit path{stroke:#ffe8b5;stroke-width:2}
+.guide-caption{font-size:.8rem;letter-spacing:.12em}
+.guide-center{gap:16px;justify-content:center}
+.guide-portrait{width:100%;aspect-ratio:3/4;max-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #a18457;outline:1px solid #66543e;outline-offset:-6px;color:#b99561}
+.guide-portrait span{font-size:1.7rem}.guide-portrait small{text-transform:uppercase;letter-spacing:.1em}
+.guide-history,.guide-return{font:inherit;color:#e5c28a;background:#29221e;border:1px solid #9b7c4f;padding:10px 20px;cursor:pointer}
+.guide-history{width:100%}.guide-return{margin:8px auto;display:block;font-size:.8rem}
+.guide-achievements{width:100%;display:grid;gap:12px}
+.guide-achievement{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8c8173;font-size:.85rem}
+.guide-achievement b{flex:none;display:grid;place-items:center;width:42px;height:42px;border:1px solid #66543e;border-radius:50%;font-size:22px;color:#776c5f;background:#17171b}
+.guide-achievement.active{color:#f0d7a8}.guide-achievement.active b{color:#f6dfac;border-color:#e4bd7c;box-shadow:0 0 12px #bb854b88;background:#493524}
+@media(max-width:800px){.guide-layout{grid-template-columns:1fr}.guide-center{grid-row:1}.guide-card{padding:16px}.guide-portrait{max-height:42vh}}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1015,8 +1036,9 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
-try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};app.innerHTML=sheet(character);
-showCharacterSheet=function(){const returning=!!document.querySelector('.sheet-layout.reading-mode,.sheet-layout.artifact-reading-mode');if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet();if(returning)app.querySelector('.sheet-layout')?.classList.add('deal-sides')};
+try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
+showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet();const b=document.createElement('button');b.className='guide-return';b.textContent='✦ Guía del personaje';b.onclick=showGuide;app.querySelector('.sheet-head').append(b)};
+showGuide();
 document.querySelector('#history').onclick=()=>{page=0;storyPart=0;storyChoices=[];testTrail=[0];showStory(false)};
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
 const pathChoice=character.pathChoice||'2.2';const divinity=character.divinity||'Jesucristo';
@@ -1095,6 +1117,18 @@ if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.query
 
 let characterRef=character;
 }catch(e){app.innerHTML='<div class="sheet-head"><div class="sheet-kicker">Crónicas · D&D</div><h1 class="sheet-name">Ficha no disponible</h1><p class="muted">'+esc(e.message||e)+'</p></div>'}
+
+function showGuide(){
+ const d=character, symbol=d.artifactSymbol||'𖡄';
+ const count=6, unlocked=1; // Los capítulos aún no están vinculados a un registro de supervivencia.
+ const points=[[104,62],[146,98],[170,153],[133,197],[94,170],[68,112]];
+ const star=(x,y,i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'"><circle cx="'+x+'" cy="'+y+'" r="7"/><path d="M'+x+' '+(y-10)+'v20 M'+(x-10)+' '+y+'h20"/></g>';
+ const constellation='<svg viewBox="0 0 240 290" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><defs><radialGradient id="guide-glow"><stop stop-color="#f8e6ba"/><stop offset="1" stop-color="#a57a40" stop-opacity="0"/></radialGradient></defs>'+
+ '<g class="guide-wings" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M112 98 Q78 80 25 31 Q29 74 75 105 Q42 95 17 70 Q23 110 75 130 Q42 127 23 115 Q38 149 79 150 M128 98 Q162 80 215 31 Q211 74 165 105 Q198 95 223 70 Q217 110 165 130 Q198 127 217 115 Q202 149 161 150"/><path d="M105 100 Q76 117 81 153 Q86 181 116 198 Q143 214 121 242 Q153 228 154 202 Q154 178 132 159 Q153 133 135 108 L123 94 M106 100 L98 84 111 88 118 72 125 88 139 83 132 103 M121 242 Q102 251 91 239 Q96 259 123 265 Q157 258 165 232 Q148 244 139 242"/><path d="M35 55 Q60 88 91 105 M28 89 Q55 114 82 120 M205 55 Q180 88 149 105 M212 89 Q185 114 158 120"/></g>'+
+ '<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width="1.4"/>'+points.map((p,i)=>star(p[0],p[1],i)).join('')+'</svg>';
+ app.innerHTML='<div class="guide-page"><header class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></header><div class="guide-layout"><section class="guide-card"><h2>Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section><section class="guide-card guide-center"><div class="guide-portrait"><span>◇</span><small>Espacio reservado</small></div><button class="guide-history" type="button">✦ Historia ✦</button></section><section class="guide-card"><h2>Logros de aventura</h2><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div>';
+ app.querySelector('.guide-history').onclick=showCharacterSheet;
+}
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
 let storyPart=0;
 function choiceEffect(from,to,choice){
