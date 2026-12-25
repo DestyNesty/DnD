@@ -1210,6 +1210,18 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
  }
 }
+</style><style id="explicit-sheet-areas">
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout){
+  display:grid!important;
+  grid-template-areas:"attributes portrait survival"!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+ }
+ .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout)>.left-column{grid-area:attributes!important}
+ .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout)>.center-column{grid-area:portrait!important;display:flex!important;flex-direction:column!important}
+ .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout)>.right-column{grid-area:survival!important}
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
