@@ -1421,6 +1421,7 @@ storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
 const layout=document.querySelector('.sheet-layout');
 const enteringStory=!layout.classList.contains('reading-mode');if(enteringStory) layout.style.setProperty('--story-columns',getComputedStyle(layout).gridTemplateColumns);
 layout.classList.add('reading-mode');
+if(enteringStory&&layout.classList.contains('deal-sides'))setTimeout(()=>layout.classList.remove('deal-sides'),550);
 layout.querySelectorAll('.story-tree,.story-panel').forEach(x=>x.remove());
 layout.querySelector('.left-column').style.display='none';
 layout.querySelector('.right-column').style.display='none';
