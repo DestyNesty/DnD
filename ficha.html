@@ -1173,6 +1173,31 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .specialist-list,
 .sheet-layout .attributes-popup .specialist-attr{min-width:0!important;box-sizing:border-box}
 .sheet-layout .attributes-popup .specialist-attr span{overflow-wrap:anywhere}
+
+/* Única retícula de escritorio para la entrada y todas las vistas de la ficha. */
+@media(min-width:1051px){
+ .sheet-layout:not(.mode-open){
+  --col-left:minmax(0,1fr);
+  --col-center:minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px));
+  --col-right:minmax(0,1fr);
+  display:grid!important;
+  grid-template-columns:var(--col-left) var(--col-center) var(--col-right)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ .sheet-layout:not(.mode-open)>.left-column,
+ .sheet-layout:not(.mode-open)>.story-tree{grid-column:1!important;grid-row:1!important}
+ .sheet-layout:not(.mode-open)>.center-column{grid-column:2!important;grid-row:1!important}
+ .sheet-layout:not(.mode-open)>.right-column,
+ .sheet-layout:not(.mode-open)>.story-panel{grid-column:3!important;grid-row:1!important}
+ .sheet-layout:not(.mode-open)>.column,
+ .sheet-layout:not(.mode-open)>.story-tree,
+ .sheet-layout:not(.mode-open)>.story-panel{min-width:0!important;box-sizing:border-box!important}
+ .sheet-layout:not(.mode-open)>.column.has-popup>.column-detail-view{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
