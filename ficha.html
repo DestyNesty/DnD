@@ -1079,7 +1079,21 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-progress span{border:1px solid #806b4c;background:#17171b;padding:8px 4px;flex:1}
 .guide-progress{border:0}
 @media(prefers-reduced-motion:reduce){.guide-layout .guide-star .star-spark{animation:none!important}}
-.specialist-controls span{display:inline-flex;align-items:center;gap:4px}.mouse-icon{width:17px;height:20px;vertical-align:middle}</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+.specialist-controls span{display:inline-flex;align-items:center;gap:4px}.mouse-icon{width:17px;height:20px;vertical-align:middle}
+/* Reparto: aviso debajo de las nueve cualidades. */
+.specialist-feedback{min-height:1.6em;opacity:0;font-style:italic;transition:none}
+.specialist-feedback.show{animation:specialist-notice 1.5s ease both}
+@keyframes specialist-notice{0%{opacity:0}16.6667%{opacity:1}83.3333%{opacity:1}100%{opacity:0}}
+.sheet-layout .attributes-popup .specialist-list{gap:7px}
+.sheet-layout .attributes-popup .specialist-list .specialist-attr{min-height:44px!important;padding:7px 10px!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.specialist-attr span{font-size:clamp(.85rem,1.05vw,1.1rem);letter-spacing:.045em;font-weight:600;color:#ead3a9}
+.specialist-attr b{font-size:1.2rem}
+.quality-grid .quality-card{position:relative;outline:1px solid #79603d;outline-offset:-5px}
+.quality-grid .quality-card:first-child{box-shadow:inset 0 0 14px #814b4544,0 0 5px #814b4533!important;outline-color:#a77669!important}
+.quality-grid .quality-card:last-child{box-shadow:inset 0 0 14px #56775c44,0 0 5px #56775c33!important;outline-color:#809c76!important}
+.quality-grid .quality-card:before,.quality-grid .quality-card:after{content:"✧";position:absolute;top:2px;font-size:10px;line-height:1;color:#c5a475}
+.quality-grid .quality-card:before{left:3px}.quality-grid .quality-card:after{right:3px}
+</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
 let character=null;let page=0;let showCharacterSheet=()=>{};
@@ -1122,21 +1136,23 @@ if(divinity==='Jesucristo')skillItems.push({name:'Traza divina · Jesucristo',de
 const weaknessItems=[];if(pathChoice==='1.2')weaknessItems.push({name:'Cuerpo entre la vida y la muerte',description:'Su cuerpo permanece en conflicto entre la vida y la muerte. Cuando cae abatido y debe reanimarse, necesita un turno adicional.'});if(divinity==='Jesucristo')weaknessItems.push({name:'Voto de Jesucristo',description:'No puede comer ni curarse durante el periodo restringido por su deidad (día o noche, según la deidad elegida).'});
 const inventory=character.inventory||[];
 function closeExpanded(){const layout=document.querySelector('.sheet-layout'),view=document.querySelector('#detailView');document.querySelectorAll('.column').forEach(col=>col.classList.remove('has-popup'));view.className='detail-view';view.style.removeProperty('--popup-anchor');layout.appendChild(view);if(layout.classList.contains('artifact-reading-mode'))showCharacterSheet();}
+// Reparto provisional: solo vive en esta carga de la página.
+const specialistSession={};
 function setupSpecialist(box){
- const key='dnd-specialist-'+token, base={...attrsData};
- let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
- const learned=Object.fromEntries(attrs.map(k=>[k,Math.max(0,Math.min(2,Number(saved[k])||0))]));
+ const base={...attrsData};
+ const learned=Object.fromEntries(attrs.map(k=>[k,Number(specialistSession[k]||0)]));
  let draft=Object.fromEntries(attrs.map(k=>[k,0])),timer;
  const remaining=()=>5-Object.values(learned).reduce((a,b)=>a+b,0)-Object.values(draft).reduce((a,b)=>a+b,0);
  const feedback=box.querySelector('.specialist-feedback');
- function warn(msg){feedback.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>feedback.textContent='',1200)}
+ feedback.setAttribute('aria-live','polite');
+ function warn(msg){clearTimeout(timer);feedback.classList.remove('show');feedback.textContent=msg;void feedback.offsetWidth;feedback.classList.add('show');timer=setTimeout(()=>{feedback.classList.remove('show');feedback.textContent=''},1500)}
  function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
  const k=attrs[i];
- el.addEventListener('click',()=>{if(draft[k]>=2){warn('No puedes asignar más de 2 puntos a una misma cualidad por reparto.');return}if(remaining()<=0){warn('No quedan puntos por repartir.');return}draft[k]++;render()});
+ el.addEventListener('click',()=>{if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}draft[k]++;render()});
  el.addEventListener('contextmenu',e=>{e.preventDefault();if(draft[k]>0){draft[k]--;render()}});
  });
- box.querySelector('#learnSpecialist').onclick=()=>{attrs.forEach(k=>{learned[k]+=draft[k];draft[k]=0});try{localStorage.setItem(key,JSON.stringify(learned))}catch(e){warn('No se pudo guardar el reparto en este navegador.')}render()};
+ box.querySelector('#learnSpecialist').onclick=()=>{attrs.forEach(k=>{learned[k]+=draft[k];specialistSession[k]=learned[k];draft[k]=0});render()};
  render();
 }
 function enterMode(mode){
