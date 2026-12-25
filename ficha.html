@@ -1093,6 +1093,14 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .quality-grid .quality-card:last-child{box-shadow:inset 0 0 14px #56775c44,0 0 5px #56775c33!important;outline-color:#809c76!important}
 .quality-grid .quality-card:before,.quality-grid .quality-card:after{content:"✧";position:absolute;top:2px;font-size:10px;line-height:1;color:#c5a475}
 .quality-grid .quality-card:before{left:3px}.quality-grid .quality-card:after{right:3px}
+
+/* Ficha: los paneles de la derecha ocupan todo el ancho de su columna. */
+.sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+ align-items:stretch!important;min-width:0!important;
+}
+.sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.sheet-panel{
+ width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;align-self:stretch!important;
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
