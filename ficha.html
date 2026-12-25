@@ -1088,203 +1088,11 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .sheet-layout .attributes-popup .specialist-list .specialist-attr{min-height:44px!important;padding:7px 10px!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .specialist-attr span{font-size:clamp(.85rem,1.05vw,1.1rem);letter-spacing:.045em;font-weight:600;color:#ead3a9}
 .specialist-attr b{font-size:1.2rem}
-
-/* La ornamentación se reserva para las cualidades desplegadas. */
-.specialist-points{text-align:center;color:#e5cda6;font-size:.95rem;flex:none;margin:0 0 4px}
-.specialist-points[hidden]{display:none!important}
-.sheet-layout .attributes-popup .specialist-list{margin:0!important}
-.sheet-layout .attributes-popup .specialist-feedback{margin:0!important;align-self:stretch}
-
-/* Solo las cualidades extremas llevan marco ornamental. */
-.sheet-layout .attributes-popup .specialist-list .specialist-attr{outline:none;border:1px solid #806b4c!important;background-image:none;box-shadow:none}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child,
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child{outline:1px solid #a48a61;outline-offset:-5px;background-image:linear-gradient(135deg,#b99a5c14,transparent 55%,#b99a5c12);box-shadow:inset 0 0 10px #b9956122}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:before,
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:after,
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:before,
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:after{content:"✧";position:absolute;top:2px;color:#c5a475;font-size:10px;line-height:1;pointer-events:none}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:before,
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:before{left:3px}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:first-child:after,
-.sheet-layout .attributes-popup .specialist-list .specialist-attr:last-child:after{right:3px}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr b{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1;margin:0}
-.sheet-layout .attributes-popup .specialist-points{margin:auto 0 6px!important}
-.sheet-layout .attributes-popup .specialist-list{flex:0 0 auto!important;align-content:start!important;overflow:visible!important;margin:0!important}
-.sheet-layout .attributes-popup .specialist-feedback{flex:0 0 auto;margin:3px 0 0!important;min-height:1.6em}
-.sheet-layout .attributes-popup .specialist-controls{margin:0 0 auto}
-
-/* Ficha base: dar más espacio a la columna derecha sin cambiar el inventario desplegado. */
-@media(min-width:1051px){
- .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open):not(.guide-layout){
-  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
- }
- .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open):not(.guide-layout)>.right-column.has-popup>.inventory-popup{
-  left:auto!important;right:0!important;width:100%!important;max-width:100%!important;
- }
-}
-
-/* Mantener el reparto en su sitio aunque no queden puntos. */
-.sheet-layout .attributes-popup .specialist-points{
- display:block!important;visibility:visible;margin:auto 0 6px!important;
- min-height:1.4em;flex:0 0 auto;
-}
-.sheet-layout .attributes-popup .specialist-points.points-empty{visibility:hidden!important}
-.sheet-layout .attributes-popup .specialist-feedback{
- margin:7px 0 0!important;color:#e5cda6!important;flex:0 0 auto;
-}
-.sheet-layout .attributes-popup .specialist-controls{
- margin:auto 0 0!important;flex:0 0 auto;
-}
-.sheet-layout .attributes-popup .specialist-list .specialist-attr span{
- font-size:clamp(.95rem,1.15vw,1.2rem)!important;
-}
-
-/* Las vistas interiores recuperan dos laterales de igual anchura.
-   La ficha inicial conserva su distribución actual. */
-@media(min-width:1051px){
- .sheet-layout.reading-mode:not(.mode-open),
- .sheet-layout.artifact-reading-mode:not(.mode-open),
- .sheet-layout.guide-layout:not(.mode-open){
-  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
-  gap:12px!important;
- }
- .sheet-layout.reading-mode:not(.mode-open)>.story-tree,
- .sheet-layout.reading-mode:not(.mode-open)>.story-panel,
- .sheet-layout.artifact-reading-mode>.column,
- .sheet-layout.guide-layout>.column{min-width:0!important;box-sizing:border-box}
-}
-/* Nombres de cualidades: incremento discreto de 2 px. */
-.sheet-layout .attributes-popup .specialist-list .specialist-attr span{
- font-size:calc(.60rem + 2px)!important;
-}
-
-/* Ficha inicial: conservar el reparto de la ficha base, sin afectar a las demás vistas. */
-@media(min-width:1051px){
- .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout){
-  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
-  gap:12px!important;
- }
-}
-.sheet-layout>.left-column.has-popup>.attributes-popup{
- left:0!important;right:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
-}
-.sheet-layout .attributes-popup .detail-panel,
-.sheet-layout .attributes-popup #detailContent,
-.sheet-layout .attributes-popup .specialist-list,
-.sheet-layout .attributes-popup .specialist-attr{min-width:0!important;box-sizing:border-box}
-.sheet-layout .attributes-popup .specialist-attr span{overflow-wrap:anywhere}
-
-/* Única retícula de escritorio para la entrada y todas las vistas de la ficha. */
-@media(min-width:1051px){
- .sheet-layout:not(.mode-open){
-  --col-left:minmax(0,1fr);
-  --col-center:minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px));
-  --col-right:minmax(0,1fr);
-  display:grid!important;
-  grid-template-columns:var(--col-left) var(--col-center) var(--col-right)!important;
-  grid-template-rows:minmax(0,1fr)!important;
-  gap:12px!important;
- }
- .sheet-layout:not(.mode-open)>.left-column,
- .sheet-layout:not(.mode-open)>.story-tree{grid-column:1!important;grid-row:1!important}
- .sheet-layout:not(.mode-open)>.center-column{grid-column:2!important;grid-row:1!important}
- .sheet-layout:not(.mode-open)>.right-column,
- .sheet-layout:not(.mode-open)>.story-panel{grid-column:3!important;grid-row:1!important}
- .sheet-layout:not(.mode-open)>.column,
- .sheet-layout:not(.mode-open)>.story-tree,
- .sheet-layout:not(.mode-open)>.story-panel{min-width:0!important;box-sizing:border-box!important}
- .sheet-layout:not(.mode-open)>.column.has-popup>.column-detail-view{
-  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  min-width:0!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;
- }
-}
-
-
-@media(min-width:1051px){
- .sheet-layout:not(.mode-open){
-  transition:none!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
- }
- .sheet-layout:not(.mode-open)>.column,
- .sheet-layout:not(.mode-open)>.column>.sheet-panel{
-  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
- }
-}
-</style><style id="explicit-sheet-areas">
-@media(min-width:1051px){
- .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout){
-  display:grid!important;
-  grid-template-areas:"attributes portrait survival"!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr)!important;
- }
- .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout)>.left-column{grid-area:attributes!important}
- .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout)>.center-column{grid-area:portrait!important;display:flex!important;flex-direction:column!important}
- .sheet-layout:not(.mode-open):not(.reading-mode):not(.artifact-reading-mode):not(.guide-layout)>.right-column{grid-area:survival!important}
-}
-</style><style id="guide-layout-fix">
-@media(min-width:1051px){
- .sheet-layout.guide-layout{
- display:grid!important;
- grid-template-areas:"constellation illustration achievements"!important;
- grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;
- grid-template-rows:minmax(0,1fr)!important;
- }
- .sheet-layout.guide-layout>.left-column{grid-area:constellation!important}
- .sheet-layout.guide-layout>.center-column{grid-area:illustration!important;display:flex!important}
- .sheet-layout.guide-layout>.right-column{grid-area:achievements!important;display:flex!important;grid-template-rows:none!important}
- .sheet-layout.guide-layout>.column{width:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important}
-}
-</style><style id="guide-illustration-only">
-/* La entrada: constelación | ilustración | logros. */
-.sheet-layout.guide-layout > .guide-illustration {display:flex!important;flex-direction:column!important;min-width:0!important;position:relative!important;overflow:hidden!important}
-.sheet-layout.guide-layout > .guide-illustration > .portrait-empty {display:grid!important;place-items:center!important;width:100%!important;height:100%!important;min-height:0!important;position:relative!important;box-sizing:border-box!important}
-.sheet-layout.guide-layout > .guide-illustration .portrait-placeholder {display:block!important}
-@media(min-width:1051px){
- .sheet-layout.guide-layout {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,calc((100vh - 150px)*.75),570px)) minmax(0,1fr)!important;grid-template-areas:none!important;grid-template-rows:minmax(0,1fr)!important;gap:12px!important}
- .sheet-layout.guide-layout > .left-column {grid-column:1!important;grid-row:1!important}
- .sheet-layout.guide-layout > .guide-illustration {grid-column:2!important;grid-row:1!important}
- .sheet-layout.guide-layout > .right-column {grid-column:3!important;grid-row:1!important}
-}
-</style><style id="character-sheet-layout">
-/* Character sheet only; keep guide, story and expanded views independent. */
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode) {
- display:grid!important;
- grid-template-areas:none!important;
- grid-template-columns:repeat(3,minmax(0,1fr))!important;
- grid-template-rows:auto!important;
- gap:12px!important;
- align-items:stretch!important;
-}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .left-column {grid-area:1/1/2/2!important}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .center-column {grid-area:1/2/2/3!important;display:flex!important;flex-direction:column!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:0!important;width:100%!important;height:auto!important;align-self:stretch!important;overflow:visible!important}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .right-column {grid-area:1/3/2/4!important}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .column {min-width:0!important;box-sizing:border-box!important}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .center-column>.portrait-empty {
- display:grid!important;place-items:center!important;position:relative!important;
- visibility:visible!important;opacity:1!important;box-sizing:border-box!important;
- width:100%!important;height:auto!important;min-height:400px!important;max-height:none!important;
- aspect-ratio:3/5!important;flex:1 1 auto!important;overflow:hidden!important;
-}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode) .portrait-empty .portrait-placeholder {display:block!important;visibility:visible!important;opacity:1!important}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode) .portrait-empty .artifact-trigger,
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode) .portrait-empty .history-overlay {
- display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;z-index:5!important;
- left:8%!important;width:84%!important;box-sizing:border-box!important;
-}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode) .portrait-empty .artifact-trigger {bottom:64px!important;min-height:48px!important;height:auto!important}
-.sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode) .portrait-empty .history-overlay {bottom:12px!important}
-@media(max-width:1050px) and (min-width:621px){
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important}
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .center-column{grid-area:1/2/3/3!important}
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .right-column{grid-area:2/1/3/2!important}
-}
-@media(max-width:620px){
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .center-column{grid-area:1/1/2/2!important}
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .left-column{grid-area:2/1/3/2!important}
- .sheet-layout:not(.guide-layout):not(.mode-open):not(.reading-mode):not(.artifact-reading-mode)> .right-column{grid-area:3/1/4/2!important}
-}
+.quality-grid .quality-card{position:relative;outline:1px solid #79603d;outline-offset:-5px}
+.quality-grid .quality-card:first-child{box-shadow:inset 0 0 14px #814b4544,0 0 5px #814b4533!important;outline-color:#a77669!important}
+.quality-grid .quality-card:last-child{box-shadow:inset 0 0 14px #56775c44,0 0 5px #56775c33!important;outline-color:#809c76!important}
+.quality-grid .quality-card:before,.quality-grid .quality-card:after{content:"✧";position:absolute;top:2px;font-size:10px;line-height:1;color:#c5a475}
+.quality-grid .quality-card:before{left:3px}.quality-grid .quality-card:after{right:3px}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -1313,12 +1121,11 @@ const skillCards=(arr)=>arr.length?arr.map(x=>'<button type="button" class="trai
 const detailHtml='<div class="detail-view" id="detailView"><section class="sheet-panel detail-panel"><button class="detail-close" id="closeDetail" aria-label="Volver a la ficha">×</button><div id="detailContent"></div></section></div>';
 return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(shownName)+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div>'+
 '<div class="sheet-layout"><div class="column left-column"><section class="sheet-panel"><h2 class="sheet-title">ATRIBUTOS</h2><div class="vital-rows"><div class="vital-row" tabindex="0" role="img" aria-label="Puntos de vida. Consulta la regla." data-tip="Puntos de vida · Puedes restaurarlos hasta tu máximo. Si llegan a cero, caes; si no te reaniman en dos turnos, mueres. Durante el combate no conoces tu cifra exacta: debes guiarte por tu intuición."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Puntos de vida</span><b>'+esc(statesData.Vida)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Armadura. Consulta la regla." data-tip="Armadura · Cuando recibes un ataque, el daño se descuenta primero de la armadura y después de la vida. La armadura no puede restaurarse durante el combate."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Túnica básica de Duelista</span><b>'+esc(statesData.Armadura)+'</b></div><div class="vital-row" tabindex="0" role="img" aria-label="Agilidad. Consulta la regla." data-tip="Agilidad · Determina el máximo de casillas que puedes avanzar de una vez. En combates bajo el agua obtienes un bono adicional de agilidad."><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Agilidad en combate</span><b>'+esc(statesData.Agilidad)+'</b></div></div></section><section class="sheet-panel"><button class="sheet-title title-trigger" id="openAttributes">VER TUS CUALIDADES</button><div class="quality-grid"><button type="button" class="quality-card"><span>Debilidad</span><b>Fuerza <strong>'+ (attrsData.Fuerza>0?'+':'')+esc(attrsData.Fuerza)+'</strong></b></button><button type="button" class="quality-card"><span>Fortaleza</span><b>Salvación <strong>+'+esc(attrsData.Salvación)+'</strong></b></button></div></section><section class="sheet-panel"><h2 class="sheet-title">Armamento</h2><div class="weapon-dexterity" tabindex="0" data-tip="Destreza · Si empuñas un arma de tu clase, sumas tus puntos de destreza al daño. Cada combate que venzas con ese tipo de arma sin ser abatido te concede +3 puntos de destreza, que se acumula y mejora tus tiradas de ataque.">Bono de destreza con armas de '+esc(d.className||'Duelista')+': <b>'+esc(attrsData.Maniobra)+'</b></div><div class="weapon-list">'+weaponHtml+'</div></section></div>'+
-'<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><button class="history-overlay" id="history">✦　TRASFONDO　✦</button></div>'+
+'<div class="column center-column"><div class="portrait-empty" data-artifact-symbol="𖡄"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="artifact-trigger" id="openArtifact">ARTEFACTO 𖡄 POR DESCUBRIR</button><button class="history-overlay" id="history">✦　TRASFONDO　✦</button></div></div>'+
 '<div class="column right-column"><section class="sheet-panel survival-panel"><h2 class="sheet-title">Supervivencia</h2><div class="needs">'+needs.map(([k,v,max])=>{let n=Number(String(v).split('/')[0].trim());if(!Number.isFinite(n))n=1;n=Math.max(0,Math.min(max,n));const needTips={Nutrición:'Nutrición · Parte de 100 puntos. Pierdes 10 en cada exploración de una zona. Si llega a cero, entras en inanición y pierdes 10 puntos de vida por turno.',Cordura:'Cordura · Parte de 100 puntos. Pierdes 10 por cada muerte que cometes y 10 permanentes al presenciar la muerte de un compañero. Puedes recuperarla con drogas leves o descansos seguros.',Oxígeno:'Oxígeno · Las máscaras filtradoras y otros equipos te proporcionan aguante para explorar zonas alejadas del abismo. Necesitas suficiente oxígeno para poder acceder a cada zona.'};return '<div class="need-diamond" tabindex="0" data-tip="'+esc(needTips[k])+'"><div class="need-head"><span class="need-name"><i aria-hidden="true">'+svgIcon(k==='Nutrición'?'<path d="M5 3v7m3-7v7m-6-7v7q0 3 3 3v8m13-18q-6 4-6 11h6m0-11v18"/>':k==='Cordura'?'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>':'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>')+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b></div><div class="diamond-track" style="--fill:'+(n/10*100)+'%">'+Array.from({length:10},(_,i)=>'<i class="'+(i<n?'filled':'')+'"></i>').join('')+'</div></div>'}).join('')+'</div><div class="status-strip" aria-label="Estados temporales"></div></section><section class="sheet-panel compact-trait-panel"><h2 class="sheet-title">Habilidades</h2><div class="trait-list">'+skillCards(skills)+'</div></section><section class="sheet-panel compact-trait-panel"><h2 class="sheet-title">Debilidades</h2><div class="trait-list">'+skillCards(weaknesses)+'</div></section><section class="sheet-panel inventory-panel"><button class="sheet-title title-trigger" id="openInventory">VER TU INVENTARIO</button><div class="inventory-summary"><span class="credit-amount">'+svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M14 9c-4-2-5 5 0 6"/>')+'600c</span><small>'+inventory.filter(x=>x.name!=='Créditos').length+' objetos</small></div><div class="inventory-preview"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div></section></div>'+detailHtml+'</div><div class="sheet-foot"></div></div>';
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
-let storyChoices=[];let audioPlayer=null;let soundOn=false;
 try{if(!token)throw Error('Falta el enlace personal del personaje.');const {data,error}=await db.rpc('dnd_player_character',{token});if(error)throw error;if(!data)throw Error('No se encontró el personaje.');character=data.data||{};
 showCharacterSheet=function(){if(audioPlayer){audioPlayer.pause();soundOn=false}app.innerHTML=sheet(character);bindSheet()};
 showGuide();
@@ -1339,7 +1146,7 @@ function setupSpecialist(box){
  const feedback=box.querySelector('.specialist-feedback');
  feedback.setAttribute('aria-live','polite');
  function warn(msg){clearTimeout(timer);feedback.classList.remove('show');feedback.textContent=msg;void feedback.offsetWidth;feedback.classList.add('show');timer=setTimeout(()=>{feedback.classList.remove('show');feedback.textContent=''},1500)}
- function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelector('.specialist-points').classList.toggle('points-empty',remaining()<=0);box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
+ function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean)}
  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
  const k=attrs[i];
  el.addEventListener('click',()=>{if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}draft[k]++;render()});
@@ -1369,7 +1176,7 @@ function enterMode(mode){
  if(mode==='inventory'){
   box.innerHTML='<h2>Inventario</h2><p class="inventory-hint">El inventario en esta aventura es común para todo vuestro equipo.</p><div class="detail-inventory"><div class="inv-row"><span>Créditos</span><b>600c</b></div>'+inventory.filter(x=>x.name!=='Créditos').map(x=>'<div class="inv-row"><span>'+esc(x.name)+'</span><b>'+esc(x.quantity)+'</b></div>').join('')+'</div>';
  }else{
-  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><p>Solo un especialista puede realizar acciones críticas con éxito.</p></div><div class="specialist-points">Puntos para repartir: <b id="pointsLeft">5</b></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
+  box.innerHTML='<h2>Cualidades</h2><div class="specialist-intro"><strong>BONOS DE ESPECIALISTA</strong><p>Solo un especialista puede realizar acciones críticas con éxito.</p><div>Puntos para repartir: <b id="pointsLeft">5</b></div></div><div class="attribute-list specialist-list">'+attrs.map((k,i)=>'<button type="button" class="attr specialist-attr" data-attr="'+i+'"><span>'+esc(k)+'</span><b></b></button>').join('')+'</div><div class="specialist-feedback" role="status" aria-live="polite"></div><div class="specialist-controls"><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 1 6-7v7Z" fill="currentColor"/></svg> | añadir</span><button type="button" id="learnSpecialist">Aprender</button><span><svg viewBox="0 0 24 28" aria-hidden="true" class="mouse-icon"><path d="M4 10a8 8 0 0 1 16 0v8a8 8 0 0 1-16 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h16M12 2v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 3a7 7 0 0 1 6 7h-6Z" fill="currentColor"/></svg> | quitar</span></div>';
   setupSpecialist(box);
  }
  box.insertAdjacentHTML('beforeend','<button type="button" class="detail-bottom-close" id="closeDetailBottom" aria-label="Cerrar ventana" title="Cerrar"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>');
@@ -1426,9 +1233,7 @@ function showGuide(){
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" transform="translate('+x+' '+y+')"><circle class="star-halo" r="7"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="2"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></g>').join('');
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
- // La guía tiene su propio retrato: nunca reutiliza el inventario ni sus paneles.
- const center=document.createElement('div');center.className='column center-column guide-illustration';
- center.innerHTML='<div class="portrait-empty"><div class="portrait-placeholder">◇<br><small>Espacio reservado</small></div><button class="history-overlay" id="history">✦　FICHA DE PERSONAJE　✦</button></div>';
+ const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();const button=center.querySelector('#history');button.textContent='✦　FICHA DE PERSONAJE　✦';
  app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Guía del personaje</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">1 / 6 estrellas</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><span>Nivel <b>1</b></span><span>Sesiones sobrevividas <b>0</b></span></div><div class="guide-achievements">'+Array.from({length:count},(_,i)=>'<div class="guide-achievement '+(i<unlocked?'active':'locked')+'"><span>'+(i<unlocked?'Has llegado al capítulo 1':i===5?'Llega al final de la campaña':'Llega vivo al capítulo '+(i+1))+'</span><b aria-label="'+(i<unlocked?'Desbloqueado':'Bloqueado')+'">'+esc(symbol)+'</b></div>').join('')+'</div></section></div></div></div></div>';
  app.querySelector('#history').onclick=showCharacterSheet;
 }
@@ -1438,7 +1243,7 @@ function choiceEffect(from,to,choice){
  const effects={1:{honor:-2,alignment:'Nigromante'},4:{honor:1,alignment:'Druida'},2:{honor:2,alignment:'Druida'},3:{honor:-2,alignment:'Nigromante'},5:{honor:1,alignment:'Druida'},6:{honor:-2,alignment:'Nigromante'},8:{honor:0},9:{honor:1},10:{honor:0},11:{honor:0}};
  return {honor:Number(choice.honor??effects[to]?.honor??0),alignment:choice.alignment||effects[to]?.alignment||''};
 }
-
+let storyChoices=[];let audioPlayer=null;let soundOn=false;
 // Modo de prueba: las decisiones solo viven en esta sesión de la página.
 const STORY_TEST=true;
 let testTrail=[0];
