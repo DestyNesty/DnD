@@ -1298,21 +1298,31 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  50%{opacity:1;transform:rotate(45deg) scale(1.18)}
 }
 .ambient-player{
- position:absolute;z-index:4;left:12%;bottom:9px;width:76%;min-height:34px;
+ position:absolute;z-index:4;left:12%;bottom:9px;width:76%;min-height:28px;
  display:flex;align-items:center;justify-content:center;gap:10px;
- padding:4px 10px;border:1px solid rgba(128,107,76,.8);
- background:linear-gradient(90deg,rgba(18,18,22,.94),rgba(47,37,29,.94),rgba(18,18,22,.94));
- color:#d9bd8c;box-shadow:0 3px 12px #0009;
+ padding:2px 6px;border:0;background:transparent;
+ color:#d9bd8c;box-shadow:none;
 }
 .ambient-toggle{
- flex:none;width:25px;height:25px;border:1px solid #9a7b4e;border-radius:50%;
- background:radial-gradient(circle at 30% 25%,#59452e,#211d1e 72%);
- color:#f0d7a8;font-size:.7rem;cursor:pointer;
+ flex:none;width:25px;height:25px;border:1px solid currentColor;border-radius:50%;
+ background:transparent;color:inherit;font-size:.7rem;cursor:pointer;
 }
 .ambient-toggle:disabled{opacity:.45;cursor:not-allowed}
 .ambient-status{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .ambient-status{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;letter-spacing:.045em}
-.ambient-volume{width:58px;max-width:16%;height:4px;accent-color:#cda66b;cursor:pointer;flex:none}
+.ambient-volume{
+ width:58px;max-width:16%;height:4px;cursor:pointer;flex:none;
+ accent-color:currentColor;color:inherit;
+ appearance:none;-webkit-appearance:none;background:color-mix(in srgb,currentColor 30%,transparent);
+ border-radius:99px;outline:none;
+}
+.ambient-volume::-webkit-slider-thumb{
+ -webkit-appearance:none;width:9px;height:9px;border-radius:50%;
+ background:currentColor;border:1px solid currentColor;
+}
+.ambient-volume::-moz-range-thumb{
+ width:8px;height:8px;border-radius:50%;background:currentColor;border:1px solid currentColor;
+}
 .ambient-volume:disabled{opacity:.35;cursor:not-allowed}
  .ambient-player.has-youtube{left:5%;width:90%;min-height:0;flex-wrap:wrap;padding:6px;gap:6px}
  .ambient-player.has-youtube iframe{display:block;width:100%;height:120px;border:0}
@@ -1428,7 +1438,7 @@ return '<div class="sheet"><div class="sheet-head"><h1 class="sheet-name">'+esc(
 }
 
 const svgIcon=(body)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
-let audioPlayer=null;let soundOn=false;
+let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;
 function mountViewNavigation(active){
  const illustration=app.querySelector('.center-column .portrait-empty');if(!illustration)return;
  illustration.querySelector('.view-navigation')?.remove();
@@ -1457,16 +1467,20 @@ function bindAmbientPlayer(){
  if(!/\.mp3(?:$|\?)/i.test(filename)&&!/[?&](?:alt=media|download)=/i.test(url)){filename=filename||'audio'}
  status.textContent='Tema de personaje | '+(String(character?.ambientAudioTitle||'').trim()||filename);
  button.disabled=false;volume.disabled=false;
- if(!audioPlayer){audioPlayer=new Audio();audioPlayer.loop=true;audioPlayer.preload='none';}
- audioPlayer.src=url;audioPlayer.volume=Number(volume.value);
- const update=()=>{button.textContent=soundOn?'Ⅱ':'▶';button.setAttribute('aria-label',soundOn?'Pausar música ambiental':'Reproducir música ambiental');player.classList.toggle('is-playing',soundOn);};
+ if(!audioPlayer){audioPlayer=new Audio();audioPlayer.loop=true;audioPlayer.preload='none';audioPlayer.volume=ambientVolume;}
+ volume.value=String(ambientVolume);
+ // La instancia de Audio vive durante toda la navegación entre las tres perlas.
+ // No reasignar src si sigue siendo el mismo archivo: hacerlo reinicia y pausa la música.
+ if(audioPlayer.src!==url){const wasPlaying=!audioPlayer.paused;audioPlayer.src=url;if(wasPlaying)audioPlayer.play().catch(()=>{});}
+ soundOn=!audioPlayer.paused;
+ const update=()=>{soundOn=!audioPlayer.paused;button.textContent=soundOn?'Ⅱ':'▶';button.setAttribute('aria-label',soundOn?'Pausar música ambiental':'Reproducir música ambiental');player.classList.toggle('is-playing',soundOn);};
  audioPlayer.onplay=()=>{soundOn=true;update()};
  audioPlayer.onpause=()=>{soundOn=false;update()};
  audioPlayer.onerror=()=>{soundOn=false;update();status.textContent='No se pudo cargar el MP3';};
- volume.oninput=()=>{audioPlayer.volume=Number(volume.value)};
+ volume.oninput=()=>{ambientVolume=Number(volume.value);audioPlayer.volume=ambientVolume};
  button.onclick=()=>{
-  if(soundOn){audioPlayer.pause();return}
-  audioPlayer.play().then(()=>{soundOn=true;update()}).catch(()=>{status.textContent='No se pudo reproducir el MP3';});
+  if(!audioPlayer.paused){audioPlayer.pause();return}
+  audioPlayer.play().then(update).catch(()=>{status.textContent='No se pudo reproducir el MP3';});
  };
  update();
 }
