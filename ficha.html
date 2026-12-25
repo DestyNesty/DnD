@@ -824,6 +824,52 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .sheet-layout:not(.mode-open):not(.artifact-reading-mode)>.left-column{min-width:0!important}
  .sheet-layout:not(.mode-open):not(.artifact-reading-mode)>.left-column>.sheet-panel{min-width:0;box-sizing:border-box}
 }
+
+/* Corrección final: ventanas alineadas y composición simétrica */
+.sheet-layout .column.has-popup>.column-detail-view{
+ left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100%!important;max-width:none!important;height:100%!important;
+ margin:0!important;transform:none!important;box-sizing:border-box!important
+}
+.sheet-layout .column-detail-view .detail-panel{
+ width:100%!important;height:100%!important;box-sizing:border-box!important;
+ padding:20px 16px 14px!important
+}
+.sheet-layout .column-detail-view #detailContent>h2{
+ margin:0 0 16px!important;text-align:center!important;width:100%
+}
+.sheet-layout .attributes-popup .attribute-list{
+ width:100%;align-content:center!important;justify-content:center!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important
+}
+.sheet-layout .column-detail-view .detail-bottom-close{margin:12px auto 0!important}
+@media(min-width:1051px){
+ main{max-width:1760px;margin-inline:auto;padding-inline:clamp(38px,5vw,90px)}
+ .sheet-layout:not(.reading-mode):not(.artifact-reading-mode):not(.mode-open),
+ .sheet-layout.artifact-reading-mode{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:12px!important;align-items:stretch!important;
+  width:100%;margin-inline:auto;
+  height:clamp(530px,calc(100vh - 150px),760px)!important;
+  min-height:0!important;max-height:none!important
+ }
+ .sheet-layout:not(.reading-mode)>.column{
+  min-width:0!important;height:100%!important;align-self:stretch!important
+ }
+ .sheet-layout:not(.reading-mode)>.left-column{grid-column:1!important;grid-row:1!important}
+ .sheet-layout:not(.reading-mode)>.center-column{grid-column:2!important;grid-row:1!important}
+ .sheet-layout:not(.reading-mode)>.right-column{grid-column:3!important;grid-row:1!important}
+ .sheet-layout:not(.reading-mode) .center-column>.portrait-empty{
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  aspect-ratio:auto!important;flex:1 1 0!important
+ }
+ .sheet-layout.artifact-reading-mode>.left-column>.sheet-panel,
+ .sheet-layout.artifact-reading-mode>.right-column>.sheet-panel{
+  width:100%!important;height:100%!important;min-height:0!important;flex:1 1 0!important
+ }
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
