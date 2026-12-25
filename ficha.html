@@ -1187,7 +1187,7 @@ function setupSpecialist(box){
  const feedback=box.querySelector('.specialist-feedback');
  feedback.setAttribute('aria-live','polite');
  function warn(msg){clearTimeout(timer);feedback.classList.remove('show');feedback.textContent=msg;void feedback.offsetWidth;feedback.classList.add('show');timer=setTimeout(()=>{feedback.classList.remove('show');feedback.textContent=''},1500)}
- function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean);box.querySelector('.specialist-controls').hidden=remaining()!==0}
+ function render(){box.querySelector('#pointsLeft').textContent=remaining();box.querySelectorAll('.specialist-attr').forEach((el,i)=>{const k=attrs[i],v=Number(base[k]||0)+learned[k]+draft[k];el.dataset.level=String(draft[k]);el.querySelector('b').textContent=(v>0?'+':'')+v;el.setAttribute('aria-label',k+', '+v+', '+draft[k]+' puntos pendientes')});box.querySelector('#learnSpecialist').disabled=!Object.values(draft).some(Boolean);box.querySelector('.specialist-controls').hidden=remaining()===0&&!Object.values(draft).some(Boolean)}
  box.querySelectorAll('.specialist-attr').forEach((el,i)=>{
  const k=attrs[i];
  el.addEventListener('click',()=>{if(draft[k]>=2){warn('Tus cualidades no pueden evolucionar tan rápido.');return}if(remaining()<=0){warn('Aún no has hecho suficiente para ascender.');return}draft[k]++;render()});
