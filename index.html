@@ -185,6 +185,46 @@ body.scene-mode{background:#050a12}body.scene-mode #app{max-width:none;padding:0
 .scene-music .ambient-volume::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:currentColor;border:1px solid currentColor}
 .scene-music .ambient-volume::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:currentColor;border:1px solid currentColor}
 @media(max-width:650px){.scene-people{left:1%;right:30%;top:20%;bottom:27%}.scene-menu{right:2%;width:27%;bottom:12%}.scene-menu .person-choice{white-space:normal;text-align:right;font-size:.8rem}.scene-login{max-width:96vw;right:0}.scene-login p{white-space:normal}.scene-music{max-width:65%;bottom:2%}}
+</style><style>
+/* Escenario y guía: composición */
+.scene-people{left:15%;right:15%;top:19%;bottom:12%;gap:0;grid-template-columns:repeat(6,minmax(0,1fr))}
+.scene-person .reserved{width:85%;height:65%}
+.scene-menu button:not(.person-choice):not(#sceneBack)::before,.scene-menu button:not(.person-choice):not(#sceneBack)::after{content:none}
+.scene-menu button:not(.person-choice):not(#sceneBack){display:flex;align-items:center;gap:8px;justify-content:center;letter-spacing:.07em}
+.scene-menu .menu-flourish{display:inline-block;width:25px;height:12px;color:#b99561;flex:none}
+.scene-menu .menu-flourish.end{transform:scaleX(-1)}
+.scene-menu .person-choice{white-space:nowrap}
+.scene-login{bottom:0;right:calc(100% + 12px);width:max-content;max-width:65vw;text-align:center;transform-origin:right center;animation:loginOut .4s ease both}
+.scene-login p{font-size:.76rem;white-space:nowrap;margin:0 0 6px}
+.scene-login input{margin:0 auto;background:rgba(185,149,97,.5);border:1px solid #b99561;color:#f5e6ca}
+.scene-login input::placeholder{color:#e5d1ac}
+@keyframes loginOut{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+.scene-login.retreat{animation:none;transform:translateX(100%);opacity:0}
+.scene-preview{position:absolute;left:2%;bottom:12%;width:26%;z-index:3;pointer-events:none;color:#eee0c7;text-shadow:0 2px 6px #000;animation:sceneFade .3s ease both}
+.scene-preview h2{font-size:clamp(1.3rem,2.4vw,2.4rem);margin:0 0 4px;letter-spacing:.04em}
+.scene-preview .sub{font-style:italic;color:#c5ad8e;font-size:.9rem}
+.scene-preview p{font-size:clamp(.72rem,1vw,.95rem);line-height:1.45;color:#d5c7b1}
+.scene-preview:empty{display:none}
+.scene-black .scene-menu{opacity:0;transition:opacity .8s}
+.scene-guide-new{min-height:100vh;padding:14px 18px 8px;background:#08121c;color:#eee0c7}
+.scene-guide-new .sheet-head{text-align:center;padding:2px 8px 24px}
+.scene-guide-new h1{font-size:clamp(1.8rem,3vw,2.7rem);margin:4px 0 2px;letter-spacing:.04em}
+.scene-guide-new .sub{font-style:italic;color:#c5ad8e;font-size:.9rem}
+.scene-guide-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;height:calc(100vh - 185px);min-height:480px;max-height:820px}
+.scene-guide-panel{min-width:0;overflow:auto;background:linear-gradient(145deg,#2a2627,#111317);border:1px solid #806b4c;outline:1px solid #4d4031;outline-offset:-5px;padding:18px;color:#d5c7b1}
+.scene-guide-center{display:flex;flex-direction:column;align-items:center;justify-content:end;position:relative;overflow:hidden;border:1px solid #806b4c;background:#11171d}
+.scene-guide-npc{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.scene-guide-nav{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:8px;background:#11151bd9;width:100%}
+.scene-guide-nav button{color:#d9bd8c;background:none;border:0;cursor:pointer;font:inherit}
+.scene-guide-nav .gpearl{display:flex;flex-direction:column;align-items:center;font-size:.6rem;gap:3px}
+.gpearl i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #806b4c;background:radial-gradient(circle at 32% 25%,#fff0c9,#c6aa79 18%,#705b3d 46%,#292326 78%);font-style:normal}
+.gpearl.active i{box-shadow:0 0 10px #e6bc68}
+.scene-guide-new .scene-music{position:relative;right:auto;bottom:auto;max-width:100%;margin:0 auto}
+.scene-guide-new .scene-guide-back{font-size:.8rem}
+.scene-guide-pages{white-space:pre-wrap;line-height:1.5}
+.scene-guide-pages button{color:#d9bd8c;background:none;border:0;cursor:pointer;font-size:1.3rem}
+.scene-guide-pages .pages{display:flex;justify-content:center;align-items:center;gap:12px}
+@media(max-width:700px){.scene-people{left:2%;right:30%}.scene-preview{left:2%;width:28%;bottom:12%}.scene-login{right:0;bottom:calc(100% + 8px);max-width:94vw}.scene-login p{white-space:normal}.scene-guide-layout{gap:4px;min-height:400px}.scene-guide-panel{padding:7px}.scene-guide-nav{gap:2px}.scene-guide-nav .gpearl{font-size:.5rem}.gpearl i{width:22px;height:22px}}
 </style><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -395,6 +435,7 @@ bindWeaponPickers();document.querySelector('#cancel').onclick=()=>master(row?.id
 
 let sceneFadeTimer=0;
 function fadeSceneAudio(audio,target,done){if(!audio){done?.();return}clearInterval(sceneFadeTimer);const from=audio.volume,start=performance.now();sceneFadeTimer=setInterval(()=>{const t=Math.min(1,(performance.now()-start)/650);audio.volume=Math.max(0,Math.min(1,from+(target-from)*t));if(t===1){clearInterval(sceneFadeTimer);done?.()}},25)}
+let sceneReturnFrame=null;
 let sceneData={characters:[],config:{}}, sceneMode='home', sceneChapter=1, sceneAudio=null, sceneVolume=.5, scenePlaying=true, sceneGuideIndex=0, sceneGuidePage=0, sceneFrame=null;
 const categories=['Combate','Supervivencia','Atributos','Estados','Artefactos'];
 const sceneConfig=()=>sceneData.config||{};
@@ -406,7 +447,7 @@ function sceneMusic(){
  const ch=sceneChapterData(),url=safeUrl(ch.audio||'');
  host.innerHTML='<button type="button" class="ambient-toggle" aria-label="Reproducir o pausar">'+(scenePlaying?'Ⅱ':'▶')+'</button><span class="ambient-status">Tema de capítulo | '+esc(ch.title||'Capítulo '+sceneChapter)+'</span><input class="ambient-volume" aria-label="Volumen" type="range" min="0" max="1" step=".05" value="'+sceneVolume+'">';
  const btn=host.querySelector('button'),vol=host.querySelector('input');
- const start=()=>{if(!url)return;if(!sceneAudio||sceneAudio.dataset.url!==url){if(sceneAudio)sceneAudio.pause();sceneAudio=new Audio(url);sceneAudio.dataset.url=url;sceneAudio.loop=true;sceneAudio.volume=0}const audio=sceneAudio;audio.play().then(()=>fadeSceneAudio(audio,sceneVolume)).catch(()=>{});};
+ const start=()=>{if(!url)return;if(sceneReturnFrame){try{sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin)}catch{}sceneReturnFrame.remove();sceneReturnFrame=null;}if(!sceneAudio||sceneAudio.dataset.url!==url){if(sceneAudio)sceneAudio.pause();sceneAudio=new Audio(url);sceneAudio.dataset.url=url;sceneAudio.loop=true;sceneAudio.volume=0}const audio=sceneAudio;if(audio.paused)audio.play().then(()=>fadeSceneAudio(audio,sceneVolume)).catch(()=>{});};
  btn.disabled=!url;btn.onclick=()=>{if(!url)return;scenePlaying=!scenePlaying;if(scenePlaying)start();else sceneAudio?.pause();btn.textContent=scenePlaying?'Ⅱ':'▶'};
  vol.oninput=()=>{sceneVolume=Number(vol.value);if(sceneAudio)sceneAudio.volume=sceneVolume};
  if(scenePlaying&&url){start();const retry=()=>{if(scenePlaying&&sceneMode!=='ficha')start()};document.addEventListener('pointerdown',retry,{once:true});document.addEventListener('keydown',retry,{once:true})}
@@ -418,12 +459,13 @@ function sceneShell(mode){
  const back=app.querySelector('.scene-bg');if(bg)back.style.backgroundImage='url('+JSON.stringify(bg)+')';
  const people=app.querySelector('.scene-people'),menu=app.querySelector('.scene-menu');
  for(let i=0;i<6;i++){const c=sceneData.characters?.[i],p=document.createElement('div');p.className='scene-person';p.dataset.index=i;const url=safeUrl(c?.image||'');if(url){const img=document.createElement('img');img.src=url;img.alt='';p.append(img)}else{p.innerHTML='<div class="reserved" aria-label="Ilustración pendiente">◇</div>'}people.append(p)}
- sceneMusic();return {people,menu}
+ if(!sceneReturnFrame)sceneMusic();return {people,menu}
 }
-function home(){const {menu}=sceneShell('home');menu.innerHTML='<button id="choose">Elige tu personaje</button><button id="historyHome">Historia</button><button id="guideHome">Guía de juego</button><button id="exitHome">Salir</button>';menu.querySelector('#choose').onclick=chooseScene;menu.querySelector('#guideHome').onclick=()=>guideScene(0);menu.querySelector('#exitHome').onclick=exitScene;}
+function home(){if(sceneReturnFrame){sceneReturnFrame.remove();sceneReturnFrame=null}const {menu}=sceneShell('home');menu.innerHTML='<button id="choose">Elige tu personaje</button><button id="historyHome">Historia</button><button id="guideHome">Guía de juego</button><button id="exitHome">Salir</button>';menu.querySelectorAll('button').forEach(b=>{b.innerHTML='<svg class="menu-flourish" viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6 Q8 6 13 2 Q17 0 19 4 Q20 6 16 6 Q20 6 19 8 Q17 12 13 10 Q8 6 0 6 M21 6 L25 3 L29 6 L25 9 Z" fill="none" stroke="currentColor" stroke-width=".8"/></svg><span>'+esc(b.textContent)+'</span><svg class="menu-flourish end" viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6 Q8 6 13 2 Q17 0 19 4 Q20 6 16 6 Q20 6 19 8 Q17 12 13 10 Q8 6 0 6 M21 6 L25 3 L29 6 L25 9 Z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>'});menu.querySelector('#choose').onclick=chooseScene;menu.querySelector('#guideHome').onclick=()=>guideScene(0);menu.querySelector('#exitHome').onclick=exitScene;}
 function chooseScene(){
  const {people,menu}=sceneShell('choose');menu.innerHTML='';
- const focus=i=>{people.classList.toggle('has-focus',i>=0);people.querySelectorAll('.scene-person').forEach(p=>p.classList.toggle('lit',Number(p.dataset.index)===i))};
+ const preview=document.createElement('aside');preview.className='scene-preview';app.querySelector('.dorsalis-scene').append(preview);
+ const focus=i=>{people.classList.toggle('has-focus',i>=0);people.querySelectorAll('.scene-person').forEach(p=>p.classList.toggle('lit',Number(p.dataset.index)===i));const c=sceneData.characters?.[i];preview.innerHTML='';if(!c)return;const sil=String(c.name||'').toLowerCase().startsWith('silvaire');const title=document.createElement('h2');title.textContent=c.name;preview.append(title);const sub=document.createElement('div');sub.className='sub';sub.textContent=c.subtitle||(sil?'Ciudadano del mundo':'');preview.append(sub);if(c.pronunciation||(sil?'Pronunciado como Silver Xavier':'')){const pr=document.createElement('div');pr.className='sub';pr.textContent='['+(c.pronunciation||(sil?'Pronunciado como Silver Xavier':''))+']';preview.append(pr)}const p=document.createElement('p');p.textContent=c.description||(sil?'Eres un erudito entregado al sacerdocio y hábil de practicar la nigromancia en sus formas más mundanas. Hijo de un presagio mayor, abandonaste las remotas islas que te dieron origen en una búsqueda del saber espiritual oscuro. Eres un arduo conocedor de la vida y la muerte, y eso te ha vuelto un ser abocado a su propia salvación en momentos desesperados. Entregado a tu nueva deidad, buscas crecer en las artes nigromantes mientras otros ejecutan tu plan contra Citadel Corp, anteriormente los mayores perseguidores del saber no demostrable.':'');preview.append(p)};
  for(let i=0;i<6;i++){const c=sceneData.characters?.[i],b=document.createElement('button');b.className='person-choice';b.textContent=c?((String(c.name||'').toLowerCase().startsWith('silvaire')?'𖡄':c.symbol||'𖡄')+'  '+(c.name||'Personaje '+(i+1))):'◇  Espacio reservado';b.disabled=!c;b.onmouseenter=()=>focus(i);b.onmouseleave=()=>focus(-1);b.onfocus=()=>focus(i);b.onblur=()=>focus(-1);b.onclick=()=>enterSceneCharacter(c,i);menu.append(b)}
  const gm=document.createElement('button');gm.textContent='𖣔  GM';gm.className='person-choice';gm.id='gm';menu.append(gm);gm.onclick=()=>sceneLogin(gm);
  const back=document.createElement('button');back.textContent='↑';back.id='sceneBack';back.setAttribute('aria-label','Volver');back.onclick=home;menu.append(back)
@@ -434,18 +476,18 @@ function sceneLogin(button){
  form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('button');submit.disabled=true;gmKey=form.querySelector('input').value;try{await gmRequest('GET');form.innerHTML='<p>Bienvenido maestro</p>';setTimeout(()=>{master().catch(error)},700)}catch(x){gmKey='';form.classList.add('fail');form.innerHTML='<p>No posees el poder de un Maestro del Juego</p>';setTimeout(()=>{form.classList.add('retreat');setTimeout(()=>form.remove(),450)},1000)}}
 }
 function enterSceneCharacter(c,i){
- if(!c?.token)return;sceneMode='ficha';if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>{audio.pause();audio.currentTime=0})}
+ if(!c?.token)return;if(sceneReturnFrame){sceneReturnFrame.remove();sceneReturnFrame=null}sceneMode='ficha';if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>{audio.pause();audio.currentTime=0})}
  const people=app.querySelector('.scene-people');people?.querySelectorAll('.scene-person').forEach((p,j)=>{if(j!==i)p.style.opacity='0';else{p.style.transform='scale(1.12)';p.classList.add('lit')}});
  const frame=document.createElement('iframe');frame.className='scene-frame';frame.title='Ficha de personaje';frame.src='ficha.html?p='+encodeURIComponent(c.token)+'&scene=1';sceneFrame=frame;document.body.append(frame);frame.onload=()=>frame.classList.add('ready');
 }
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==sceneFrame?.contentWindow||e.data?.type!=='dorsalis-allies')return;const frame=sceneFrame;frame.classList.remove('ready');setTimeout(()=>{frame.remove();sceneFrame=null;chooseScene()},600)});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==sceneFrame?.contentWindow||e.data?.type!=='dorsalis-allies')return;const frame=sceneFrame;frame.classList.remove('ready');setTimeout(()=>{sceneReturnFrame=frame;frame.style.visibility='hidden';frame.style.pointerEvents='none';sceneFrame=null;chooseScene()},600)});
 function exitScene(){const scene=app.querySelector('.dorsalis-scene');scene.classList.add('scene-black');if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>audio.pause())}setTimeout(()=>{window.close();setTimeout(()=>{document.body.innerHTML='';document.body.style.background='#000'},250)},1800)}
 function guideScene(i){
  sceneMode='guide';sceneGuideIndex=i;sceneGuidePage=0;document.body.classList.add('scene-mode');
  const guide=sceneConfig().guide||[],entry=guide[i]||{},pages=Array.isArray(entry.pages)&&entry.pages.length?entry.pages:['Contenido pendiente.'],img=safeUrl(entry.image||'');
- app.innerHTML='<div class="scene-guide"><div class="scene-guide-grid"><section><h2>Categorías</h2>'+categories.map((n,j)=>'<button data-cat="'+j+'" class="'+(i===j?'active':'')+'">𖣔 '+esc(n)+'</button>').join('')+'<button id="guideBack">Volver</button></section><section><h2>'+esc(categories[i])+'</h2>'+(img?'<img class="scene-fade" src="'+esc(img)+'" alt="NPC de la categoría">':'<div class="guide-placeholder scene-fade">◇</div>')+'</section><section><h2>Explicación</h2><div class="scene-guide-text"></div><div class="scene-guide-nav"><button id="prevPage">‹</button><span id="pageCount"></span><button id="nextPage">›</button></div></section></div><div class="scene-music"></div></div>';
- const render=()=>{app.querySelector('.scene-guide-text').textContent=String(pages[sceneGuidePage]||'');app.querySelector('#pageCount').textContent=(sceneGuidePage+1)+' / '+pages.length;app.querySelector('#prevPage').disabled=sceneGuidePage===0;app.querySelector('#nextPage').disabled=sceneGuidePage===pages.length-1};
- app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>guideScene(Number(b.dataset.cat)));app.querySelector('#guideBack').onclick=home;app.querySelector('#prevPage').onclick=()=>{if(sceneGuidePage>0)sceneGuidePage--;render()};app.querySelector('#nextPage').onclick=()=>{if(sceneGuidePage<pages.length-1)sceneGuidePage++;render()};render();sceneMusic()
+ app.innerHTML='<div class="scene-guide-new scene-fade"><header class="sheet-head"><h1>Sistema L.V.A.P.N</h1><div class="sub">La vais a palmar notas.</div></header><div class="scene-guide-layout"><section class="scene-guide-panel scene-guide-pages" id="guideLeft"></section><section class="scene-guide-center">'+(img?'<img class="scene-guide-npc scene-fade" src="'+esc(img)+'" alt="NPC">':'')+'<nav class="scene-guide-nav">'+categories.map((n,j)=>'<button class="gpearl '+(j===i?'active':'')+'" data-cat="'+j+'"><i>𖣔</i>'+esc(n)+'</button>').join('')+'<button class="scene-guide-back" id="guideBack">↑ Volver</button></nav><div class="scene-music"></div></section><section class="scene-guide-panel scene-guide-pages" id="guideRight"></section></div></div>';
+ const render=()=>{const left=app.querySelector('#guideLeft'),right=app.querySelector('#guideRight');left.textContent=String(pages[sceneGuidePage]||'');right.innerHTML='<h2>'+esc(categories[i])+'</h2><div class="pages"><button id="prevPage" aria-label="Anterior">‹</button><span>'+(sceneGuidePage+1)+' / '+pages.length+'</span><button id="nextPage" aria-label="Siguiente">›</button></div>';right.querySelector('#prevPage').disabled=sceneGuidePage===0;right.querySelector('#nextPage').disabled=sceneGuidePage===pages.length-1;right.querySelector('#prevPage').onclick=()=>{if(sceneGuidePage>0)sceneGuidePage--;render()};right.querySelector('#nextPage').onclick=()=>{if(sceneGuidePage<pages.length-1)sceneGuidePage++;render()}};
+ app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>guideScene(Number(b.dataset.cat)));app.querySelector('#guideBack').onclick=home;render();if(!sceneReturnFrame)sceneMusic();
 }
 function sceneEditor(){
  const host=document.querySelector('#gm-editor'),cfg=sceneConfig(),chapters=sceneChapters(),guide=cfg.guide||[];
