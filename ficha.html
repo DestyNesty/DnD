@@ -1568,14 +1568,14 @@ let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEve
 function mountViewNavigation(active){
  const nav=app.querySelector('.center-column .view-navigation');if(!nav)return;
  nav.innerHTML='';
- nav.innerHTML='<button type="button" class="view-pearl" data-view="allies"><span class="pearl-orb" aria-hidden="true">♧</span><span class="pearl-label">Aliados</span></button><button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Ficha de personaje</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button><button type="button" class="view-pearl" data-view="allies"><span class="pearl-orb" aria-hidden="true">♧</span><span class="pearl-label">Aliados</span></button>';
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
   button.setAttribute('aria-pressed',String(selected));
   button.addEventListener('click',()=>{
    const view=button.dataset.view;
-   if(view==='allies'){if(window.parent!==window&&new URLSearchParams(location.search).get('scene')==='1'){window.parent.postMessage({type:'dorsalis-allies'},location.origin)}else{location.href='index.html'}return;}
+   if(view==='allies'){if(window.parent!==window&&new URLSearchParams(location.search).get('scene')==='1'){window.parent.postMessage({type:'dorsalis-allies',title:character?.ambientAudioTitle||'Tema de personaje',playing:!!audioPlayer&&!audioPlayer.paused,volume:ambientVolume},location.origin)}else{location.href='index.html'}return;}
    if(view==='artifact'){showCharacterSheet();enterMode('artifact');}
    else if(view==='character')showGuide();
    else if(view==='sheet')showCharacterSheet();
@@ -1586,6 +1586,7 @@ function mountViewNavigation(active){
   });
  });
 }
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==='dorsalis-stop-audio')audioPlayer?.pause();if(e.data?.type==='dorsalis-audio-control'&&audioPlayer){if(e.data.action==='toggle'){if(audioPlayer.paused)audioPlayer.play().catch(()=>{});else audioPlayer.pause()}if(e.data.action==='volume'){ambientVolume=Math.max(0,Math.min(1,Number(e.data.value)||0));audioPlayer.volume=ambientVolume;}}});
 function bindAmbientPlayer(){
  const player=app.querySelector('.ambient-player');if(!player)return;
  const button=player.querySelector('.ambient-toggle'),status=player.querySelector('.ambient-status'),volume=player.querySelector('.ambient-volume');
