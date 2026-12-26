@@ -158,7 +158,34 @@ body.scene-mode{background:#050a12}body.scene-mode #app{max-width:none;padding:0
 @media(max-width:650px){.scene-people{inset:19% 1% 25%;gap:0}.scene-menu{bottom:9%}.scene-logo{width:45vw}.scene-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.scene-guide-grid>section{padding:6px;overflow-wrap:anywhere}.scene-guide-grid h2{font-size:.9rem}.scene-guide-grid button{padding:5px;font-size:.75rem}.scene-login{right:0;bottom:calc(100% + 8px);width:min(300px,85vw)}}
 @media(prefers-reduced-motion:reduce){.scene-fade{animation:none}.scene-person,.scene-bg,.scene-frame{transition:none!important}}
 </style>
-<script type="module">
+<style>
+/* Escenario: área central independiente del menú. */
+.scene-people{left:4%;right:29%;top:19%;bottom:12%;gap:0;align-items:end}
+.scene-person{overflow:visible}
+.scene-person img{object-fit:contain;object-position:center bottom}
+.scene-menu{right:2.5%;bottom:12%;width:24%;max-width:340px;align-items:flex-end;gap:8px}
+.scene-menu button{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;color:#e8d4ad;padding:5px 3px;text-shadow:0 2px 6px #000;cursor:pointer}
+.scene-menu button:focus-visible{outline:1px solid #d5ac65;outline-offset:3px}
+.scene-menu button:not(.person-choice):not(#sceneBack):not(#gm)::before{content:'꧁ ';color:#b99561}
+.scene-menu button:not(.person-choice):not(#sceneBack):not(#gm)::after{content:' ꧂';color:#b99561}
+.scene-menu .person-choice{white-space:nowrap}
+.scene-menu .person-choice:disabled{opacity:.55;cursor:default}
+.scene-menu #sceneBack{font-size:1.6rem;line-height:1;color:#d9bd8c}
+.scene-login{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:95vw;background:none;border:0;padding:0;text-align:right;box-shadow:none}
+.scene-login p{white-space:nowrap;margin:0 0 8px;color:#e8d4ad;text-shadow:0 2px 5px #000}
+.scene-login input{display:block;width:220px;max-width:80vw;margin:0 0 0 auto;background:#15151be8;color:#eee;border:1px solid #806b4c;text-align:center}
+.scene-login button{display:none}
+.scene-login.fail{transition:transform .45s,opacity .45s}
+.scene-login.retreat{transform:translateX(100%);opacity:0}
+.scene-music{position:absolute;left:auto;right:2%;bottom:2%;z-index:6;display:flex;align-items:center;justify-content:center;gap:7px;padding:2px 7px;background:transparent;border:0;box-shadow:none;color:#d9bd8c;font-size:.58rem;max-width:45%;min-height:26px}
+.scene-music .ambient-toggle{flex:none;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:.58rem;cursor:pointer;padding:0;position:relative;top:-3px}
+.scene-music .ambient-toggle:disabled{opacity:.45;cursor:not-allowed}
+.scene-music .ambient-status{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;letter-spacing:.07em;text-align:center;line-height:1.1;text-transform:uppercase;white-space:nowrap}
+.scene-music .ambient-volume{width:58px;max-width:16%;height:4px;cursor:pointer;flex:none;appearance:none;-webkit-appearance:none;background:color-mix(in srgb,currentColor 30%,transparent);color:inherit;border:0;border-radius:99px;outline:none;padding:0;margin:0;position:relative;top:-3px}
+.scene-music .ambient-volume::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:currentColor;border:1px solid currentColor}
+.scene-music .ambient-volume::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:currentColor;border:1px solid currentColor}
+@media(max-width:650px){.scene-people{left:1%;right:30%;top:20%;bottom:27%}.scene-menu{right:2%;width:27%;bottom:12%}.scene-menu .person-choice{white-space:normal;text-align:right;font-size:.8rem}.scene-login{max-width:96vw;right:0}.scene-login p{white-space:normal}.scene-music{max-width:65%;bottom:2%}}
+</style><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
 const app=document.querySelector('#app');
@@ -377,7 +404,7 @@ async function loadScene(){try{const {data,error}=await db.rpc('dnd_public_scene
 function sceneMusic(){
  const host=document.querySelector('.scene-music');if(!host)return;
  const ch=sceneChapterData(),url=safeUrl(ch.audio||'');
- host.innerHTML='<button type="button" class="scene-play" aria-label="Reproducir o pausar">'+(scenePlaying?'Ⅱ':'▶')+'</button><span> Tema de capítulo | '+esc(ch.title||'Capítulo '+sceneChapter)+'</span><input aria-label="Volumen" type="range" min="0" max="1" step=".01" value="'+sceneVolume+'">';
+ host.innerHTML='<button type="button" class="ambient-toggle" aria-label="Reproducir o pausar">'+(scenePlaying?'Ⅱ':'▶')+'</button><span class="ambient-status">Tema de capítulo | '+esc(ch.title||'Capítulo '+sceneChapter)+'</span><input class="ambient-volume" aria-label="Volumen" type="range" min="0" max="1" step=".05" value="'+sceneVolume+'">';
  const btn=host.querySelector('button'),vol=host.querySelector('input');
  const start=()=>{if(!url)return;if(!sceneAudio||sceneAudio.dataset.url!==url){if(sceneAudio)sceneAudio.pause();sceneAudio=new Audio(url);sceneAudio.dataset.url=url;sceneAudio.loop=true;sceneAudio.volume=0}const audio=sceneAudio;audio.play().then(()=>fadeSceneAudio(audio,sceneVolume)).catch(()=>{});};
  btn.disabled=!url;btn.onclick=()=>{if(!url)return;scenePlaying=!scenePlaying;if(scenePlaying)start();else sceneAudio?.pause();btn.textContent=scenePlaying?'Ⅱ':'▶'};
@@ -397,13 +424,13 @@ function home(){const {menu}=sceneShell('home');menu.innerHTML='<button id="choo
 function chooseScene(){
  const {people,menu}=sceneShell('choose');menu.innerHTML='';
  const focus=i=>{people.classList.toggle('has-focus',i>=0);people.querySelectorAll('.scene-person').forEach(p=>p.classList.toggle('lit',Number(p.dataset.index)===i))};
- for(let i=0;i<6;i++){const c=sceneData.characters?.[i],b=document.createElement('button');b.className='person-choice';b.textContent=c?(c.symbol||'𖡡')+'  '+(c.name||'Personaje '+(i+1)):'◇  Espacio reservado';b.disabled=!c;b.onmouseenter=()=>focus(i);b.onmouseleave=()=>focus(-1);b.onfocus=()=>focus(i);b.onblur=()=>focus(-1);b.onclick=()=>enterSceneCharacter(c,i);menu.append(b)}
- const gm=document.createElement('button');gm.textContent='GM';gm.id='gm';menu.append(gm);gm.onclick=()=>sceneLogin(gm);
- const back=document.createElement('button');back.textContent='Volver';back.onclick=home;menu.append(back)
+ for(let i=0;i<6;i++){const c=sceneData.characters?.[i],b=document.createElement('button');b.className='person-choice';b.textContent=c?((String(c.name||'').toLowerCase().startsWith('silvaire')?'𖡄':c.symbol||'𖡄')+'  '+(c.name||'Personaje '+(i+1))):'◇  Espacio reservado';b.disabled=!c;b.onmouseenter=()=>focus(i);b.onmouseleave=()=>focus(-1);b.onfocus=()=>focus(i);b.onblur=()=>focus(-1);b.onclick=()=>enterSceneCharacter(c,i);menu.append(b)}
+ const gm=document.createElement('button');gm.textContent='𖣔  GM';gm.className='person-choice';gm.id='gm';menu.append(gm);gm.onclick=()=>sceneLogin(gm);
+ const back=document.createElement('button');back.textContent='↑';back.id='sceneBack';back.setAttribute('aria-label','Volver');back.onclick=home;menu.append(back)
 }
 function sceneLogin(button){
  const menu=button.parentElement;if(menu.querySelector('.scene-login'))return;
- const form=document.createElement('form');form.className='scene-login';form.innerHTML='<p>Solo el verdadero GM conoce la clave. Demuestra que eres él o márchate sin causar problemas.</p><input type="password" aria-label="Clave del GM" autocomplete="current-password" required><button>Entrar</button>';menu.append(form);form.querySelector('input').focus();
+ const form=document.createElement('form');form.className='scene-login';form.innerHTML='<p>Solo el verdadero GM conoce la clave. Demuestra que eres él o márchate sin causar problemas.</p><input type="password" aria-label="Clave del GM" autocomplete="current-password" placeholder="Clave del GM" required><button>Entrar</button>';menu.append(form);form.querySelector('input').focus();
  form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('button');submit.disabled=true;gmKey=form.querySelector('input').value;try{await gmRequest('GET');form.innerHTML='<p>Bienvenido maestro</p>';setTimeout(()=>{master().catch(error)},700)}catch(x){gmKey='';form.classList.add('fail');form.innerHTML='<p>No posees el poder de un Maestro del Juego</p>';setTimeout(()=>{form.classList.add('retreat');setTimeout(()=>form.remove(),450)},1000)}}
 }
 function enterSceneCharacter(c,i){
