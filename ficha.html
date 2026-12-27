@@ -1588,7 +1588,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-layout .left-column .guide-card>*{position:relative;z-index:1}
 .guide-layout .left-column .guide-card:before{content:"";position:absolute;z-index:0;pointer-events:none;top:88px;right:12px;bottom:104px;left:12px;opacity:.5;background-image:radial-gradient(circle,rgba(226,205,166,.62) .45px,transparent .85px),radial-gradient(circle,rgba(226,205,166,.42) .5px,transparent .9px),radial-gradient(circle,rgba(226,205,166,.34) .4px,transparent .8px),radial-gradient(circle,rgba(226,205,166,.5) .45px,transparent .85px);background-size:47px 53px,71px 67px,89px 79px,113px 97px;background-position:4px 8px,22px 31px,43px 16px,9px 59px}
 .guide-layout .left-column .guide-constellation{width:100%!important;max-height:58%!important;flex:1 1 0!important;min-height:0!important;margin:6px auto 0!important}
-.guide-layout .left-column .star-detail{margin-top:auto!important;padding:8px 5px 12px!important;transform:translateY(-4px)}
+.guide-layout .left-column .star-detail{margin-top:auto!important;padding:8px 5px 12px!important;transform:translateY(8px)}
 .guide-layout .left-column .guide-caption{position:relative;z-index:1}
 
 .guide-sigil-glow{pointer-events:none;opacity:.34;filter:blur(1.35px) drop-shadow(0 0 3px rgba(226,190,112,.72));animation:sigil-stardust 3.8s ease-in-out infinite alternate}
@@ -1897,9 +1897,9 @@ function showGuide(){
  const card=app.querySelector('.guide-layout .left-column .guide-card'),detail=card.querySelector('.star-detail');
  const achievements=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
  const all=[...card.querySelectorAll('.guide-star')];
- function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Sobrevive la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
+ function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Llega a la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
  const svg=card.querySelector('.guide-constellation');
-  function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Sobrevive la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
+  function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Llega a la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
   all.forEach((star,i)=>{star.addEventListener('click',()=>select(i));star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}})});
   select(unlocked-1);
   const miniLayer=document.createElementNS('http://www.w3.org/2000/svg','g');miniLayer.setAttribute('class','guide-mini-stars');
