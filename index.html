@@ -241,6 +241,29 @@ body.scene-mode{background:#050a12}body.scene-mode #app{max-width:none;padding:0
 #sceneBack{background:none;border:0;box-shadow:none;color:#c9ab77;padding:0;display:grid;place-items:center}
 @media(max-width:700px){.scene-preview{left:2%;width:24%;top:16%;font-size:10px}.scene-people{left:27%;right:30%}.scene-login{max-width:94vw}.scene-login p{white-space:normal}.scene-login input{width:160px}}
 </style>
+<style>
+/* Guía: misma composición visual que la vista de personaje */
+.scene-guide-new{background:radial-gradient(ellipse at 50% 0,#26313b,#0b1118 68%);padding:30px 32px;max-width:1760px;margin:auto;color:#e8e1d4}
+.scene-guide-new .sheet-head{padding:0 8px 18px;text-align:center}
+.scene-guide-new .sheet-head h1{font-family:Georgia,serif;font-size:clamp(1.8rem,3vw,2.7rem);font-weight:bold;line-height:1.2;letter-spacing:.04em;color:#eee0c7;margin:4px 0 2px}
+.scene-guide-new .sub{font:italic .9rem Georgia,serif;color:#c5ad8e}
+.scene-guide-layout{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:calc(100vh - 185px);min-height:600px;max-height:820px}
+.scene-guide-panel{background:linear-gradient(145deg,rgba(42,38,39,.97),rgba(17,19,23,.98));border:1px solid #806b4c;outline:1px solid rgba(128,107,76,.24);outline-offset:3px;box-shadow:0 8px 24px #0006;padding:clamp(12px,1.4vw,24px);color:#e8e1d4;font:1rem/1.65 Georgia,serif}
+.scene-guide-center{background:linear-gradient(145deg,#222328,#11171d);border:1px solid #806b4c;outline:1px solid #66543e;outline-offset:3px;box-shadow:0 8px 24px #0006}
+.scene-guide-center:after{content:"";position:absolute;inset:5px;border:1px solid #806b4c;pointer-events:none}
+.scene-guide-nav{position:absolute;z-index:2;top:clamp(22px,5%,48px);left:50%;transform:translateX(-50%);width:88%;max-width:460px;padding:0;background:none;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:0}
+.scene-guide-nav:before{content:"";position:absolute;top:13px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#9b8057 12%,#d1b27b 50%,#9b8057 88%,transparent);pointer-events:none}
+.scene-guide-nav .gpearl{position:relative;z-index:1;flex:1;min-width:0;padding:0 2px;gap:4px;font:normal .52rem/1.2 Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-align:center;color:#a99779}
+.scene-guide-nav .gpearl i{width:27px;height:27px;flex:none;font:normal 13px Georgia,serif;color:#c7ae83;border:1px solid #806b4c;box-shadow:inset 0 0 5px #fff3d055,0 2px 6px #0009}
+.scene-guide-nav .gpearl.active{color:#f0d7a8}
+.scene-guide-nav .gpearl.active i{color:#fff1cf;border-color:#f0cf91;transform:scale(1.08);box-shadow:0 0 7px #f4cf8a,0 0 17px #d58c3d88,inset 0 0 9px #fff4d2aa}
+.scene-guide-nav .scene-guide-back{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#c5ad8e}
+.scene-guide-new .scene-music{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;width:max-content;max-width:88%;color:#c5ad8e}
+.scene-guide-pages h2{color:#d9bd8c;font:normal 1.15rem Georgia,serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #66543e;padding-bottom:10px;margin:0 0 18px}
+.scene-guide-pages p{font-size:1rem;color:#e8e1d4;line-height:1.65}
+.scene-guide-pages .pages{color:#c5ad8e;margin-top:24px}
+@media(max-width:700px){.scene-guide-new{padding:14px 10px}.scene-guide-layout{min-height:400px;gap:6px}.scene-guide-panel{padding:8px;font-size:.8rem}.scene-guide-pages p{font-size:.8rem}.scene-guide-nav{width:96%}.scene-guide-nav .gpearl{font-size:.43rem;letter-spacing:0}.scene-guide-nav .gpearl i{width:22px;height:22px}.scene-guide-nav:before{top:11px}}
+</style>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const db=createClient('https://rmitcsybvepxnqtxgagf.supabase.co','sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm');
@@ -502,7 +525,7 @@ function exitScene(){const scene=app.querySelector('.dorsalis-scene');scene.clas
 function guideScene(i){
  sceneMode='guide';sceneGuideIndex=i;sceneGuidePage=0;document.body.classList.add('scene-mode');
  const guide=sceneConfig().guide||[],entry=guide[i]||{},pages=Array.isArray(entry.pages)&&entry.pages.length?entry.pages:['Contenido pendiente.'],img=safeUrl(entry.image||'');
- app.innerHTML='<div class="scene-guide-new scene-fade"><header class="sheet-head"><h1>Sistema L.V.A.P.N</h1><div class="sub">La vais a palmar notas.</div></header><div class="scene-guide-layout"><section class="scene-guide-panel scene-guide-pages" id="guideLeft"></section><section class="scene-guide-center">'+(img?'<img class="scene-guide-npc scene-fade" src="'+esc(img)+'" alt="NPC">':'')+'<nav class="scene-guide-nav">'+categories.map((n,j)=>'<button class="gpearl '+(j===i?'active':'')+'" data-cat="'+j+'"><i>𖣔</i>'+esc(n)+'</button>').join('')+'<button class="scene-guide-back" id="guideBack">↑ Volver</button></nav><div class="scene-music"></div></section><section class="scene-guide-panel scene-guide-pages" id="guideRight"></section></div></div>';
+ app.innerHTML='<div class="scene-guide-new scene-fade"><header class="sheet-head"><h1>Sistema LVAPN</h1><div class="sub">La Vais A Palmar Notas</div></header><div class="scene-guide-layout"><section class="scene-guide-panel scene-guide-pages" id="guideLeft"></section><section class="scene-guide-center">'+(img?'<img class="scene-guide-npc scene-fade" src="'+esc(img)+'" alt="NPC">':'')+'<nav class="scene-guide-nav">'+categories.map((n,j)=>'<button class="gpearl '+(j===i?'active':'')+'" data-cat="'+j+'"><i>𖣔</i>'+esc(n)+'</button>').join('')+'<button class="scene-guide-back" id="guideBack">↑ Volver</button></nav><div class="scene-music"></div></section><section class="scene-guide-panel scene-guide-pages" id="guideRight"></section></div></div>';
  const render=()=>{const left=app.querySelector('#guideLeft'),right=app.querySelector('#guideRight');const parts=String(pages[sceneGuidePage]||'').split(/\s+/);const mid=Math.ceil(parts.length/2);left.textContent=parts.slice(0,mid).join(' ');right.innerHTML='<h2>'+esc(categories[i])+'</h2><p>'+esc(parts.slice(mid).join(' '))+'</p><div class="pages"><button id="prevPage" aria-label="Anterior">‹</button><span>'+(sceneGuidePage+1)+' / '+pages.length+'</span><button id="nextPage" aria-label="Siguiente">›</button></div>';right.querySelector('#prevPage').disabled=sceneGuidePage===0;right.querySelector('#nextPage').disabled=sceneGuidePage===pages.length-1;right.querySelector('#prevPage').onclick=()=>{if(sceneGuidePage>0)sceneGuidePage--;render()};right.querySelector('#nextPage').onclick=()=>{if(sceneGuidePage<pages.length-1)sceneGuidePage++;render()}};
  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>guideScene(Number(b.dataset.cat)));app.querySelector('#guideBack').onclick=()=>{app.querySelector('.scene-guide-new').style.opacity='0';setTimeout(home,400)};render();sceneMusic();
 }
