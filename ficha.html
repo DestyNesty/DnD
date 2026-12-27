@@ -1565,7 +1565,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* Constelación: glifo tipográfico y edición de posiciones */
 .guide-layout .left-column .guide-card{display:flex;flex-direction:column;align-items:stretch}
 .guide-layout .guide-constellation{flex:0 1 auto!important;height:auto!important;max-height:58%;width:100%;margin:12px auto 0;overflow:visible}
-.guide-glyph{fill:none;stroke:#987449;stroke-width:.65;stroke-linecap:round;stroke-linejoin:round;opacity:.65;pointer-events:none}
+.guide-glyph{font-family:"Noto Sans Bamum",sans-serif;font-size:200px;font-weight:300;fill:#987449;stroke:none;opacity:.65;pointer-events:none}
 .guide-layout .guide-star .star-hit{fill:transparent!important;stroke:none!important;filter:none!important}
 .guide-layout .guide-star .star-ray,.guide-layout .guide-star .star-core{stroke:none!important}
 .guide-layout .guide-star .star-name{font:8px Georgia,serif;fill:#e2c48e;opacity:0;transition:opacity .5s;pointer-events:none}
@@ -1578,7 +1578,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .star-edit{align-self:center;background:transparent;border:1px solid #806c4b;color:#e2c48e;font:.8rem Georgia,serif;padding:5px 12px;cursor:pointer;margin-top:8px}
 .star-edit[hidden]{display:none!important}.guide-constellation.editing .guide-star{cursor:grab;touch-action:none}.guide-constellation.editing .guide-star:active{cursor:grabbing}
 
-</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@300;400&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
@@ -1846,7 +1846,7 @@ function showGuide(){
  let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const names=['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" data-star="'+i+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+names[i]+'"><circle class="star-hit" r="12" fill="transparent"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/><text class="star-name" y="17" text-anchor="middle">'+names[i]+'</text></g>').join('');
- const sigil='<path class="guide-glyph" d="M45 62 H86 C87 79 94 91 108 98 C126 107 148 99 155 82 C162 65 151 49 134 49 C116 49 107 64 112 80 C117 96 135 103 145 116 C158 134 152 156 136 170 C117 187 86 184 68 168 C52 154 54 132 68 117 C80 104 99 100 118 105 C133 109 145 120 147 137 C150 155 138 168 122 173"/>';
+ const sigil='<text x="110" y="192" text-anchor="middle" class="guide-glyph">𖡄</text>';
  const constellation='<svg viewBox="0 25 220 205" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+'<polyline class="star-links" points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
