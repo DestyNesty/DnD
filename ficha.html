@@ -1884,7 +1884,11 @@ function showGuide(){
   all.forEach((star,i)=>{star.addEventListener('click',()=>select(i));star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}})});
   select(unlocked-1);
   const miniLayer=document.createElementNS('http://www.w3.org/2000/svg','g');miniLayer.setAttribute('class','guide-mini-stars');
-  miniStars=miniStars.filter(m=>m.name!=='Vesper'&&!([[114,62],[63,97],[128,197]].some(([x,y])=>Math.hypot((Number(m.x)||0)-x,(Number(m.y)||0)-y)<9)));try{localStorage.setItem(miniKey,JSON.stringify(miniStars))}catch{}
+  miniStars=miniStars.filter(m=>m.name!=='Vesper'&&!([[114,62],[63,97],[128,197]].some(([x,y])=>Math.hypot((Number(m.x)||0)-x,(Number(m.y)||0)-y)<9)));
+   const miniNamePool=['Aster','Nébula','Calíope','Elaris','Lúmina','Náyade','Orialis','Seren','Vaelia','Zéfira','Auralis','Ilyra','Maelis','Nimue','Oriel','Sylvara','Tésera','Vespera','Ylune','Círia','Evania','Isolda','Liora','Miriel','Neriah','Ophira','Sélene','Talía','Umbriel','Zorya'];
+   const usedMiniNames=new Set();
+   miniStars.forEach(m=>{let current=String(m.name||'').trim();if(!current||usedMiniNames.has(current.toLocaleLowerCase())){const next=miniNamePool.find(n=>!usedMiniNames.has(n.toLocaleLowerCase()));if(next){m.name=next;current=next}else{let n=2,base=current||'Estrella';while(usedMiniNames.has((base+' '+n).toLocaleLowerCase()))n++;m.name=base+' '+n;current=m.name}}usedMiniNames.add(current.toLocaleLowerCase())});
+   try{localStorage.setItem(miniKey,JSON.stringify(miniStars))}catch{}
   function fitMiniView(){const bottom=Math.max(250,...miniStars.map(m=>Number(m.y)||0))+28;svg.setAttribute('viewBox','0 0 220 '+Math.ceil(bottom))}
   function drawMini(){miniLayer.innerHTML='';miniStars.forEach((m,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate('+m.x+' '+m.y+')');g.setAttribute('class','guide-mini-star');g.dataset.miniIndex=i;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2');const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('y','-5');t.setAttribute('text-anchor','middle');t.textContent=m.name||'';g.append(c,t);miniLayer.append(g)});fitMiniView()}
   svg.append(miniLayer);drawMini();
