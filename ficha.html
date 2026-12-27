@@ -1661,6 +1661,46 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .survival-panel .status-strip{flex-wrap:wrap}
 }
 
+
+/* Reequilibrio vertical y diamantes más finos en Supervivencia. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+  grid-template-rows:minmax(0,.92fr) minmax(0,1.83fr) minmax(0,.65fr)!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel{
+  padding:12px 16px 10px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel>.sheet-title{
+  margin:0 0 9px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel .needs{
+  gap:7px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel{
+  padding:14px 14px 18px!important;
+ }
+}
+.survival-panel .diamond-track{
+ height:18px!important;
+ padding:0 5px!important;
+}
+.survival-panel .diamond-track:before{
+ top:8px!important;
+ height:2px!important;
+ left:5px!important;
+ right:5px!important;
+}
+.survival-panel .diamond-track i{
+ width:5px!important;
+ height:5px!important;
+ flex:0 0 5px!important;
+ border-width:1px!important;
+}
+@media(max-width:650px){
+ .survival-panel .diamond-track{padding:0 3px!important}
+ .survival-panel .diamond-track:before{left:3px!important;right:3px!important}
+}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
