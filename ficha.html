@@ -1874,6 +1874,32 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-background-card .guide-story-next:disabled{opacity:.28!important}
 .guide-background-card .feats-footer{position:relative;z-index:4}
 
+
+/* Limpieza de sombras en las decisiones y el pie de hazañas. */
+.guide-background-card .guide-story-options .decision-option,
+.guide-background-card .guide-story-options .decision-option:hover,
+.guide-background-card .guide-story-options .decision-option.selected,
+.guide-background-card .guide-story-next,
+.guide-background-card .guide-story-next:hover{
+ text-shadow:none!important;filter:none!important;box-shadow:none!important;
+}
+.guide-background-card .guide-story-options .decision-option:hover,
+.guide-background-card .guide-story-options .decision-option.selected:hover{
+ background:transparent!important;
+}
+.guide-background-card .guide-story-options .decision-option.selected{
+ color:#ffe4ad!important;border-color:transparent!important;
+}
+.guide-background-card .guide-story-actions{background:transparent!important;filter:none!important;box-shadow:none!important}
+.guide-background-card #openFeats,
+.guide-background-card #openFeats:hover,
+.guide-background-card #openFeats:focus,
+.guide-background-card #openFeats:active{
+ background:transparent!important;box-shadow:none!important;outline:0!important;
+ border:0!important;text-shadow:none!important;filter:none!important;
+}
+.guide-background-card #openFeats:hover{color:#f3dfb8!important}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
@@ -2061,7 +2087,7 @@ let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEve
 function mountViewNavigation(active){
  const nav=app.querySelector('.center-column .view-navigation');if(!nav)return;
  nav.innerHTML='';
- nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button>';
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
