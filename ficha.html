@@ -1597,10 +1597,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 @keyframes sigil-line-shimmer{0%{filter:brightness(1.15) saturate(.86) drop-shadow(0 0 1px rgba(226,190,112,.28))}50%{filter:brightness(1.35) saturate(.95) drop-shadow(0 0 2.5px rgba(255,220,150,.52))}100%{filter:brightness(1.22) saturate(.9) drop-shadow(0 0 1.5px rgba(226,190,112,.4))}}
 @media(prefers-reduced-motion:reduce){.guide-sigil-glow,.guide-sigil-image{animation:none!important}}
 .guide-mini-star circle{fill:#dfcfb2!important;filter:drop-shadow(0 0 .7px rgba(244,209,140,.55))!important}
-/* Estrellas aún no alcanzadas: contorno blanco luminoso, sin relleno. */
-.guide-layout .guide-star.locked .star-ray{fill:none!important;stroke:#fff0c8!important;stroke-width:1.35!important;filter:drop-shadow(0 0 3px rgba(255,240,200,.9))!important}
-.guide-layout .guide-star.locked .star-core{display:none!important}
-.guide-layout .guide-star.locked .star-spark{stroke:#fff0c8!important;opacity:.9!important;filter:drop-shadow(0 0 2px rgba(255,240,200,.85))}
+.guide-layout .guide-star.locked{opacity:.5!important}
 .guide-layout .guide-mini-star circle{opacity:.5!important}
 
 .guide-tools{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:min(100%,260px);margin:12px auto 0;padding:10px;border:1px solid rgba(155,124,79,.45);background:rgba(20,20,24,.65)}
