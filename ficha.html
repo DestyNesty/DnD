@@ -1843,6 +1843,9 @@ function showGuide(){
  const d=character, unlocked=Math.max(1,Math.min(6,Number(d.unlockedStars)||1));
  const defaults=[[109,52],[139,76],[112,102],[86,85],[79,139],[116,163]];
  const layoutKey='dnd-star-layout-'+token;
+ // Reinicio único solicitado: restablece estrellas y mini estrellas, conservando los ajustes del SVG.
+ const resetKey='dnd-star-reset-20261227-'+token;
+ try{if(token==='c749ca1c-a5ac-47f2-a0d5-43a0d2b38856'&&!localStorage.getItem(resetKey)){localStorage.removeItem(layoutKey);localStorage.removeItem('dnd-mini-stars-'+token);localStorage.setItem(resetKey,'1')}}catch{}
  let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const names=['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" data-star="'+i+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+names[i]+'"><circle class="star-hit" r="12" fill="transparent"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/><text class="star-name" y="17" text-anchor="middle">'+names[i]+'</text></g>').join('');
