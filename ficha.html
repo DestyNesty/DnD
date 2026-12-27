@@ -1489,6 +1489,18 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 #openArtifact{display:none!important}
 .guide-sessions{text-align:center;color:#d5c7b1;margin:8px 0 0;font-size:.8rem}
 @media(min-width:0px){.center-column .view-navigation::before{left:10%;right:10%}.center-column .view-pearl{flex:0 1 20%}}
+
+/* Artefacto: jerarquía tipográfica de la ficha */
+.sheet-layout.artifact-reading-mode .artifact-main-inner > h2 {
+  font-family: Georgia, serif; font-size: .92rem; font-weight: bold;
+  letter-spacing: .1em; text-transform: uppercase; color: #d9bd8c;
+  text-align: center; margin: 0;
+}
+.sheet-layout.artifact-reading-mode .artifact-main-inner .artifact-description,
+.sheet-layout.artifact-reading-mode .artifact-main-inner .artifact-description i {
+  font-family: Georgia, serif; font-size: .7rem; font-weight: normal;
+  color: #d9bd8c; line-height: 1.5;
+}
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
