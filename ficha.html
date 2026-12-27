@@ -2180,7 +2180,7 @@ function showGuide(){
    function finishSigilDrag(){image2Drag=null;firstDrag=null;image2El.style.cursor='grab';imageEl.style.cursor='grab'}
    document.addEventListener('pointerup',finishSigilDrag,true);document.addEventListener('pointercancel',finishSigilDrag,true);
    applySecondImage();applyFirstImage();
-     setTimeout(()=>showStory(true),0);
+     setTimeout(()=>showStory(false),0);
 
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
