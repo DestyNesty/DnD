@@ -1507,6 +1507,18 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-star{cursor:pointer;outline:none}.guide-star.locked{cursor:default}.guide-star:focus .star-ray,.guide-star.selected .star-ray{fill:#fff0c8;filter:drop-shadow(0 0 4px #ffc66d)}
 .star-detail{color:#e4c995;text-align:center;font: .9rem Georgia,serif;flex:none}.star-detail span,.star-detail small{display:block;margin-top:5px}.star-detail[hidden]{display:none}
 .guide-extra{color:#bfae93;text-align:center;font:italic .95rem/1.5 Georgia,serif}
+</style><style>
+.artifact-specific-inner .artifact-section,.artifact-specific-inner .artifact-section.curse{border:1px solid #806b4c!important;padding:14px!important;margin:0 0 12px!important;background:linear-gradient(145deg,#292527,#17191d);box-shadow:inset 0 0 0 3px #19191b}
+.artifact-specific-inner .artifact-section h3{text-align:center!important;color:#e4c995!important}
+.artifact-specific-inner .artifact-section p{color:#e3d6c1!important;font:1rem/1.6 Georgia,serif!important}
+.curse-state{display:flex;justify-content:center;text-align:center}.curse-state>span:first-child{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.guide-layout .left-column .guide-card{justify-content:flex-start!important}
+.guide-layout .guide-caption{flex:none;text-align:center;margin:0;color:#d9bd8c}
+.guide-layout .left-column .guide-constellation{flex:1 1 0;min-height:0}
+.guide-layout .right-column .guide-card{justify-content:flex-start!important}
+.guide-extra{display:grid;gap:8px;width:100%;text-align:left}
+.guide-record{border:1px solid #806b4c;background:#211e20;color:#e4c995;padding:10px;font:normal .95rem Georgia,serif}
+.guide-record summary{cursor:pointer}.guide-record p{color:#c5ad8e;font-style:italic}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1666,7 +1678,7 @@ function enterMode(mode,trigger){
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen pendiente del artefacto"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
   right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.">Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div></div></section>';
   const curse=right.querySelector('.artifact-section.curse');
-  if(curse){const state=document.createElement('div');state.className='curse-state';state.innerHTML='<span>Estado de conciliación con la alcurnia</span><span class="curse-pearl" aria-label="Estado de la maldición">'+esc(character?.artifactSymbol||'𖡄')+'</span>';curse.appendChild(state);
+  if(curse){const state=document.createElement('div');state.className='curse-state';state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición">🪶</span> con la alcurnia</span><span hidden></span>';curse.appendChild(state);
    const refresh=()=>{let n=0;try{n=Math.max(0,Math.min(6,Number(localStorage.getItem('dnd-curse-'+token))||0))}catch{};state.style.setProperty('--curse',String(n/6));state.querySelector('.curse-pearl').style.setProperty('--dark',String(n/6));state.querySelector('.curse-pearl').title='Conciliación: '+n+' / 6';right.closest('.sheet')?.classList.toggle('curse-dark',n>=6)};
    refresh();window.addEventListener('dnd-curse-update',refresh);
   }
@@ -1770,14 +1782,14 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();center.querySelector('.portrait-heading')?.remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2>'+constellation+'<p class="guide-caption">Te ilumina 1 estrella</p></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-extra"><p>Las estrellas de tu constelación guardan los logros de cada capítulo.</p></div></section></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav></div>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">Te ilumina '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'</p>'+constellation+'</section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-extra"><details class="guide-record"><summary>Registro de hazañas</summary><p>Aún no hay hazañas registradas.</p></details><details class="guide-record"><summary>Enemigos derrotados</summary><p>Aún no hay enemigos registrados.</p></details></div></section></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav></div>';
  mountViewNavigation('character');bindAmbientPlayer();
  const card=app.querySelector('.guide-layout .left-column .guide-card');
  const detail=document.createElement('div');detail.className='star-detail';detail.hidden=true;card.appendChild(detail);
  const names=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
  card.querySelectorAll('.guide-star').forEach((star,i)=>{
   star.setAttribute('tabindex','0');star.setAttribute('role','button');star.setAttribute('aria-label',i<unlocked?names[i]:'Estrella '+(i+1)+' apagada');
-  const select=()=>{if(i>=unlocked)return;detail.hidden=false;detail.innerHTML='<strong>'+names[i]+'</strong><span>Habilidad '+(i+1)+'</span>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'');card.querySelectorAll('.guide-star').forEach(x=>x.classList.remove('selected'));star.classList.add('selected')};
+  const select=()=>{detail.hidden=false;detail.innerHTML='<strong>'+(i<unlocked?names[i]:'Sobrevive la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong><span>Habilidad '+(i+1)+'</span>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'');card.querySelectorAll('.guide-star').forEach(x=>x.classList.remove('selected'));star.classList.add('selected')};
   star.addEventListener('click',select);star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});
  });
 }
