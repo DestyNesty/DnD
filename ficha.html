@@ -1560,6 +1560,17 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .curse-dark .artifact-section.curse,.curse-dark .artifact-main-panel{box-shadow:inset 20px 0 28px -17px #000,inset -20px 0 28px -17px #000!important;border-color:#171218!important}
 .curse-dark .sheet-layout.artifact-reading-mode{box-shadow:inset 45px 0 40px -20px #000,inset -45px 0 40px -20px #000}
 .curse-dark .curse-pearl{filter:brightness(.13)}
+
+/* Guía: la constelación conserva su posición al cambiar de estrella. */
+.sheet-layout.guide-layout>.left-column>.guide-card{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:8px!important;overflow:hidden!important}
+.sheet-layout.guide-layout .guide-constellation{flex:0 0 auto!important;align-self:center!important;width:100%!important;height:auto!important;max-height:58%!important;margin:0!important}
+.sheet-layout.guide-layout .star-detail{flex:0 0 auto!important;margin:0!important}
+.guide-star .star-name{font:6px Georgia,serif!important;fill:#e2c48e!important;transition:opacity .5s ease!important}
+.guide-star .star-spark{transition:opacity .5s ease}
+.guide-layout .guide-extra{margin-top:auto!important}
+.curse-state .curse-pearl{width:19px!important;height:19px!important;flex:0 0 19px!important}
+.curse-dark .sheet-layout.artifact-reading-mode{box-shadow:inset 45px 0 40px -20px #000,inset -45px 0 40px -20px #000!important}
+.curse-dark .curse-pearl{filter:brightness(.13)!important}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1832,16 +1843,17 @@ function showGuide(){
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
  app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">Te ilumina '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-tarot"><h3>La carta del duelista</h3><div class="tarot-questions"></div></div><div class="guide-curse"><h3>Maldición del artefacto</h3><p>Afinidad perdida: <b class="curse-count"></b> / 10</p><div class="curse-controls"><button type="button" data-curse="-1" aria-label="Recuperar un punto">−</button><button type="button" data-curse="1">Perder 1 punto</button></div><p class="curse-status"></p></div><div class="guide-extra"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
  mountViewNavigation('character');bindAmbientPlayer();
+ app.querySelector('#openFeats').addEventListener('click',e=>enterMode('feats',e.currentTarget));
  const card=app.querySelector('.guide-layout .left-column .guide-card'),detail=card.querySelector('.star-detail');
- const achievements=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
+ const achievements=Array.from({length:6},(_,i)=>'Sobrevive la sesión '+(i+1)+' para alcanzar esta estrella.');
  const all=[...card.querySelectorAll('.guide-star')];
- function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Sobrevive la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong><span>Habilidad '+(i+1)+'</span>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
+ function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?'Has sobrevivido la sesión '+(i+1)+'.':achievements[i])+'</strong><span>Habilidad '+(i+1)+'</span>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
  all.forEach((star,i)=>{star.addEventListener('click',()=>select(i));star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}})});select(unlocked-1);
  const q=app.querySelector('.tarot-questions');for(let i=1;i<=3;i++){let b=document.createElement('button');b.type='button';b.textContent='Pregunta 1.'+i;b.setAttribute('aria-expanded','false');let answer=document.createElement('p');answer.hidden=true;answer.textContent='Respuesta 1.'+i;b.onclick=()=>{answer.hidden=!answer.hidden;b.setAttribute('aria-expanded',String(!answer.hidden))};q.append(b,answer)}
  const key='dnd-curse-'+token,box=app.querySelector('.guide-curse');
  function read(){try{return Math.max(0,Math.min(10,Number(localStorage.getItem(key))||0))}catch{return 0}}
  let n=read();
- function update(){box.querySelector('.curse-count').textContent=n;box.querySelector('.curse-status').textContent=n===10?'La visión del portador se ha oscurecido.':'La pluma conserva su luz.';box.querySelector('[data-curse="-1"]').disabled=n===0;box.querySelector('[data-curse="1"]').disabled=n===10;box.closest('.sheet').classList.toggle('curse-dark',n===10)}
+ function update(){box.querySelector('.curse-count').textContent=n;box.querySelector('.curse-status').textContent=n===10?'La visión del portador se ha oscurecido.':'La pluma conserva su luz.';box.querySelector('[data-curse="-1"]').disabled=n===0;box.querySelector('[data-curse="1"]').disabled=n===10;box.closest('.sheet').classList.toggle('curse-dark',n===10);box.style.setProperty('--affinity-loss',String(n/10))}
  box.querySelectorAll('[data-curse]').forEach(b=>b.onclick=()=>{n=Math.max(0,Math.min(10,n+Number(b.dataset.curse)));try{localStorage.setItem(key,String(n))}catch{}update();window.dispatchEvent(new Event('dnd-curse-update'))});update();
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
