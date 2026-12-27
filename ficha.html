@@ -1588,9 +1588,14 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-layout .left-column .guide-card>*{position:relative;z-index:1}
 .guide-layout .left-column .guide-card:before{content:"";position:absolute;z-index:0;pointer-events:none;top:88px;right:12px;bottom:104px;left:12px;opacity:.5;background-image:radial-gradient(circle,rgba(226,205,166,.62) .45px,transparent .85px),radial-gradient(circle,rgba(226,205,166,.42) .5px,transparent .9px),radial-gradient(circle,rgba(226,205,166,.34) .4px,transparent .8px),radial-gradient(circle,rgba(226,205,166,.5) .45px,transparent .85px);background-size:47px 53px,71px 67px,89px 79px,113px 97px;background-position:4px 8px,22px 31px,43px 16px,9px 59px}
 .guide-layout .left-column .guide-constellation{width:100%!important;max-height:58%!important;flex:1 1 0!important;min-height:0!important;margin:6px auto 0!important}
-.guide-layout .left-column .star-detail{margin-top:auto!important;padding:8px 5px 12px!important;transform:translateY(-12px)}
+.guide-layout .left-column .star-detail{margin-top:auto!important;padding:8px 5px 12px!important;transform:translateY(-4px)}
 .guide-layout .left-column .guide-caption{position:relative;z-index:1}
 
+.guide-sigil-glow{pointer-events:none;opacity:.34;filter:blur(1.35px) drop-shadow(0 0 3px rgba(226,190,112,.72));animation:sigil-stardust 3.8s ease-in-out infinite alternate}
+.guide-sigil-image{animation:sigil-line-shimmer 4.6s ease-in-out infinite alternate}
+@keyframes sigil-stardust{0%{opacity:.2;filter:blur(1px) drop-shadow(0 0 2px rgba(226,190,112,.5))}45%{opacity:.38;filter:blur(1.5px) drop-shadow(0 0 4px rgba(226,190,112,.8))}100%{opacity:.27;filter:blur(1.2px) drop-shadow(0 0 3px rgba(255,225,164,.65))}}
+@keyframes sigil-line-shimmer{0%{filter:brightness(1.15) saturate(.86) drop-shadow(0 0 1px rgba(226,190,112,.28))}50%{filter:brightness(1.35) saturate(.95) drop-shadow(0 0 2.5px rgba(255,220,150,.52))}100%{filter:brightness(1.22) saturate(.9) drop-shadow(0 0 1.5px rgba(226,190,112,.4))}}
+@media(prefers-reduced-motion:reduce){.guide-sigil-glow,.guide-sigil-image{animation:none!important}}
 .guide-mini-star circle{fill:#dfcfb2!important;filter:drop-shadow(0 0 .7px rgba(244,209,140,.55))!important}
 
 .guide-tools{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:min(100%,260px);margin:12px auto 0;padding:10px;border:1px solid rgba(155,124,79,.45);background:rgba(20,20,24,.65)}
@@ -1881,7 +1886,7 @@ function showGuide(){
  let miniStars=[];
  const miniResetKey='dnd-mini-stars-reset-20261227-v2-'+token;
  try{if(!localStorage.getItem(miniResetKey)){localStorage.removeItem(miniKey);localStorage.setItem(miniResetKey,'1')}imageSettings={...imageSettings,...JSON.parse(localStorage.getItem(imageKey)||'{}')};miniStars=JSON.parse(localStorage.getItem(miniKey)||'[]');if(!Array.isArray(miniStars))miniStars=[]}catch{}
- const sigil='<image x="'+imageSettings.x+'" y="'+imageSettings.y+'" width="'+imageSettings.width+'" height="'+imageSettings.height+'" href="assets/simbolo_trazo_fino.svg" preserveAspectRatio="xMidYMid meet" class="guide-sigil-image" style="opacity:'+imageSettings.opacity+';filter:brightness('+imageSettings.brightness+') contrast('+imageSettings.exposure+') saturate(.82)"/>';
+ const sigil='<image x="'+imageSettings.x+'" y="'+imageSettings.y+'" width="'+imageSettings.width+'" height="'+imageSettings.height+'" href="assets/simbolo_trazo_fino.svg" preserveAspectRatio="xMidYMid meet" class="guide-sigil-glow"/><image x="'+imageSettings.x+'" y="'+imageSettings.y+'" width="'+imageSettings.width+'" height="'+imageSettings.height+'" href="assets/simbolo_trazo_fino.svg" preserveAspectRatio="xMidYMid meet" class="guide-sigil-image" style="opacity:'+imageSettings.opacity+';filter:brightness('+imageSettings.brightness+') contrast('+imageSettings.exposure+') saturate(.82)"/>';
  const constellation='<svg viewBox="0 0 220 250" preserveAspectRatio="xMidYMin slice" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
