@@ -1519,6 +1519,16 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-extra{display:grid;gap:8px;width:100%;text-align:left}
 .guide-record{border:1px solid #806b4c;background:#211e20;color:#e4c995;padding:10px;font:normal .95rem Georgia,serif}
 .guide-record summary{cursor:pointer}.guide-record p{color:#c5ad8e;font-style:italic}
+</style><style>
+.sheet-layout.artifact-reading-mode>.right-column{display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important;justify-content:center!important;min-height:0!important;overflow:auto!important}
+.sheet-layout.artifact-reading-mode>.right-column>.artifact-section{flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box;overflow:visible!important;padding:14px!important}
+.sheet-layout.artifact-reading-mode>.right-column>.artifact-section h3{text-align:center!important;font-size:.92rem!important;color:#d9bd8c!important;letter-spacing:.1em;margin:0 0 6px}
+.sheet-layout.artifact-reading-mode>.right-column>.artifact-section p{font-size:.88rem!important;color:#d5c7b1!important;line-height:1.55!important;margin:0}
+.sheet-layout.artifact-reading-mode>.right-column>.artifact-section.curse h3{display:block}
+.curse-state .curse-pearl{width:19px!important;height:19px!important}
+.curse-state .curse-pearl svg{width:11px!important;height:11px!important}
+.guide-layout .right-column .guide-extra{margin-top:auto;width:100%;display:block}
+.guide-layout #openFeats{width:100%;text-align:center}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1676,7 +1686,7 @@ function enterMode(mode,trigger){
   layout.classList.add('artifact-reading-mode','unified-entry');
   setTimeout(()=>layout.classList.remove('unified-entry'),1500);
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen pendiente del artefacto"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
-  right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.">Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div></div></section>';
+  right.innerHTML='<section class="sheet-panel artifact-section"><div><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div></section><section class="sheet-panel artifact-section"><div><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div></section><section class="sheet-panel artifact-section curse"><div><h3 tabindex="0" class="curse-help" data-tip="Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.">Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div></section>';
   const curse=right.querySelector('.artifact-section.curse');
   if(curse){const state=document.createElement('div');state.className='curse-state';state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21l8-8M7 17C4 8 15 3 21 3c0 8-5 16-14 14zM11 13l7-7M10 15l5 0"/></svg></span> con la alcurnia</span><span hidden></span>';curse.appendChild(state);
    const refresh=()=>{let n=0;try{n=Math.max(0,Math.min(6,Number(localStorage.getItem('dnd-curse-'+token))||0))}catch{};state.style.setProperty('--curse',String(n/6));state.querySelector('.curse-pearl').style.setProperty('--dark',String(n/6));state.querySelector('.curse-pearl').title='Conciliación: '+n+' / 6';right.closest('.sheet')?.classList.toggle('curse-dark',n>=6)};
@@ -1687,16 +1697,21 @@ function enterMode(mode,trigger){
   mountViewNavigation('artifact');
   return;
  }
- if(mode!=='inventory'&&mode!=='attributes')return;
+ if(mode!=='inventory'&&mode!=='attributes'&&mode!=='feats')return;
  const source=trigger?.closest('.column')||(mode==='inventory'?document.querySelector('.inventory-panel')?.closest('.column'):document.querySelector('#openAttributes')?.closest('.column'));
  if(!source)return;
  document.querySelectorAll('.column.has-popup').forEach(col=>{col.classList.remove('has-popup');col.querySelector('.column-detail-view')?.remove()});
- const view=document.createElement('div');view.className='detail-view column-detail-view '+(mode==='inventory'?'inventory-popup':'attributes-popup');
+ const view=document.createElement('div');view.className='detail-view column-detail-view '+(mode==='inventory'||mode==='feats'?'inventory-popup':'attributes-popup');
  view.style.cssText='display:flex;position:absolute;inset:0;z-index:50;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;box-sizing:border-box;opacity:1;transform:none;overflow:hidden';
  const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
  panel.style.cssText='display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box;overflow:hidden;outline:none;box-shadow:none;border:1px solid #9b7c4f;padding:18px 14px 12px';
  const content=document.createElement('div');content.id='detailContent';content.style.cssText='display:flex;flex:1 1 auto;flex-direction:column;width:100%;min-width:0;min-height:0;overflow:hidden;box-sizing:border-box';
- if(mode==='inventory'){
+ if(mode==='feats'){
+  const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Hazañas';
+  const list=document.createElement('div');list.className='detail-inventory';list.style.cssText='display:grid;grid-auto-rows:minmax(38px,auto);align-content:start;gap:7px;flex:1 1 auto;width:100%;min-width:0;min-height:0;overflow:auto;box-sizing:border-box;padding:0 2px 4px';
+  list.innerHTML='<p class="inventory-hint">Aún no hay hazañas registradas.</p>';
+  content.append(heading,list);
+ }else if(mode==='inventory'){
   const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Inventario';
   const hint=document.createElement('p');hint.className='inventory-hint';hint.textContent='El inventario en esta aventura es común para todo vuestro equipo.';
   const credit=document.createElement('div');credit.className='vital-row inventory-credits-card';
@@ -1749,9 +1764,10 @@ window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',
 document.addEventListener('click',e=>{
  const artifact=e.target.closest('#openArtifact');
  if(artifact){enterMode('artifact',artifact);return;}
- const trigger=e.target.closest('#openInventory,.inventory-summary .inventory-stat,#openAttributes,.quality-grid .quality-card');
+ const trigger=e.target.closest('#openFeats,#openInventory,.inventory-summary .inventory-stat,#openAttributes,.quality-grid .quality-card');
  if(!trigger)return;
- if(trigger.matches('#openInventory,.inventory-summary .inventory-stat'))enterMode('inventory',trigger);
+ if(trigger.matches('#openFeats'))enterMode('feats',trigger);
+ else if(trigger.matches('#openInventory,.inventory-summary .inventory-stat'))enterMode('inventory',trigger);
  else enterMode('attributes',trigger);
 });
 }
@@ -1782,7 +1798,7 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 230" class="guide-constellation" role="img" aria-label="Constelación de seis estrellas, una activa"><text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(symbol)+'</text><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact').remove();center.querySelector('.portrait-heading')?.remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">Te ilumina '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'</p>'+constellation+'</section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-extra"><details class="guide-record"><summary>Registro de hazañas</summary><p>Aún no hay hazañas registradas.</p></details><details class="guide-record"><summary>Enemigos derrotados</summary><p>Aún no hay enemigos registrados.</p></details></div></section></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav></div>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">Te ilumina '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'</p>'+constellation+'</section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-extra"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav></div>';
  mountViewNavigation('character');bindAmbientPlayer();
  const card=app.querySelector('.guide-layout .left-column .guide-card');
  const detail=document.createElement('div');detail.className='star-detail';detail.hidden=true;card.appendChild(detail);
