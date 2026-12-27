@@ -1733,6 +1733,27 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  }
 }
 
+
+/* Trasfondo integrado en la columna derecha de Personaje. */
+.guide-background-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;overflow:hidden}
+.guide-background-card>.sheet-title{flex:none;margin:0 0 2px}
+.guide-achievements{flex:none;text-align:center;padding:0 0 8px;border-bottom:1px solid #66543e}
+.guide-section-title{margin:0 0 5px;color:#cdb487;text-align:center;text-transform:uppercase;letter-spacing:.13em;font-size:.66rem;font-weight:600}
+.guide-achievements .guide-sessions{margin:0 0 5px;font-size:.76rem}
+.guide-achievements .guide-extra{margin:0}
+.guide-achievements #openFeats{font-size:.68rem}
+.guide-story{display:flex;flex:1 1 auto;flex-direction:column;gap:7px;min-height:0;overflow:auto;padding:2px 3px 4px}
+.guide-story-heading{text-align:center;color:#e2c99e;font-size:.76rem;letter-spacing:.07em}
+.guide-story-text{color:#e0d2b8;font-size:.76rem;line-height:1.55}
+.guide-story-text p{margin:0 0 8px}
+.guide-story-actions{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:auto;padding-top:5px}
+.guide-story-options{display:grid;width:100%;gap:5px}
+.guide-story-options .decision-option{width:100%;font-size:.72rem;line-height:1.3;padding:8px 10px;white-space:normal}
+.guide-story-next{border:1px solid #806b4c;background:#211e22;color:#e4c995;padding:5px 16px;cursor:pointer;font:inherit}
+.guide-story-next:disabled{opacity:.35;cursor:default}
+.guide-story-progress{color:#a99779;font-size:.62rem;letter-spacing:.08em}
+@media(max-width:850px){.guide-background-card{min-height:520px}.guide-story{max-height:60vh}}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
@@ -1920,7 +1941,7 @@ let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEve
 function mountViewNavigation(active){
  const nav=app.querySelector('.center-column .view-navigation');if(!nav)return;
  nav.innerHTML='';
- nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="story"><span class="pearl-orb" aria-hidden="true">☽</span><span class="pearl-label">Trasfondo</span></button><button type="button" class="view-pearl" data-view="allies"><span class="pearl-orb" aria-hidden="true">♧</span><span class="pearl-label">Aliados</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="allies"><span class="pearl-orb" aria-hidden="true">♧</span><span class="pearl-label">Aliados</span></button>';
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
@@ -2125,7 +2146,7 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 250" preserveAspectRatio="xMidYMin slice" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">La constelación de Alcurnia te ilumina con '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'.</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-tarot"><button type="button" class="tarot-cover" aria-expanded="false" aria-label="La carta del duelista"><span>◇</span><small>La carta del duelista</small></button><div class="tarot-questions" hidden></div></div><div class="guide-extra"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">La constelación de Alcurnia te ilumina con '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'.</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card guide-background-card"><h2 class="sheet-title">Trasfondo</h2><div class="guide-achievements"><h3 class="guide-section-title">Logros de aventura</h3><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p><div class="guide-extra"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></div><div class="guide-story" id="guideStory" aria-live="polite"></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
  mountViewNavigation('character');bindAmbientPlayer();
  const card=app.querySelector('.guide-layout .left-column .guide-card'),detail=card.querySelector('.star-detail');
  const achievements=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
@@ -2159,7 +2180,7 @@ function showGuide(){
    function finishSigilDrag(){image2Drag=null;firstDrag=null;image2El.style.cursor='grab';imageEl.style.cursor='grab'}
    document.addEventListener('pointerup',finishSigilDrag,true);document.addEventListener('pointercancel',finishSigilDrag,true);
    applySecondImage();applyFirstImage();
-     const q=app.querySelector('.tarot-questions'),cover=app.querySelector('.tarot-cover');cover.onclick=()=>{q.hidden=!q.hidden;cover.setAttribute('aria-expanded',String(!q.hidden))};for(let i=1;i<=3;i++){let b=document.createElement('button');b.type='button';b.textContent='Pregunta 1.'+i;b.setAttribute('aria-expanded','false');let answer=document.createElement('p');answer.hidden=true;answer.textContent='Respuesta 1.'+i;b.onclick=()=>{answer.hidden=!answer.hidden;b.setAttribute('aria-expanded',String(!answer.hidden))};q.append(b,answer)}
+     setTimeout(()=>showStory(true),0);
 
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
@@ -2191,163 +2212,32 @@ if(String(character?.name||'').toLowerCase().includes('silvaire') && grouped.len
 return grouped;
 }
 
-let treeMotion=null,treeFrame=0;
-function makeNarrativeGraph(pages,choices,current){
- const nodes=[],edges=[],selected=new Map(choices.map(c=>[Number(c.from),Number(c.to)]));
- const step=64,spacing=64,gold='#d9bd8c';let lane=0,active=null;
- const partsFor=i=>{let q=pages[i],parts=storyParts(q.text);if((q.choices||[]).length===4){let w=String(q.text||'').trim().split(/\s+/);if(w.length>40){let cut=Math.floor(w.length*.65);parts=[w.slice(0,cut).join(' '),w.slice(cut).join(' ')]}}return parts};
- const nextFor=i=>{let opts=(pages[i].choices||[]).map(o=>Number(o.next)).filter(n=>Number.isInteger(n)&&pages[n]);if(opts.length===2){if(opts.includes(2)&&opts.includes(3))opts=[3,2];else opts.reverse();}return opts.length?opts:(i<pages.length-1?[i+1]:[])};
- const visited=new Set();let at=0;
- while(pages[at]&&!visited.has(at)){visited.add(at);if(at===current)break;let next=nextFor(at);if(!next.length)break;at=selected.has(at)?selected.get(at):next.length===1?next[0]:-1}
- function node(id,fragment,x,y,muted){let state=muted?'discarded':visited.has(id)&&(id!==current||fragment<=storyPart)?'revealed':'future';let n={id,fragment,x,y,state,color:gold,current:false};nodes.push(n);if(id===current&&fragment===storyPart&&!muted)active=n;return n}
- function edge(a,b,muted){edges.push({a,b,state:muted||a.state==='discarded'||b.state==='discarded'?'discarded':a.state==='revealed'&&b.state==='revealed'?'revealed':'future'})}
- function visit(i,y,muted,trail){
-  if(!pages[i]||trail.includes(i))return null;
-  let own=[],first=node(i,0,0,y,muted),last=first;own.push(first);
-  for(let k=1;k<partsFor(i).length;k++){let n=node(i,k,0,y+k*step,muted);own.push(n);edge(last,n,muted);last=n}
-  let next=nextFor(i),children=[],x;
-  if(next.length===4){
-   x=lane++*spacing;own.forEach(n=>n.x=x);
-   let pick=selected.get(i),chosen=null,spine=last;
-   // Fixed positions, independent of which deity is chosen.
-   for(let j=0;j<next.length;j++){
-    let dest=next[j],m=muted||(pick!==undefined&&pick!==dest);
-    let n=node(dest,0,x,last.y+(j+1)*step*.65,m);
-    edge(spine,n,muted||(pick!==undefined&&pick!==dest&&pick<dest));
-    spine=n;if(dest===pick)chosen=n;
-   }
-   let tail=chosen||spine;
-   if(chosen){
-    for(let k=1;k<partsFor(pick).length;k++){let n=node(pick,k,x,spine.y+k*step,muted);edge(tail,n,muted);tail=n}
-   }
-   let after=Math.max(...next)+1;
-   if(pages[after]&&!trail.includes(after)){
-    let child=visit(after,spine.y+Math.max(1,chosen?partsFor(pick).length:1)*step,muted,[...trail,i,...next]);
-    if(child){child.shift(x-child.first.x);children.push(child);edge(tail,child.first,muted)}
-   }
-   return {first,shift(dx){own.forEach(n=>n.x+=dx);let seen=new Set(),todo=[first];while(todo.length){let n=todo.pop();if(seen.has(n))continue;seen.add(n);if(!own.includes(n))n.x+=dx;for(let e of edges)if(e.a===n)todo.push(e.b)}}};
-  }
-  for(let dest of next){let m=muted||(selected.has(i)&&selected.get(i)!==dest);let child=visit(dest,last.y+step,m,[...trail,i]);if(child){children.push(child);edge(last,child.first,m)}}
-  x=children.length?(children[0].first.x+children.at(-1).first.x)/2:lane++*spacing;
-  own.forEach(n=>n.x=x);
-  return {first,shift(dx){own.forEach(n=>n.x+=dx);children.forEach(ch=>ch.shift(dx))}};
- }
- visit(0,18,false,[]);
- let min=Math.min(...nodes.map(n=>n.x)),max=Math.max(...nodes.map(n=>n.x));
- let offset=100-(min+max)/2;nodes.forEach(n=>{n.x+=offset;n.current=n===active});
- return {nodes,edges,active:active||nodes[0],decisionNodes:nodes.filter(n=>n.state!=='discarded' && (pages[n.id].choices||[]).length>1 && n.fragment===partsFor(n.id).length-1)};
-}
-function animateNarrativeTree(tree,graph){
- const svg=tree.querySelector('.tree-graph svg'),cursor=svg.querySelector('.tree-cursor'),target=graph.active;
- if(!target)return;
- cancelAnimationFrame(treeFrame);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let start=treeMotion||{x:target.x,y:target.y,id:target.id,fragment:target.fragment||0};
- let at=graph.nodes.find(n=>n.id===start.id&&(n.fragment||0)===(start.fragment||0)&&n.state!=='discarded');
- let route=[{x:start.x,y:start.y}],queue=at?[[at,[]]]:[],seen=new Set(at?[at]:[]),found=null;
- while(queue.length){let [n,path]=queue.shift();if(n===target){found=path;break}for(let e of graph.edges){if(e.a===n&&!seen.has(e.b)){seen.add(e.b);queue.push([e.b,[...path,e.b]])}}}
- if(found)route.push(...found);else {route=[{x:target.x,y:target.y}];}
- if(route.length===1)route.push(target);
- let lengths=[],total=0;for(let i=1;i<route.length;i++){let d=Math.hypot(route[i].x-route[i-1].x,route[i].y-route[i-1].y);lengths.push(d);total+=d}
- const duration=reduced?0:Math.min(1200,Math.max(300,total*9)),begin=performance.now();
- const ns='http://www.w3.org/2000/svg';
- const glow=document.createElementNS(ns,'g');glow.setAttribute('class','tree-route-glow');svg.insertBefore(glow,cursor);
- const incoming=graph.edges.find(e=>e.b===target&&e.state==='revealed');
- const past=graph.edges.filter(e=>e.state==='revealed'&&e!==incoming);
- 
- function drawLine(p,q,f=1){
-  const line=document.createElementNS(ns,'path');line.setAttribute('d','M'+p.x+' '+p.y+' L'+(p.x+(q.x-p.x)*f)+' '+(p.y+(q.y-p.y)*f));glow.append(line);
- }
- function twinkle(p,q){
-  if(reduced)return;
-  let f=Math.random(),x=p.x+(q.x-p.x)*f,y=p.y+(q.y-p.y)*f;
-  let s=document.createElementNS(ns,'path'),z=.8+Math.random()*1.5;
-  s.setAttribute('d','M0 '+(-z)+' Q0 0 '+z+' 0 Q0 0 0 '+z+' Q0 0 '+(-z)+' 0 Q0 0 0 '+(-z));
-  s.setAttribute('transform','translate('+(x+(Math.random()-.5)*5)+' '+(y+(Math.random()-.5)*5)+')');s.setAttribute('class','tree-route-star');svg.append(s);setTimeout(()=>s.remove(),850);
- }
- let done=false;
- function sparkleLoop(){
-  if(!tree.isConnected)return;
-  let lit=past;
-  if(lit.length&&!reduced){let e=lit[Math.floor(Math.random()*lit.length)];twinkle(e.a,e.b)}
-  setTimeout(sparkleLoop,180);
- }
- setTimeout(sparkleLoop,180);
- function paint(x,y){cursor.setAttribute('cx',x);cursor.setAttribute('cy',y);svg.setAttribute('viewBox',(x-62)+' '+(y-42)+' 124 170');
- let mask=svg.querySelector('.visibility-gradient');if(mask){mask.setAttribute('x1',x);mask.setAttribute('x2',x);mask.setAttribute('y1',y+12);mask.setAttribute('y2',y+75)}
- treeMotion={x,y,id:target.id,fragment:target.fragment||0};}
- function frame(now){if(!tree.isConnected)return;let t=duration?Math.min(1,(now-begin)/duration):1;t=t*t*(3-2*t);let d=total*t,x=target.x,y=target.y;
- for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){let f=lengths[i]?Math.min(1,d/lengths[i]):1;x=route[i].x+(route[i+1].x-route[i].x)*f;y=route[i].y+(route[i+1].y-route[i].y)*f;break}d-=lengths[i]}
- {let left=total*t;glow.replaceChildren();for(const e of past)drawLine(e.a,e.b);for(let i=0;i<lengths.length;i++){if(left<=0)break;let f=lengths[i]?Math.min(1,left/lengths[i]):1;drawLine(route[i],route[i+1],f);left-=lengths[i]}}
- paint(x,y);if(t<1)treeFrame=requestAnimationFrame(frame);}
- frame(begin);
-}
 function showStory(readOnly=false){
-let pages=character.story||[];
-const back=showCharacterSheet;
-if(!pages.length){showCharacterSheet();return}
-let p=pages[page]||pages[0];let parts=storyParts(p.text);
-if((p.choices||[]).length===4){let words=String(p.text||'').trim().split(/\s+/);if(words.length>40){let cut=Math.floor(words.length*.65);parts=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')]}}
-storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
-const layout=document.querySelector('.sheet-layout');
-const enteringStory=!layout.classList.contains('reading-mode');if(enteringStory) layout.style.setProperty('--story-columns',getComputedStyle(layout).gridTemplateColumns);
-layout.classList.add('reading-mode');
-if(enteringStory){layout.classList.add('unified-entry');setTimeout(()=>layout.classList.remove('unified-entry'),1500);}
-layout.querySelectorAll('.story-tree,.story-panel').forEach(x=>x.remove());
-layout.querySelector('.left-column').style.display='none';
-layout.querySelector('.right-column').style.display='none';
-const center=layout.querySelector('.center-column');
-const artifactButton=center.querySelector('#openArtifact');
-if(artifactButton)artifactButton.style.display='none';
-mountViewNavigation('story');bindAmbientPlayer();
-let panel=document.createElement('section');panel.className='story-panel';
-panel.innerHTML='<div class="story" style="visibility:hidden">'+formatStory(parts[storyPart])+'</div><div class="actions story-actions" id="choices"></div>';
-layout.append(panel);
-let area=document.querySelector('#choices');
-let tree=document.createElement('aside');tree.className='story-tree';tree.setAttribute('aria-label','Árbol narrativo');
-let seen=new Set([0,...storyChoices.map(x=>x.to),page]);
-let honor=storyChoices.reduce((s,x)=>s+x.honor,0);
-let alignment=storyChoices.map(x=>x.alignment).filter(Boolean).at(-1)||'';
-
-
-let graph=makeNarrativeGraph(pages,storyChoices,page);
-let lines=graph.edges.map(e=>'<path d="M'+e.a.x+' '+e.a.y+' L'+e.b.x+' '+e.b.y+'" class="tree-edge '+e.state+'"/>').join('');
-let dots=graph.nodes.map(n=>'<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.current?3:2.2)+'" fill="'+n.color+'" class="tree-node '+n.state+'"/>').join('');
-let position=50+Math.max(-46,Math.min(46,honor*6));
-tree.innerHTML='<div class="tree-title">✦ Árbol narrativo ✦</div><div class="tree-scene">'+esc((p.title||'Escena').replace(/^Camino [12] · /,''))+'</div><div class="tree-graph"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de decisiones; las rutas futuras y descartadas permanecen difusas"><defs><linearGradient id="tree-fade" class="visibility-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="75"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="tree-mask" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="20000" height="20000"><rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#tree-fade)"/></mask></defs><g class="tree-world" mask="url(#tree-mask)">'+lines+dots+'</g><circle class="tree-cursor" r="3.8" fill="#f3d9a5" stroke="#fff1d2" stroke-width="0.9"/></svg></div><div class="tree-bottom"><div class="honor-meter" role="img" aria-label="Medidor de honor"><div class="honor-track"><span class="honor-scale" aria-hidden="true">⚖</span><span class="honor-point" style="left:'+position+'%"></span></div></div></div>';
-layout.prepend(tree);
-animateNarrativeTree(tree,graph);
-/* La música se controla desde el reproductor fijo del retrato. */
-let scene=character.sceneImages?.[page];if(scene&&safeUrl(scene)){let img=document.querySelector('.portrait-empty img');if(img)img.src=safeUrl(scene);else document.querySelector('.portrait-placeholder').innerHTML='<img alt="Ilustración de escena" src="'+esc(safeUrl(scene))+'">'}
-let activePanel=document.querySelector('.story-panel');if(enteringStory)activePanel.classList.add('story-enter');
-let prose=activePanel.querySelector('.story');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- // Measure the rendered lines without changing the layout or the text.
- const walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT),runs=[];let n;
- while(n=walker.nextNode()){
-  if(!n.textContent.trim())continue;
-  const text=n.textContent,frag=document.createDocumentFragment();
-  for(let i=0;i<text.length;i++){let span=document.createElement('span');span.textContent=text[i];frag.append(span);runs.push(span)}
-  n.replaceWith(frag);
- }
- const rows=[];let lastY=null;
- for(const span of runs){let y=span.getBoundingClientRect().top;if(lastY===null||Math.abs(y-lastY)>2){rows.push([]);lastY=y}rows.at(-1).push(span)}
- rows.forEach(row=>row.forEach(el=>{el.style.opacity='0';el.style.filter='blur(3px)';el.style.transition='opacity 280ms ease, filter 280ms ease'}));
- let timers=[];
- const reveal=()=>rows.forEach(row=>row.forEach(el=>{el.style.opacity='1';el.style.filter='blur(0)'}));
- rows.forEach((row,i)=>timers.push(setTimeout(()=>{if(prose.isConnected)row.forEach(el=>{el.style.opacity='1';el.style.filter='blur(0)'})},i*170)));
- prose.onclick=()=>{timers.forEach(clearTimeout);reveal()};
-}
-prose.style.visibility='visible';
-
-function add(label,fn){let b=document.createElement('button');b.textContent=['Siguiente','Continuar','Finalizar'].includes(label)?'»':label.replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');if(['Siguiente','Continuar','Finalizar'].includes(label)){b.classList.add('story-next');b.setAttribute('aria-label',label);b.title=label}b.onclick=fn;area.append(b)}
-if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
-if(readOnly){let trail=JSON.parse(localStorage.getItem('dnd-trail-'+token)||'[0]');let pos=trail.indexOf(page);if(pos>0)add('Anterior',()=>{page=trail[pos-1];storyPart=0;showStory(true)});if(pos>=0&&pos<trail.length-1)add('Siguiente',()=>{page=trail[pos+1];storyPart=0;showStory(true)});void 0}
-else{let choices=p.choices||[];let decision=choices.length>1;if(decision){area.classList.add('decision-area');let selected=null;let heading=document.createElement('div');heading.className='decision-heading';heading.textContent='';let options=document.createElement('div');options.className='decision-options';area.append(options);let confirm=document.createElement('button');confirm.className='decision-confirm';confirm.textContent='»';confirm.setAttribute('aria-label','Confirmar decisión');confirm.title='Confirmar decisión';confirm.disabled=true;choices.forEach((c,i)=>{let b=document.createElement('button');b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\s*[·:–-]\s*/i,'').replace(/^[12]\.[12]\s*[·:–-]\s*/,'').replace(/^Divinidad \d+\s*[·:–-]\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let j=0;j<14;j++){let s=document.createElement('i');s.className='decision-spark';let a=Math.random()*Math.PI*2,d=18+Math.random()*38;s.style.left=(15+Math.random()*70)+'%';s.style.top=(10+Math.random()*80)+'%';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');b.append(s);s.addEventListener('animationend',()=>s.remove(),{once:true})}}options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});confirm.onclick=()=>{if(selected){storyChoices.push({from:page,to:Number(selected.next),label:selected.label,...choiceEffect(page,Number(selected.next),selected)});advance(selected.next)}};area.append(confirm)}else if(choices.length)add('Continuar',()=>advance(choices[0].next));else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1))}
+ const pages=character.story||[];
+ const host=document.querySelector('#guideStory');
+ if(!host||!pages.length){if(host)host.innerHTML='<p class="muted">Todavía no hay historia registrada.</p>';return}
+ const p=pages[page]||pages[0];
+ let parts=storyParts(p.text);
+ if((p.choices||[]).length===4){const words=String(p.text||'').trim().split(/\\s+/);if(words.length>40){const cut=Math.floor(words.length*.65);parts=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')]}}
+ storyPart=Math.max(0,Math.min(storyPart,parts.length-1));
+ host.innerHTML='<div class="guide-story-heading">'+esc((p.title||'').replace(/^Camino [12] · /,''))+'</div><div class="guide-story-text">'+formatStory(parts[storyPart])+'</div><div class="guide-story-actions"></div>';
+ const area=host.querySelector('.guide-story-actions');
+ function add(label,fn){const b=document.createElement('button');b.type='button';b.className='guide-story-next';b.textContent=['Siguiente','Continuar','Finalizar'].includes(label)?'»':label;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;area.append(b)}
+ if(storyPart<parts.length-1){add('Siguiente',()=>{storyPart++;showStory(readOnly)});return}
+ if(readOnly){area.innerHTML='<span class="guide-story-progress">Historia · '+(page+1)+' / '+pages.length+'</span>';return}
+ const choices=p.choices||[];
+ if(choices.length>1){
+  const options=document.createElement('div');options.className='guide-story-options';
+  let selected=null;
+  const confirm=document.createElement('button');confirm.type='button';confirm.className='guide-story-next';confirm.textContent='»';confirm.setAttribute('aria-label','Confirmar decisión');confirm.title='Confirmar decisión';confirm.disabled=true;
+  choices.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\\s*[·:–-]\\s*/i,'').replace(/^[12]\\.[12]\\s*[·:–-]\\s*/,'').replace(/^Divinidad \\d+\\s*[·:–-]\\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});
+  area.append(options);confirm.onclick=()=>{if(selected){storyChoices.push({from:page,to:Number(selected.next),label:selected.label,...choiceEffect(page,Number(selected.next),selected)});advance(selected.next)}};area.append(confirm);
+ }else if(choices.length)add('Continuar',()=>advance(choices[0].next));
+ else add(page===pages.length-1?'Finalizar':'Continuar',()=>advance(page+1));
 }
 function advance(next){
 let pages=character.story||[];let n=Number(next);if(!Number.isInteger(n)||n<0)n=page+1;
-if(n>=pages.length){if(!STORY_TEST)localStorage.setItem('dnd-done-'+token,'1');page=0;storyPart=0;testTrail=[0];storyChoices=[];showCharacterSheet();return}
+if(n>=pages.length){if(!STORY_TEST)localStorage.setItem('dnd-done-'+token,'1');page=0;storyPart=0;testTrail=[0];storyChoices=[];showGuide();return}
 if(STORY_TEST){testTrail.push(n)}else{let trail=JSON.parse(localStorage.getItem('dnd-trail-'+token)||'[0]');let pos=trail.indexOf(page);trail=pos>=0?trail.slice(0,pos+1):[0];trail.push(n);localStorage.setItem('dnd-trail-'+token,JSON.stringify(trail));localStorage.setItem('dnd-page-'+token,String(n))}
 page=n;storyPart=0;showStory(false)
 }
