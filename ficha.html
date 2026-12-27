@@ -1556,6 +1556,69 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .traits-panel .traits-intro{font-size:.68rem;margin-bottom:8px}
 }
 
+
+/* Ajuste de la columna derecha: evitar que Rasgos invada el inventario. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+  grid-template-rows:minmax(0,1.15fr) minmax(0,1.55fr) minmax(0,.65fr)!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+  min-height:0!important;
+  align-content:stretch!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel{
+  grid-row:1!important;
+  min-height:0!important;
+  justify-content:flex-start!important;
+  padding:18px 16px 13px!important;
+  overflow:hidden!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel>.sheet-title{
+  margin:2px 0 15px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel .needs{
+  gap:13px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel{
+  grid-row:2!important;
+  min-height:0!important;
+  height:100%!important;
+  justify-content:flex-start!important;
+  align-content:start!important;
+  gap:5px!important;
+  padding:12px 14px 13px!important;
+  overflow:hidden!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel>.sheet-title{
+  margin:0 0 3px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel .traits-intro{
+  margin:0 4px 5px!important;
+  font-size:.69rem!important;
+  line-height:1.35!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel .trait-group+.trait-group{
+  margin-top:5px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel .trait-group-title{
+  margin:0 0 5px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel .trait-list{
+  gap:4px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel .trait-card{
+  min-height:29px!important;
+  padding:5px 8px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.inventory-panel{
+  grid-row:3!important;
+  height:100%!important;
+  min-height:0!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+ }
+}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
