@@ -1678,7 +1678,7 @@ function enterMode(mode,trigger){
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Imagen pendiente del artefacto"><span>◇</span><small>Imagen del artefacto</small></div><h2>𖡄 Pluma de la Alcurnia</h2><p class="artifact-description"><i>«Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.»</i></p></div></section>';
   right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.</p></div><div class="artifact-section"><h3>Acción</h3><p>A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="Los efectos aparentemente permanentes de los objetos legendarios pueden ser psicológicos y quizá revertirse mediante una reconciliación con el objeto.">Maldición de la alcurnia</h3><p>Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.</p></div></div></section>';
   const curse=right.querySelector('.artifact-section.curse');
-  if(curse){const state=document.createElement('div');state.className='curse-state';state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición">🪶</span> con la alcurnia</span><span hidden></span>';curse.appendChild(state);
+  if(curse){const state=document.createElement('div');state.className='curse-state';state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21l8-8M7 17C4 8 15 3 21 3c0 8-5 16-14 14zM11 13l7-7M10 15l5 0"/></svg></span> con la alcurnia</span><span hidden></span>';curse.appendChild(state);
    const refresh=()=>{let n=0;try{n=Math.max(0,Math.min(6,Number(localStorage.getItem('dnd-curse-'+token))||0))}catch{};state.style.setProperty('--curse',String(n/6));state.querySelector('.curse-pearl').style.setProperty('--dark',String(n/6));state.querySelector('.curse-pearl').title='Conciliación: '+n+' / 6';right.closest('.sheet')?.classList.toggle('curse-dark',n>=6)};
    refresh();window.addEventListener('dnd-curse-update',refresh);
   }
@@ -1814,7 +1814,12 @@ for(const sentence of sentences){
 }
 if(buf.trim())parts.push(buf.trim());
 if(parts.length>1 && count(parts[parts.length-1])<60){let tail=parts.pop();parts[parts.length-1]+=' '+tail}
-return parts.length?parts:[original];
+// Silvaire: agrupar las páginas consecutivas sin saltar decisiones.
+const grouped=parts.length?parts:[original];
+if(String(character?.name||'').toLowerCase().includes('silvaire') && grouped.length===10){
+ return [[0,1],[2],[3,4],[5,6],[7],[8,9]].map(pair=>pair.map(k=>grouped[k]).join('\n\n'));
+}
+return grouped;
 }
 
 let treeMotion=null,treeFrame=0;
