@@ -1850,6 +1850,30 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .guide-background-card .guide-story{max-height:none!important}
 }
 
+
+/* Navegación del trasfondo: flecha grande y anclada justo sobre las sesiones. */
+.guide-background-card .guide-story{
+ display:flex!important;flex-direction:column!important;
+ min-height:0!important;flex:1 1 0!important;
+ overflow-y:auto!important;scrollbar-width:thin;
+}
+.guide-background-card .guide-story-actions{
+ position:sticky!important;bottom:0!important;z-index:3;
+ flex:none!important;margin:auto 0 0!important;padding:9px 0 5px!important;
+ width:100%!important;min-height:44px;box-sizing:border-box;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:linear-gradient(to bottom,transparent 0%,rgba(24,23,25,.94) 28%)!important;
+}
+.guide-background-card .guide-story-next{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-width:36px;min-height:36px;margin:0!important;padding:0 12px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ color:#d9bd8c!important;font:600 1.65rem/1 Georgia,serif!important;
+}
+.guide-background-card .guide-story-next:hover{color:#f3dfb8!important;text-shadow:0 0 9px #d2ae6b88}
+.guide-background-card .guide-story-next:disabled{opacity:.28!important}
+.guide-background-card .feats-footer{position:relative;z-index:4}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
