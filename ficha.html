@@ -1561,6 +1561,23 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .curse-dark .sheet-layout.artifact-reading-mode{box-shadow:inset 45px 0 40px -20px #000,inset -45px 0 40px -20px #000}
 .curse-dark .curse-pearl{filter:brightness(.13)}
 .guide-tarot .tarot-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:180px;border:1px solid #806c4b;background:linear-gradient(145deg,#28252a,#15171b);color:#e2c48e;cursor:pointer;font:1rem Georgia,serif}.tarot-cover span{font-size:2rem}.tarot-cover small{font: .85rem Georgia,serif}.tarot-questions[hidden]{display:none!important}.tarot-questions{margin-top:8px}
+
+/* Constelación: glifo tipográfico y edición de posiciones */
+.guide-layout .left-column .guide-card{display:flex;flex-direction:column;align-items:stretch}
+.guide-layout .guide-constellation{flex:0 1 auto!important;height:auto!important;max-height:58%;width:100%;margin:12px auto 0;overflow:visible}
+.guide-glyph{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:200px;fill:none;stroke:#987449;stroke-width:.45;opacity:.65;pointer-events:none}
+.guide-layout .guide-star .star-hit{fill:transparent!important;stroke:none!important;filter:none!important}
+.guide-layout .guide-star .star-ray,.guide-layout .guide-star .star-core{stroke:none!important}
+.guide-layout .guide-star .star-name{font:8px Georgia,serif;fill:#e2c48e;opacity:0;transition:opacity .5s;pointer-events:none}
+.guide-layout .guide-star:hover .star-name,.guide-layout .guide-star:focus .star-name,.guide-layout .guide-star.selected .star-name{opacity:1}
+.guide-layout .guide-star.selected .star-ray{filter:drop-shadow(0 0 4px #ffc66d);fill:#fff0c8}
+.guide-layout .star-detail{margin-top:auto!important;padding:14px 5px 8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.guide-layout .star-detail strong{font:600 1rem Georgia,serif;color:#f0d7a7}
+.guide-layout .star-detail span{font:.85rem Georgia,serif;color:#c5ab82;margin:0}
+.guide-layout .star-detail small{font:.75rem Georgia,serif;color:#b29c7b;margin:0}
+.star-edit{align-self:center;background:transparent;border:1px solid #806c4b;color:#e2c48e;font:.8rem Georgia,serif;padding:5px 12px;cursor:pointer;margin-top:8px}
+.star-edit[hidden]{display:none!important}.guide-constellation.editing .guide-star{cursor:grab;touch-action:none}.guide-constellation.editing .guide-star:active{cursor:grabbing}
+
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1824,11 +1841,13 @@ let characterRef=character;
 
 function showGuide(){
  const d=character, unlocked=Math.max(1,Math.min(6,Number(d.unlockedStars)||1));
- const points=[[109,52],[139,76],[112,102],[86,85],[79,139],[116,163]];
+ const defaults=[[109,52],[139,76],[112,102],[86,85],[79,139],[116,163]];
+ const layoutKey='dnd-star-layout-'+token;
+ let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const names=['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
- const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" data-star="'+i+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+names[i]+'"><circle class="star-hit" r="11" fill="transparent"/><circle class="star-halo" r="7"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="2"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/><text class="star-name" y="13" text-anchor="middle">'+names[i]+'</text></g>').join('');
- const sigil=(d.artifactSymbol||'𖡄')==='𖡄'?'<path class="guide-single-sigil" d="M45 43 Q65 39 85 43 L87 64 Q92 85 112 90 Q102 66 120 51 Q139 35 157 51 Q176 67 161 86 Q149 101 125 96 L125 112 Q95 110 75 131 Q54 153 68 180 Q84 210 119 207 Q155 204 164 178 Q174 152 153 137 Q135 123 117 136 Q102 147 110 161 Q117 174 130 168 Q141 162 133 153 M45 43 Q40 48 46 53 L68 53 M45 62 Q40 67 46 72 L73 72 M49 81 Q44 86 50 91 L87 91" fill="none"/>':'<text x="110" y="185" text-anchor="middle" class="guide-sigil">'+esc(d.artifactSymbol)+'</text>';
- const constellation='<svg viewBox="0 25 220 205" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+'<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
+ const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" data-star="'+i+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+names[i]+'"><circle class="star-hit" r="12" fill="transparent"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/><text class="star-name" y="17" text-anchor="middle">'+names[i]+'</text></g>').join('');
+ const sigil='<text x="110" y="192" text-anchor="middle" class="guide-glyph">'+esc(d.artifactSymbol||'𖡄')+'</text>';
+ const constellation='<svg viewBox="0 25 220 205" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+'<polyline class="star-links" points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
  app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">Te ilumina '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Logros de aventura</h2><div class="guide-progress"><div class="guide-level">NIVEL '+esc(d.level??1)+'</div><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p></div><div class="guide-tarot"><button type="button" class="tarot-cover" aria-expanded="false" aria-label="La carta del duelista"><span>◇</span><small>La carta del duelista</small></button><div class="tarot-questions" hidden></div></div><div class="guide-extra"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
@@ -1837,7 +1856,15 @@ function showGuide(){
  const achievements=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
  const all=[...card.querySelectorAll('.guide-star')];
  function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Sobrevive la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong><span>Habilidad '+(i+1)+'</span>'+(i===2?'<small>Despojarte de tu segunda debilidad.</small>':i===5?'<small>Despojarte de tu primera debilidad.</small>':'')}
- all.forEach((star,i)=>{star.addEventListener('click',()=>select(i));star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}})});select(unlocked-1);
+ const svg=card.querySelector('.guide-constellation'),links=svg.querySelector('.star-links');
+ const edit=document.createElement('button');edit.type='button';edit.className='star-edit';edit.textContent='Mover estrellas';card.insertBefore(edit,detail);
+ let editing=false,backup=null,drag=null;
+ function redraw(){all.forEach((g,i)=>g.setAttribute('transform','translate('+points[i].join(' ')+')'));links.setAttribute('points',points.map(p=>p.join(',')).join(' '))}
+ function finish(save){if(save){try{localStorage.setItem(layoutKey,JSON.stringify(points))}catch{edit.textContent='No se pudo guardar';return}}else{points=backup.map(p=>p.slice());redraw()}editing=false;drag=null;svg.classList.remove('editing');edit.textContent='Mover estrellas';cancel.hidden=true}
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='star-edit';cancel.textContent='Cancelar';cancel.hidden=true;card.insertBefore(cancel,detail);cancel.onclick=()=>finish(false);
+ edit.onclick=()=>{if(editing){finish(true);return}backup=points.map(p=>p.slice());editing=true;svg.classList.add('editing');edit.textContent='Confirmar posiciones';cancel.hidden=false};
+ function coords(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+ all.forEach((star,i)=>{star.addEventListener('click',()=>{if(!editing)select(i)});star.addEventListener('keydown',e=>{if(!editing&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(i)}});star.addEventListener('pointerdown',e=>{if(!editing)return;e.preventDefault();const p=coords(e);drag={i,dx:p.x-points[i][0],dy:p.y-points[i][1]};star.setPointerCapture(e.pointerId)});star.addEventListener('pointermove',e=>{if(!editing||!drag||drag.i!==i)return;const p=coords(e);points[i]=[Math.max(0,Math.min(220,p.x-drag.dx)),Math.max(25,Math.min(230,p.y-drag.dy))];redraw()});star.addEventListener('pointerup',()=>{drag=null});star.addEventListener('pointercancel',()=>{drag=null})});select(unlocked-1);
  const q=app.querySelector('.tarot-questions'),cover=app.querySelector('.tarot-cover');cover.onclick=()=>{q.hidden=!q.hidden;cover.setAttribute('aria-expanded',String(!q.hidden))};for(let i=1;i<=3;i++){let b=document.createElement('button');b.type='button';b.textContent='Pregunta 1.'+i;b.setAttribute('aria-expanded','false');let answer=document.createElement('p');answer.hidden=true;answer.textContent='Respuesta 1.'+i;b.onclick=()=>{answer.hidden=!answer.hidden;b.setAttribute('aria-expanded',String(!answer.hidden))};q.append(b,answer)}
 
 }
