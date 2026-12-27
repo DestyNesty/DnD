@@ -1565,7 +1565,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* Constelación: glifo tipográfico y edición de posiciones */
 .guide-layout .left-column .guide-card{display:flex;flex-direction:column;align-items:stretch}
 .guide-layout .guide-constellation{flex:0 1 auto!important;height:auto!important;max-height:58%;width:100%;margin:12px auto 0;overflow:visible}
-.guide-glyph{font-family:"Noto Sans Bamum",sans-serif;font-size:200px;font-weight:300;fill:#987449;stroke:none;opacity:.65;pointer-events:none}
+.guide-glyph{font-family:"Noto Sans Bamum",sans-serif;font-size:260px;font-weight:400;fill:#987449;stroke:none;filter:url(#thin-glyph);opacity:.65;pointer-events:none}
 .guide-layout .guide-star .star-hit{fill:transparent!important;stroke:none!important;filter:none!important}
 .guide-layout .guide-star .star-ray,.guide-layout .guide-star .star-core{stroke:none!important}
 .guide-layout .guide-star .star-name{font:8px Georgia,serif;fill:#e2c48e;opacity:0;transition:opacity .5s;pointer-events:none}
@@ -1846,7 +1846,7 @@ function showGuide(){
  let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const names=['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" data-star="'+i+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+names[i]+'"><circle class="star-hit" r="12" fill="transparent"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/><text class="star-name" y="17" text-anchor="middle">'+names[i]+'</text></g>').join('');
- const sigil='<text x="110" y="192" text-anchor="middle" class="guide-glyph">𖡄</text>';
+ const sigil='<defs><filter id="thin-glyph" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceGraphic" operator="erode" radius="4"/></filter></defs><text x="110" y="192" text-anchor="middle" class="guide-glyph">𖡄</text>';
  const constellation='<svg viewBox="0 25 220 205" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+'<polyline class="star-links" points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bd9860" stroke-width=".7"/>'+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
