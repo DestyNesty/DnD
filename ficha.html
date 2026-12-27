@@ -1582,6 +1582,17 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* La constelación puede prolongarse sin alterar su caja ni desplazar los controles. */
 .guide-layout .left-column .guide-card{overflow:visible!important}
 .guide-layout .left-column .guide-constellation{display:block!important;flex:0 0 auto!important;width:112%!important;height:auto!important;aspect-ratio:220 / 250!important;max-height:none!important;overflow:visible!important}
+
+/* Ajustes visuales de la columna de constelación */
+.guide-layout .left-column .guide-card{position:relative!important;justify-content:space-between!important;overflow:hidden!important;padding-bottom:22px!important;box-sizing:border-box}
+.guide-layout .left-column .guide-card>*{position:relative;z-index:1}
+.guide-layout .left-column .guide-card:before{content:"";position:absolute;z-index:0;pointer-events:none;top:88px;right:12px;bottom:104px;left:12px;opacity:.5;background-image:radial-gradient(circle,rgba(226,205,166,.62) .45px,transparent .85px),radial-gradient(circle,rgba(226,205,166,.42) .5px,transparent .9px),radial-gradient(circle,rgba(226,205,166,.34) .4px,transparent .8px),radial-gradient(circle,rgba(226,205,166,.5) .45px,transparent .85px);background-size:47px 53px,71px 67px,89px 79px,113px 97px;background-position:4px 8px,22px 31px,43px 16px,9px 59px}
+.guide-layout .left-column .guide-constellation{width:100%!important;max-height:58%!important;flex:1 1 0!important;min-height:0!important;margin:6px auto 0!important}
+.guide-layout .left-column .star-detail{margin-top:auto!important;padding:8px 5px 12px!important;transform:translateY(-12px)}
+.guide-layout .left-column .guide-caption{position:relative;z-index:1}
+.guide-layout .left-column .guide-star[data-star="2"],.guide-layout .left-column .guide-star[data-star="4"],.guide-layout .left-column .guide-star[data-star="5"]{display:none!important}
+.guide-mini-star circle{fill:#dfcfb2!important;filter:drop-shadow(0 0 .7px rgba(244,209,140,.55))!important}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
