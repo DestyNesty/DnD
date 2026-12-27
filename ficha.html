@@ -1593,6 +1593,18 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 
 .guide-mini-star circle{fill:#dfcfb2!important;filter:drop-shadow(0 0 .7px rgba(244,209,140,.55))!important}
 
+.guide-tools{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:min(100%,260px);margin:12px auto 0;padding:10px;border:1px solid rgba(155,124,79,.45);background:rgba(20,20,24,.65)}
+.star-edit{align-self:stretch;background:transparent;border:1px solid #806c4b;color:#e2c48e;font:.8rem Georgia,serif;padding:6px 12px;cursor:pointer;margin:0}
+.star-edit[hidden]{display:none!important}
+.guide-constellation.editing .guide-star{cursor:grab;touch-action:none}
+.guide-constellation.editing .guide-star:active{cursor:grabbing}
+.guide-constellation.adding-mini{cursor:crosshair}
+.guide-constellation.move-sigil .guide-sigil-image{pointer-events:all;cursor:move}
+.sigil-editor{display:grid;gap:9px;width:100%;box-sizing:border-box;padding:12px;border:1px solid #806b4c;background:rgba(20,20,24,.94);color:#e5cda6;font:.8rem Georgia,serif}
+.sigil-editor[hidden]{display:none!important}
+.sigil-editor label{display:grid;grid-template-columns:75px minmax(0,1fr);align-items:center;gap:8px}
+.sigil-editor input{width:100%;min-width:0;accent-color:#cbb184}
+.sigil-editor small{text-align:center}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -1892,7 +1904,42 @@ function showGuide(){
   function fitMiniView(){const bottom=Math.max(250,...miniStars.map(m=>Number(m.y)||0))+28;svg.setAttribute('viewBox','0 0 220 '+Math.ceil(bottom))}
   function drawMini(){miniLayer.innerHTML='';miniStars.forEach((m,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate('+m.x+' '+m.y+')');g.setAttribute('class','guide-mini-star');g.dataset.miniIndex=i;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2');const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('y','-5');t.setAttribute('text-anchor','middle');t.textContent=m.name||'';g.append(c,t);miniLayer.append(g)});fitMiniView()}
   svg.append(miniLayer);drawMini();
-  const q=app.querySelector('.tarot-questions'),cover=app.querySelector('.tarot-cover');cover.onclick=()=>{q.hidden=!q.hidden;cover.setAttribute('aria-expanded',String(!q.hidden))};for(let i=1;i<=3;i++){let b=document.createElement('button');b.type='button';b.textContent='Pregunta 1.'+i;b.setAttribute('aria-expanded','false');let answer=document.createElement('p');answer.hidden=true;answer.textContent='Respuesta 1.'+i;b.onclick=()=>{answer.hidden=!answer.hidden;b.setAttribute('aria-expanded',String(!answer.hidden))};q.append(b,answer)}
+  // Herramientas provisionales reunidas en la columna central.
+   const toolsHost=app.querySelector('.guide-layout .center-column');
+   const toolsBox=document.createElement('div');toolsBox.className='guide-tools';toolsHost.appendChild(toolsBox);
+   function toolButton(label){const b=document.createElement('button');b.type='button';b.className='star-edit';b.textContent=label;toolsBox.appendChild(b);return b}
+   const editStars=toolButton('Mover estrellas'),cancelStars=toolButton('Cancelar');cancelStars.hidden=true;
+   let editingStars=false,starBackup=null,starDrag=null;
+   function starCoords(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+   function redrawStars(){all.forEach((g,i)=>g.setAttribute('transform','translate('+points[i].join(' ')+')'))}
+   function finishStarEdit(save){if(save){try{localStorage.setItem(layoutKey,JSON.stringify(points))}catch{editStars.textContent='No se pudo guardar';return}}else{points=starBackup.map(p=>p.slice());redrawStars()}editingStars=false;starDrag=null;svg.classList.remove('editing');editStars.textContent='Mover estrellas';cancelStars.hidden=true}
+   editStars.onclick=()=>{if(editingStars){finishStarEdit(true);return}starBackup=points.map(p=>p.slice());editingStars=true;svg.classList.add('editing');editStars.textContent='Confirmar posiciones';cancelStars.hidden=false};
+   cancelStars.onclick=()=>finishStarEdit(false);
+   all.forEach((g,i)=>{g.addEventListener('pointerdown',e=>{if(!editingStars)return;e.preventDefault();const p=starCoords(e);starDrag={i,dx:p.x-points[i][0],dy:p.y-points[i][1]};g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(!editingStars||!starDrag||starDrag.i!==i)return;const p=starCoords(e);points[i]=[Math.max(0,Math.min(220,p.x-starDrag.dx)),Math.max(25,Math.min(230,p.y-starDrag.dy))];redrawStars()});g.addEventListener('pointerup',()=>starDrag=null);g.addEventListener('pointercancel',()=>starDrag=null)});
+   const addMini=toolButton('Añadir mini estrellas'),removeMini=toolButton('Quitar mini estrellas'),cancelMini=toolButton('Cancelar');cancelMini.hidden=true;
+   let addingMini=false,miniBackup=[],miniDrag=null;
+   function closestSegment(p){let best=null;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.y-a[1])*dy)/len)),x=a[0]+t*dx,y=a[1]+t*dy,d=Math.hypot(p.x-x,p.y-y);if(!best||d<best.d)best={segment:i,x,y,d}}return best}
+   function finishMiniEdit(save){if(save){try{localStorage.setItem(miniKey,JSON.stringify(miniStars))}catch{addMini.textContent='No se pudo guardar';return}}else miniStars=miniBackup.map(m=>({...m}));addingMini=false;miniDrag=null;svg.classList.remove('adding-mini');addMini.textContent='Añadir mini estrellas';cancelMini.hidden=true;drawMini()}
+   addMini.onclick=()=>{if(addingMini){const taken=new Set(miniStars.map(x=>String(x.name||'').toLowerCase()));miniStars.forEach((m,i)=>{if(!m.name){const n=miniNamePool.find(x=>!taken.has(x.toLowerCase()));m.name=n||('Estrella '+(i+1));taken.add(m.name.toLowerCase())}});finishMiniEdit(true);return}miniBackup=miniStars.map(m=>({...m}));addingMini=true;svg.classList.add('adding-mini');addMini.textContent='Confirmar mini estrellas';cancelMini.hidden=false};
+   cancelMini.onclick=()=>finishMiniEdit(false);
+   removeMini.onclick=()=>{if(addingMini){miniStars=miniBackup.map(m=>({...m}));addingMini=false;svg.classList.remove('adding-mini');addMini.textContent='Añadir mini estrellas';cancelMini.hidden=true}miniStars=[];try{localStorage.removeItem(miniKey)}catch{}drawMini()};
+   svg.addEventListener('click',e=>{if(!addingMini||e.target.closest('.guide-star,.guide-mini-star'))return;const p=starCoords(e),hit=closestSegment(p);if(hit){miniStars.push({x:Math.round(hit.x*10)/10,y:Math.round(hit.y*10)/10,segment:hit.segment,name:''});drawMini()}});
+   miniLayer.addEventListener('pointerdown',e=>{if(!addingMini)return;const g=e.target.closest('.guide-mini-star');if(!g)return;e.preventDefault();const i=Number(g.dataset.miniIndex),p=starCoords(e);miniDrag={i,dx:p.x-miniStars[i].x,dy:p.y-miniStars[i].y};g.setPointerCapture(e.pointerId)});
+   miniLayer.addEventListener('pointermove',e=>{if(!addingMini||!miniDrag)return;const p=starCoords(e),m=miniStars[miniDrag.i];m.x=Math.max(0,Math.min(220,p.x-miniDrag.dx));m.y=Math.max(0,p.y-miniDrag.dy);const g=miniLayer.querySelector('[data-mini-index="'+miniDrag.i+'"]');if(g)g.setAttribute('transform','translate('+m.x+' '+m.y+')')});
+   function endMiniDrag(){if(miniDrag){miniDrag=null;fitMiniView();drawMini()}}
+   miniLayer.addEventListener('pointerup',endMiniDrag);miniLayer.addEventListener('pointercancel',endMiniDrag);
+   const editSigil=toolButton('Editar símbolo SVG'),panel=document.createElement('div');panel.className='sigil-editor';panel.hidden=true;
+   panel.innerHTML='<label>Ancho <input type="range" min="80" max="360" value="'+imageSettings.width+'" data-prop="width"></label><label>Alto <input type="range" min="80" max="360" value="'+imageSettings.height+'" data-prop="height"></label><label>Brillo <input type="range" min=".3" max="2.5" step=".01" value="'+imageSettings.brightness+'" data-prop="brightness"></label><label>Opacidad <input type="range" min=".1" max="1" step=".01" value="'+imageSettings.opacity+'" data-prop="opacity"></label><label>Exposición <input type="range" min=".5" max="2" step=".01" value="'+imageSettings.exposure+'" data-prop="exposure"></label><button type="button" class="star-edit" data-save>Confirmar ajustes</button><button type="button" class="star-edit" data-cancel>Cancelar</button><small>Arrastra el símbolo para cambiar su posición.</small>';
+   toolsHost.appendChild(panel);let imageBackup=null;const imageEl=svg.querySelector('.guide-sigil-image');
+   function applyImage(){imageEl.setAttribute('x',imageSettings.x);imageEl.setAttribute('y',imageSettings.y);imageEl.setAttribute('width',imageSettings.width);imageEl.setAttribute('height',imageSettings.height);imageEl.style.opacity=imageSettings.opacity;imageEl.style.filter='brightness('+imageSettings.brightness+') contrast('+imageSettings.exposure+') saturate(.82)'}
+   editSigil.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){imageBackup={...imageSettings};svg.classList.add('move-sigil')}else svg.classList.remove('move-sigil')};
+   panel.querySelectorAll('input').forEach(input=>input.oninput=()=>{imageSettings[input.dataset.prop]=Number(input.value);applyImage()});
+   let imageDrag=null;imageEl.addEventListener('pointerdown',e=>{if(panel.hidden)return;e.preventDefault();const p=starCoords(e);imageDrag={x:p.x-imageSettings.x,y:p.y-imageSettings.y};imageEl.setPointerCapture(e.pointerId)});
+   imageEl.addEventListener('pointermove',e=>{if(!imageDrag)return;const p=starCoords(e);imageSettings.x=Math.round(p.x-imageDrag.x);imageSettings.y=Math.round(p.y-imageDrag.y);applyImage()});
+   imageEl.addEventListener('pointerup',()=>imageDrag=null);imageEl.addEventListener('pointercancel',()=>imageDrag=null);
+   panel.querySelector('[data-save]').onclick=()=>{try{localStorage.setItem(imageKey,JSON.stringify(imageSettings));panel.hidden=true;svg.classList.remove('move-sigil')}catch{alert('No se pudieron guardar los ajustes')}};
+   panel.querySelector('[data-cancel]').onclick=()=>{imageSettings=imageBackup||imageSettings;applyImage();panel.querySelectorAll('input').forEach(i=>i.value=imageSettings[i.dataset.prop]);panel.hidden=true;svg.classList.remove('move-sigil')};
+   const q=app.querySelector('.tarot-questions'),cover=app.querySelector('.tarot-cover');cover.onclick=()=>{q.hidden=!q.hidden;cover.setAttribute('aria-expanded',String(!q.hidden))};for(let i=1;i<=3;i++){let b=document.createElement('button');b.type='button';b.textContent='Pregunta 1.'+i;b.setAttribute('aria-expanded','false');let answer=document.createElement('p');answer.hidden=true;answer.textContent='Respuesta 1.'+i;b.onclick=()=>{answer.hidden=!answer.hidden;b.setAttribute('aria-expanded',String(!answer.hidden))};q.append(b,answer)}
 
 }
 function formatStory(s){return String(s||'').split(/\n\s*\n/).map((p,i)=>'<p class="story-paragraph'+(i===0?' story-first':'')+'">'+esc(p).replace(/\b(Vuül|Citadel-Corp|Nerrivik|Hine-nui-te-pō|Jesucristo|Alá)\b/g,'<em class="story-term">$1</em>').replace(/\n/g,'<br>')+'</p>').join('')}
