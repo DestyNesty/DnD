@@ -1590,7 +1590,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-layout .left-column .guide-constellation{width:100%!important;max-height:58%!important;flex:1 1 0!important;min-height:0!important;margin:6px auto 0!important}
 .guide-layout .left-column .star-detail{margin-top:auto!important;padding:8px 5px 12px!important;transform:translateY(-12px)}
 .guide-layout .left-column .guide-caption{position:relative;z-index:1}
-.guide-layout .left-column .guide-star[data-star="2"],.guide-layout .left-column .guide-star[data-star="4"],.guide-layout .left-column .guide-star[data-star="5"]{display:none!important}
+
 .guide-mini-star circle{fill:#dfcfb2!important;filter:drop-shadow(0 0 .7px rgba(244,209,140,.55))!important}
 
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
@@ -1884,7 +1884,7 @@ function showGuide(){
   all.forEach((star,i)=>{star.addEventListener('click',()=>select(i));star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}})});
   select(unlocked-1);
   const miniLayer=document.createElementNS('http://www.w3.org/2000/svg','g');miniLayer.setAttribute('class','guide-mini-stars');
-  miniStars=miniStars.filter(m=>m.name!=='Vesper');
+  miniStars=miniStars.filter(m=>m.name!=='Vesper'&&!([[114,62],[63,97],[128,197]].some(([x,y])=>Math.hypot((Number(m.x)||0)-x,(Number(m.y)||0)-y)<9)));try{localStorage.setItem(miniKey,JSON.stringify(miniStars))}catch{}
   function fitMiniView(){const bottom=Math.max(250,...miniStars.map(m=>Number(m.y)||0))+28;svg.setAttribute('viewBox','0 0 220 '+Math.ceil(bottom))}
   function drawMini(){miniLayer.innerHTML='';miniStars.forEach((m,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate('+m.x+' '+m.y+')');g.setAttribute('class','guide-mini-star');g.dataset.miniIndex=i;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2');const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('y','-5');t.setAttribute('text-anchor','middle');t.textContent=m.name||'';g.append(c,t);miniLayer.append(g)});fitMiniView()}
   svg.append(miniLayer);drawMini();
