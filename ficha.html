@@ -1619,6 +1619,48 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  }
 }
 
+
+/* Remate de la columna derecha: supervivencia completa y subtítulos más discretos. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+  grid-template-rows:minmax(0,1.25fr) minmax(0,1.5fr) minmax(0,.65fr)!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel{
+  padding:13px 16px 15px!important;
+  justify-content:flex-start!important;
+  overflow:visible!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel>.sheet-title{
+  margin:0 0 11px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel .needs{
+  gap:9px!important;
+  padding:1px 1px 0!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel .need-diamond{
+  min-height:18px;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel .status-strip{
+  margin-top:7px!important;
+  padding-top:0!important;
+  gap:6px!important;
+  flex-wrap:nowrap!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel .status-chip{
+  width:26px!important;height:26px!important;flex:0 0 26px!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel .trait-group-title{
+  font-size:.58rem!important;
+  letter-spacing:.13em!important;
+  line-height:1.2!important;
+  margin-bottom:5px!important;
+ }
+}
+@media(max-width:1050px){
+ .traits-panel .trait-group-title{font-size:.6rem!important;letter-spacing:.13em!important}
+ .survival-panel .status-strip{flex-wrap:wrap}
+}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
