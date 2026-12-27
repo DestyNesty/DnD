@@ -1919,9 +1919,14 @@ function showGuide(){
     const panel=document.createElement('div');panel.className='sigil-editor';panel.hidden=true;
     panel.innerHTML='<label>HUE <input type="range" min="-180" max="180" step="1" value="'+image2Settings.hue+'" data-prop="hue"></label><label>Brillo <input type="range" min=".2" max="3" step=".01" value="'+image2Settings.brightness+'" data-prop="brightness"></label><label>Exposición <input type="range" min=".3" max="2.5" step=".01" value="'+image2Settings.exposure+'" data-prop="exposure"></label><label>Tamaño <input type="range" min="40" max="420" step="1" value="'+image2Settings.size+'" data-prop="size"></label><label>Rotación <input type="range" min="-180" max="180" step="1" value="'+image2Settings.rotation+'" data-prop="rotation"></label><button type="button" class="star-edit" data-save>Guardar ajustes</button><button type="button" class="star-edit" data-cancel>Cancelar</button>';
     toolsHost.appendChild(panel);
-    const image2El=svg.querySelector('.guide-sigil-second');let image2Backup=null;
+    const image2El=svg.querySelector('.guide-sigil-second');let image2Backup=null,image2Drag=null;
+    image2El.style.pointerEvents='all';image2El.style.cursor='grab';
     function applySecondImage(){const cx=image2Settings.x+image2Settings.size/2,cy=image2Settings.y+image2Settings.size/2;image2El.setAttribute('x',image2Settings.x);image2El.setAttribute('y',image2Settings.y);image2El.setAttribute('width',image2Settings.size);image2El.setAttribute('height',image2Settings.size);image2El.setAttribute('transform','rotate('+image2Settings.rotation+' '+cx+' '+cy+')');image2El.style.filter='hue-rotate('+image2Settings.hue+'deg) brightness('+image2Settings.brightness+') contrast('+image2Settings.exposure+')'}
     editSecond.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden)image2Backup={...image2Settings}};
+    image2El.addEventListener('pointerdown',e=>{if(panel.hidden)return;e.preventDefault();const p=starCoords(e);image2Drag={x:p.x-image2Settings.x,y:p.y-image2Settings.y};image2El.setPointerCapture(e.pointerId);image2El.style.cursor='grabbing'});
+    image2El.addEventListener('pointermove',e=>{if(!image2Drag)return;const p=starCoords(e);image2Settings.x=Math.round(p.x-image2Drag.x);image2Settings.y=Math.round(p.y-image2Drag.y);applySecondImage()});
+    function finishSecondDrag(){image2Drag=null;image2El.style.cursor='grab'}
+    image2El.addEventListener('pointerup',finishSecondDrag);image2El.addEventListener('pointercancel',finishSecondDrag);
     panel.querySelectorAll('input').forEach(input=>input.oninput=()=>{image2Settings[input.dataset.prop]=Number(input.value);applySecondImage()});
     panel.querySelector('[data-save]').onclick=()=>{try{localStorage.setItem(image2Key,JSON.stringify(image2Settings));panel.hidden=true}catch{alert('No se pudieron guardar los ajustes')}};
     panel.querySelector('[data-cancel]').onclick=()=>{image2Settings={...(image2Backup||image2Settings)};applySecondImage();panel.querySelectorAll('input').forEach(i=>i.value=image2Settings[i.dataset.prop]);panel.hidden=true};
