@@ -1701,6 +1701,38 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .survival-panel .diamond-track:before{left:3px!important;right:3px!important}
 }
 
+
+/* Igualar cada panel derecho a la altura de su panel correspondiente de la izquierda. */
+@media(min-width:1051px){
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column{
+  grid-template-rows:minmax(0,205fr) minmax(0,334fr) minmax(0,140fr)!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+  align-content:stretch!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.survival-panel{
+  grid-row:1!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:13px 16px 12px!important;
+  overflow:hidden!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.traits-panel{
+  grid-row:2!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:13px 14px 15px!important;
+  overflow:hidden!important;
+ }
+ .sheet-layout:not(.guide-layout):not(.reading-mode):not(.artifact-reading-mode):not(.mode-open)>.right-column>.inventory-panel{
+  grid-row:3!important;
+  height:100%!important;
+  min-height:0!important;
+  align-self:stretch!important;
+  overflow:hidden!important;
+ }
+}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
