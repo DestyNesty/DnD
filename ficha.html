@@ -1754,6 +1754,45 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .guide-story-progress{color:#a99779;font-size:.62rem;letter-spacing:.08em}
 @media(max-width:850px){.guide-background-card{min-height:520px}.guide-story{max-height:60vh}}
 
+
+/* Trasfondo: sesiones destacadas, hazañas al pie y decisiones con marco ornamental. */
+.guide-achievements{flex:none;text-align:center;padding:3px 0 9px;border-bottom:1px solid #66543e}
+.guide-achievements .guide-sessions{margin:0;font-size:.88rem;letter-spacing:.045em;color:#e3cfaa}
+.guide-achievements .guide-sessions strong{display:inline-block;margin-left:4px;color:#f0d39a;font-size:1.12rem;font-weight:700;text-shadow:0 0 8px #b58b4a55}
+.guide-background-card .guide-story{flex:1 1 0;min-height:0}
+.guide-background-card .feats-footer{flex:none!important;margin:0!important;width:100%;display:block!important;text-align:center!important;padding-top:8px;border-top:1px solid #66543e}
+.guide-background-card #openFeats{
+ display:block;width:100%;box-sizing:border-box;margin:0!important;
+ padding:12px 14px!important;font-size:.95rem!important;line-height:1.2;
+ text-align:center!important;letter-spacing:.08em;
+ border:1px solid #b99a66!important;outline:1px solid #66543e;outline-offset:3px;
+ background:linear-gradient(110deg,#34291f,#211d1b 48%,#34291f)!important;
+ color:#ead6b2!important;box-shadow:inset 0 0 0 3px #211d1b, inset 0 0 0 4px #806b4c!important;
+}
+.guide-background-card #openFeats:hover{background:linear-gradient(110deg,#493724,#29221b 48%,#493724)!important}
+.guide-story-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.guide-story-options .decision-option{
+ display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;
+ box-sizing:border-box;padding:10px 12px!important;
+ border:1px solid #b99a66!important;outline:1px solid #66543e;outline-offset:-4px;
+ border-radius:0!important;
+ background:linear-gradient(110deg,#34291f,#211d1b 48%,#34291f)!important;
+ color:#ead6b2!important;text-align:center!important;
+ font:600 .78rem/1.35 Georgia,serif!important;letter-spacing:.025em;
+ white-space:normal!important;box-shadow:inset 0 0 0 2px #211d1b!important;
+}
+.guide-story-options .decision-option:hover,
+.guide-story-options .decision-option.selected{
+ background:linear-gradient(110deg,#57432b,#2c241d 48%,#57432b)!important;
+ border-color:#e1c18a!important;color:#ffe7bd!important;
+ box-shadow:inset 0 0 0 2px #211d1b,0 0 8px #d2ae6b35!important;
+}
+.guide-story-options.deity-options .decision-option:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
+@media(max-width:520px){
+ .guide-story-options{gap:6px}
+ .guide-story-options .decision-option{min-height:48px;padding:8px!important;font-size:.72rem!important}
+}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
@@ -1941,7 +1980,7 @@ let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEve
 function mountViewNavigation(active){
  const nav=app.querySelector('.center-column .view-navigation');if(!nav)return;
  nav.innerHTML='';
- nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="allies"><span class="pearl-orb" aria-hidden="true">♧</span><span class="pearl-label">Aliados</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+esc(character?.artifactSymbol||'𖡄')+'</span><span class="pearl-label">Artefacto</span></button><button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button>';
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
@@ -2146,7 +2185,7 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 250" preserveAspectRatio="xMidYMin slice" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">La constelación de Alcurnia te ilumina con '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'.</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card guide-background-card"><h2 class="sheet-title">Trasfondo</h2><div class="guide-achievements"><h3 class="guide-section-title">Logros de aventura</h3><p class="guide-sessions">Sesiones: '+esc(d.sessionsSurvived??0)+'</p><div class="guide-extra"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></div><div class="guide-story" id="guideStory" aria-live="polite"></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">La constelación de Alcurnia te ilumina con '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'.</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card guide-background-card"><h2 class="sheet-title">Trasfondo</h2><div class="guide-achievements"><p class="guide-sessions">Sesiones sobrevividas: <strong>'+esc(d.sessionsSurvived??0)+'</strong></p></div><div class="guide-story" id="guideStory" aria-live="polite"></div><div class="guide-extra feats-footer"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
  mountViewNavigation('character');bindAmbientPlayer();
  const card=app.querySelector('.guide-layout .left-column .guide-card'),detail=card.querySelector('.star-detail');
  const achievements=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
@@ -2227,7 +2266,7 @@ function showStory(readOnly=false){
  if(readOnly){area.innerHTML='<span class="guide-story-progress">Historia · '+(page+1)+' / '+pages.length+'</span>';return}
  const choices=p.choices||[];
  if(choices.length>1){
-  const options=document.createElement('div');options.className='guide-story-options';
+  const options=document.createElement('div');options.className='guide-story-options'+(choices.length===5?' deity-options':'');
   let selected=null;
   const confirm=document.createElement('button');confirm.type='button';confirm.className='guide-story-next';confirm.textContent='»';confirm.setAttribute('aria-label','Confirmar decisión');confirm.title='Confirmar decisión';confirm.disabled=true;
   choices.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='decision-option';b.dataset.identity=String(i);b.textContent=(c.label||'Decisión '+(i+1)).replace(/^Camino [12]\\s*[·:–-]\\s*/i,'').replace(/^[12]\\.[12]\\s*[·:–-]\\s*/,'').replace(/^Divinidad \\d+\\s*[·:–-]\\s*/i,'');b.setAttribute('aria-pressed','false');b.onclick=()=>{selected=c;options.querySelectorAll('button').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});confirm.disabled=false};options.append(b)});
