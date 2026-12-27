@@ -1793,6 +1793,63 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .guide-story-options .decision-option{min-height:48px;padding:8px!important;font-size:.72rem!important}
 }
 
+
+/* Ajuste final del panel de trasfondo: historia arriba, hazañas y sesiones agrupadas abajo. */
+.guide-background-card{justify-content:flex-start!important;gap:12px!important}
+.guide-background-card>.sheet-title{flex:none!important;margin:0 0 2px!important}
+.guide-background-card .guide-story{
+ flex:1 1 0!important;min-height:0!important;max-height:none!important;
+ justify-content:flex-start!important;align-content:flex-start!important;
+ gap:9px!important;padding:4px 3px 8px!important;overflow-y:auto!important;
+}
+.guide-background-card .guide-story-heading{flex:none!important;margin:0 0 2px!important}
+.guide-background-card .guide-story-text{flex:none!important;margin:0!important;padding:0!important}
+.guide-background-card .guide-story-actions{flex:none!important;margin:8px 0 0!important;padding:0!important}
+.guide-background-card .feats-footer{
+ flex:none!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;gap:8px!important;width:100%!important;
+ margin:0!important;padding:10px 0 0!important;border-top:1px solid #66543e;
+}
+.guide-background-card .sessions-frame{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ width:100%;box-sizing:border-box;padding:8px 13px;
+ border:1px solid #b99a66;outline:1px solid #66543e;outline-offset:-4px;
+ background:linear-gradient(110deg,#34291f,#211d1b 48%,#34291f);
+ box-shadow:inset 0 0 0 2px #211d1b;color:#ead6b2;
+}
+.guide-background-card .sessions-frame span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.guide-background-card .sessions-frame strong{font-size:1.05rem;color:#f0d39a;text-shadow:0 0 8px #b58b4a55}
+.guide-background-card #openFeats{
+ display:block;width:100%;box-sizing:border-box;margin:0!important;padding:5px 8px 7px!important;
+ border:0!important;outline:0!important;background:transparent!important;
+ box-shadow:none!important;color:#d9bd8c!important;
+ font:600 .82rem Georgia,serif!important;letter-spacing:.12em!important;
+ text-align:center!important;cursor:pointer;
+}
+.guide-background-card #openFeats:hover{color:#f3dfb8!important;text-shadow:0 0 8px #d2ae6b55}
+.guide-story-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 12px!important;width:100%!important}
+.guide-story-options .decision-option{
+ display:block!important;width:100%!important;min-height:0!important;
+ padding:5px 7px!important;border:1px solid transparent!important;
+ outline:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#d9bd8c!important;
+ font:600 .78rem/1.35 Georgia,serif!important;letter-spacing:.02em!important;
+ text-align:center!important;white-space:normal!important;cursor:pointer;
+}
+.guide-story-options .decision-option:hover{color:#f3dfb8!important;text-shadow:0 0 8px #d2ae6b55}
+.guide-story-options .decision-option.selected{
+ color:#ffe4ad!important;border-color:#947346!important;
+ background:linear-gradient(110deg,rgba(109,79,43,.22),rgba(35,30,26,.42))!important;
+ box-shadow:inset 0 0 8px rgba(195,155,93,.08)!important;
+}
+.guide-story-options.deity-options .decision-option:last-child{grid-column:1/-1!important;justify-self:center!important;width:calc(50% - 6px)!important}
+.guide-story-next{margin:4px auto 0!important;border:0!important;background:transparent!important;color:#d9bd8c!important;padding:4px 10px!important;font:600 .8rem Georgia,serif!important}
+.guide-story-next:hover{color:#f3dfb8!important}
+@media(max-width:850px){
+ .guide-background-card{min-height:620px!important}
+ .guide-background-card .guide-story{max-height:none!important}
+}
+
 </style><style>
 /* Descripciones de armas: una sola línea, menos de 50 caracteres. */
 .weapon-description{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important;max-height:none!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
@@ -2185,7 +2242,7 @@ function showGuide(){
  const constellation='<svg viewBox="0 0 220 250" preserveAspectRatio="xMidYMin slice" class="guide-constellation" aria-label="Constelación de seis estrellas">'+sigil+stars+'</svg>';
  const tmp=document.createElement('div');tmp.innerHTML=sheet(d);
  const center=tmp.querySelector('.center-column');center.querySelector('#openArtifact')?.remove();center.querySelector('.portrait-heading')?.remove();
- app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">La constelación de Alcurnia te ilumina con '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'.</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card guide-background-card"><h2 class="sheet-title">Trasfondo</h2><div class="guide-achievements"><p class="guide-sessions">Sesiones sobrevividas: <strong>'+esc(d.sessionsSurvived??0)+'</strong></p></div><div class="guide-story" id="guideStory" aria-live="polite"></div><div class="guide-extra feats-footer"><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
+ app.innerHTML='<div class="sheet guide-page"><div class="sheet-head"><h1 class="sheet-name">'+esc(d.name||'Silvaire Savière')+'</h1><div class="sheet-class">'+esc(d.className||'Duelista')+' · Ciudadano del mundo</div></div><div class="sheet-layout guide-layout"><div class="column left-column"><section class="sheet-panel guide-card"><h2 class="sheet-title">Constelación</h2><p class="guide-caption">La constelación de Alcurnia te ilumina con '+unlocked+' '+(unlocked===1?'estrella':'estrellas')+'.</p>'+constellation+'<div class="star-detail"></div></section></div>'+center.outerHTML+'<div class="column right-column"><section class="sheet-panel guide-card guide-background-card"><h2 class="sheet-title">Trasfondo</h2><div class="guide-story" id="guideStory" aria-live="polite"></div><div class="guide-extra feats-footer"><div class="sessions-frame"><span>SESIONES SOBREVIVIDAS</span><strong>'+esc(d.sessionsSurvived??0)+'</strong></div><button class="sheet-title title-trigger" id="openFeats">VER TUS HAZAÑAS</button></div></section></div></div></div><nav class="view-navigation" aria-label="Secciones del personaje"></nav>';
  mountViewNavigation('character');bindAmbientPlayer();
  const card=app.querySelector('.guide-layout .left-column .guide-card'),detail=card.querySelector('.star-detail');
  const achievements=['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
