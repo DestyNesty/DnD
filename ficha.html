@@ -2047,6 +2047,49 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .artifact-reading-mode .artifact-blessing-panel{padding:14px 18px!important;gap:8px!important}
 @media(max-height:720px){.artifact-reading-mode .right-column{grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr)!important}.artifact-specific-panel .artifact-section{padding:5px 0!important}.artifact-specific-panel .artifact-section p{font-size:.64rem!important;line-height:1.25!important}}
 @media(max-width:650px){.artifact-specific-panel{padding:12px!important}.artifact-specific-panel .artifact-specific-inner{padding:2px 5px!important}.artifact-reading-mode .right-column{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}.artifact-reading-mode .right-column>.artifact-specific-panel,.artifact-reading-mode .right-column>.artifact-blessing-panel{flex:initial!important;min-height:0!important}}
+
+/* FIX DEFINITIVO: la columna del artefacto usa dos paneles flexibles, no las filas globales de la ficha. */
+@media(min-width:901px){
+  .artifact-reading-mode .right-column{
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    gap:10px!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+  }
+  .artifact-reading-mode .right-column>section.artifact-specific-panel,
+  .artifact-reading-mode .right-column>section.artifact-blessing-panel{
+    display:flex!important;
+    position:relative!important;
+    flex:1 1 0px!important;
+    width:100%!important;
+    height:0!important;
+    min-height:0!important;
+    max-height:none!important;
+    box-sizing:border-box!important;
+    align-self:stretch!important;
+    overflow:auto!important;
+    margin:0!important;
+  }
+  .artifact-reading-mode .right-column>section.artifact-specific-panel{flex-grow:1.35!important}
+  .artifact-reading-mode .right-column>section.artifact-blessing-panel{flex-grow:1!important;justify-content:center!important}
+  .artifact-reading-mode .right-column .artifact-specific-inner{
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-height:0!important;
+    height:auto!important;
+    justify-content:center!important;
+    gap:0!important;
+    padding:4px 6px!important;
+  }
+}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
