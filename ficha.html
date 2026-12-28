@@ -2556,4 +2556,47 @@ if(STORY_TEST){testTrail.push(n)}else{let trail=JSON.parse(localStorage.getItem(
 page=n;storyPart=0;showStory(false)
 }
 
-</script></main></body></html>
+</script><style>
+/* CORRECCIÓN DE ALTURA: anular las reglas antiguas que daban a CADA panel el 100% de la columna. */
+.sheet-layout.artifact-reading-mode>.right-column{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:10px!important;
+  height:var(--artifact-height)!important;
+  min-height:0!important;
+  max-height:var(--artifact-height)!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-specific-panel,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+  display:flex!important;
+  position:relative!important;
+  flex:1 1 0px!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+  overflow:auto!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-specific-panel{flex-grow:1.35!important}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{flex-grow:1!important}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-specific-panel>.artifact-specific-inner{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:4px 6px!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+}
+
+</style></main></body></html>
