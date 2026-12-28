@@ -2200,7 +2200,7 @@ function enterMode(mode,trigger){
    progressLabel:'con la alcurnia',progressKey:'dnd-curse-'+token
   };
   const artifactName=artifact.name||'Artefacto sin nombre';
-  const artifactSymbol=artifact.symbol||character?.artifactSymbol||'𖡄';
+  const artifactSymbol=artifact.symbol||character?.artifactSymbol||(String(character?.name||'').toLowerCase()==='richard corell'?'☫':'𖡄');
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Emblema del artefacto"><span>'+esc(artifactSymbol)+'</span><small>Emblema del artefacto</small></div><h2>'+esc(artifactSymbol+' '+artifactName)+'</h2><p class="artifact-description"><i>«'+esc(artifact.description||'Descripción pendiente.')+'»</i></p></div></section>';
   const isRichard=String(character?.name||'').toLowerCase()==='richard corell';
   const constellationName=isRichard?'Hemólisis':'Alcurnia';
