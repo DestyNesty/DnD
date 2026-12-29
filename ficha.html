@@ -2703,6 +2703,34 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
+
+<style id="bond-heading-and-spacing-correction">
+/* El título principal de Mi vínculo comparte jerarquía con los títulos de sección. */
+.column-detail-view:has(.bond-v2) #detailContent>.sheet-title{
+  margin:0!important;
+  padding:0!important;
+  line-height:1.25!important;
+  font:700 .88rem/1.25 Georgia,serif!important;
+  letter-spacing:.075em!important;
+  color:#d9bd8c!important;
+}
+/* Eliminar el hueco señalado entre el título y la caja de Naturaleza. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  margin-top:0!important;
+  padding-top:0!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+  margin-top:0!important;
+}
+/* Devolver los nombres de las manifestaciones al tamaño y estilo anterior. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{
+  font:400 .78rem/1.25 Georgia,serif!important;
+  letter-spacing:normal!important;
+  text-transform:none!important;
+  color:#e4c995!important;
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
