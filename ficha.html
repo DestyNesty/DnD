@@ -2142,18 +2142,29 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{flex-grow:.65!important}
  .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{padding-top:8px!important;padding-bottom:8px!important;gap:5px!important}
 }
-/* Richard: cada explicación del Corazón de la Hemólisis en una caja azul como las armas. */
-.artifact-richard-panel .artifact-specific-inner{gap:7px!important}
+/* Richard: los títulos quedan fuera; solo cada explicación usa el fondo exacto de las armas. */
+.artifact-richard-panel .artifact-specific-inner{gap:9px!important}
 .artifact-richard-panel .artifact-section,
 .artifact-richard-panel .artifact-section+.artifact-section,
 .artifact-richard-panel .artifact-section.curse{
- background:#121923!important;
- border:1px solid #514638!important;
- padding:8px 10px!important;
+ background:transparent!important;
+ border:0!important;
+ padding:0!important;
  margin:0!important;
 }
-.artifact-richard-panel .artifact-section h3{margin:0 0 5px!important}
-.artifact-richard-panel .artifact-section p{margin:0!important}
+.artifact-richard-panel .artifact-section h3{
+ display:block!important;
+ margin:0 0 5px!important;
+ text-align:center!important;
+}
+.artifact-richard-panel .artifact-section p{
+ display:block!important;
+ margin:0!important;
+ padding:8px 10px!important;
+ background:#111419!important;
+ border:1px solid #514638!important;
+ box-shadow:none!important;
+}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -2234,7 +2245,7 @@ let audioPlayer=null;let soundOn=false;let ambientVolume=0.65;let sheetActionEve
 function mountViewNavigation(active){
  const nav=app.querySelector('.center-column .view-navigation');if(!nav)return;
  nav.innerHTML='';
- nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+(character?.artifact?.name==='Corazón de la Hemólisis'?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.2 4.2 2.2 10.1a2.8 2.8 0 0 1-2.7 3.4H8.7A2.8 2.8 0 0 1 6 17.3L8.2 7.2 7 3Z"/><path d="M8 7h8M12 10.2c-1.2 1.4-2.1 2.4-2.1 3.5a2.1 2.1 0 0 0 4.2 0c0-1.1-.9-2.1-2.1-3.5Z"/><path d="M8.2 17.2h7.6"/></svg>':esc(character?.artifactSymbol||'𖡄'))+'</span><span class="pearl-label">Artefacto</span></button>';
+ nav.innerHTML='<button type="button" class="view-pearl" data-view="sheet"><span class="pearl-orb" aria-hidden="true">◈</span><span class="pearl-label">Facultades</span></button><button type="button" class="view-pearl" data-view="character"><span class="pearl-orb" aria-hidden="true">✦</span><span class="pearl-label">Personaje</span></button><button type="button" class="view-pearl" data-view="artifact"><span class="pearl-orb" aria-hidden="true">'+(String(character?.name||'').toLowerCase()==='richard corell'?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.2 4.2 2.2 10.1a2.8 2.8 0 0 1-2.7 3.4H8.7A2.8 2.8 0 0 1 6 17.3L8.2 7.2 7 3Z"/><path d="M8 7h8M12 10.2c-1.2 1.4-2.1 2.4-2.1 3.5a2.1 2.1 0 0 0 4.2 0c0-1.1-.9-2.1-2.1-3.5Z"/><path d="M8.2 17.2h7.6"/></svg>':(String(character?.name||'').toLowerCase()==='silvaire savière'?'𖡄':esc(character?.artifactSymbol||'𖡄')))+'</span><span class="pearl-label">Artefacto</span></button>';
  nav.querySelectorAll('.view-pearl').forEach(button=>{
   const selected=button.dataset.view===active;
   button.classList.toggle('is-active',selected);
@@ -2314,7 +2325,10 @@ function enterMode(mode,trigger){
   layout.style.setProperty('--artifact-height',layout.getBoundingClientRect().height+'px');
   layout.classList.add('artifact-reading-mode','unified-entry');
   setTimeout(()=>layout.classList.remove('unified-entry'),1500);
-  const artifact=character?.artifact||{
+  const characterName=String(character?.name||'').toLowerCase();
+  const isRichard=characterName==='richard corell';
+  const isSilvaire=characterName==='silvaire savière';
+  const defaultPluma={
    name:'Pluma de la Alcurnia',symbol:'𖡄',
    description:'Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.',
    power:'La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.',
@@ -2322,10 +2336,12 @@ function enterMode(mode,trigger){
    curse:'Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.',
    progressLabel:'con la alcurnia',progressKey:'dnd-curse-'+token
   };
+  const artifact=isSilvaire
+   ? (character?.artifact?.name==='Pluma de la Alcurnia'?character.artifact:defaultPluma)
+   : (character?.artifact||defaultPluma);
   const artifactName=artifact.name||'Artefacto sin nombre';
-  const artifactSymbol=artifact.symbol||character?.artifactSymbol||(String(character?.name||'').toLowerCase()==='richard corell'?'☫':'𖡄');
+  const artifactSymbol=isRichard?(artifact.symbol||'☫'):(isSilvaire?'𖡄':(artifact.symbol||character?.artifactSymbol||'𖡄'));
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Emblema del artefacto"><span>'+esc(artifactSymbol)+'</span><small>Emblema del artefacto</small></div><h2>'+esc(artifactSymbol+' '+artifactName)+'</h2><p class="artifact-description"><i>«'+esc(artifact.description||'Descripción pendiente.')+'»</i></p></div></section>';
-  const isRichard=String(character?.name||'').toLowerCase()==='richard corell';
   const constellationName=isRichard?'Hemólisis':'Alcurnia';
   const artifactArticle=/^Corazón/i.test(artifactName)?'El':/^Pluma/i.test(artifactName)?'La':'El';
   const ultimateName=isRichard?'Camino 2 | Bala de dios.':'Camino 1 | Poder definitivo.';
@@ -2797,4 +2813,41 @@ page=n;storyPart=0;showStory(false)
 }
 .artifact-blessing-panel .blessing-ultimate p{margin:0!important}
 .artifact-blessing-panel .blessing-ultimate p strong{display:inline!important;font-weight:700!important}
+
+/* Ajuste definitivo de la columna derecha del artefacto de Richard. */
+@media(min-width:901px){
+ .sheet-layout.artifact-reading-mode>.right-column{
+  display:flex!important;
+  flex-direction:column!important;
+  height:var(--artifact-height)!important;
+  min-height:0!important;
+  max-height:var(--artifact-height)!important;
+  gap:8px!important;
+  overflow:hidden!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel{
+  flex:3.2 1 0px!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:auto!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+  flex:.55 1 0px!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+  gap:3px!important;
+  overflow:auto!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>.artifact-richard-panel .artifact-specific-inner{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  justify-content:center!important;
+  gap:8px!important;
+  padding:4px 6px!important;
+ }
+}
 </style>
