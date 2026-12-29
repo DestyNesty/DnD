@@ -587,7 +587,7 @@ function artifactEditor(){
   {name:'Corazón de la Hemólisis',symbol:'☫',active:true,power:'La persona que lo equipa copia el daño recibido almacenando su propia sangre en el vial.',action:'A través del vial puede imbuir sus armas, y transferirles la fuerza del daño que recibió, una fuerza que no se perderá mientras acierte su ataque.',curse:'Si un compañero es abatido, el portador comenzará a sangrar hasta que sea reanimado, y el portador reafirme el «pacto de sangre» con el Vial. Cada vez que eso pase, el portador deberá pagar el precio de la sangre, sacrificando una parte de su vitalidad para siempre.',prophecy:'Visiones y fragmentos del destino del portador, ligados a la maldición de la Hemólisis.',blessingName:'Arteris'}
  ];
  let slot=0;
- const field=(key,label,value,rows=4)=>'<label>'+label+'<textarea name="'+key+'" rows="'+rows+'">'+e(value||'')+'</textarea></label>';
+ const field=(key,label,value,rows=4)=>'<label>'+label+'<textarea name="'+key+'" rows="'+rows+'">'+esc(value||'')+'</textarea></label>';
  const draw=()=>{
   const row=slots[slot], a={...(defaults[slot]||{}),...(row?.data?.artifact||{})},e=esc;
   const status=a.ritualStatus||'sealed';
