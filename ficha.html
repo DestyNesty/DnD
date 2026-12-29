@@ -3064,3 +3064,21 @@ page=n;storyPart=0;showStory(false)
  .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel){gap:10px!important;}
 }
 </style>
+
+<style id="richard-blessing-margins">
+@media(min-width:901px){
+ .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel){
+  grid-template-rows:minmax(0,.78fr) minmax(0,.82fr) minmax(0,1.45fr) minmax(0,1.6fr)!important;
+  gap:12px!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel) .artifact-section:not(.curse){
+  padding:7px 12px!important;gap:4px!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel)>section.artifact-blessing-panel{
+  padding:15px 16px!important;gap:10px!important;justify-content:center!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel)>section.artifact-blessing-panel .locked-ultimate{
+  padding:12px 14px!important;
+ }
+}
+</style>
