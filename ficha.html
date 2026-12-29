@@ -2136,6 +2136,12 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   justify-content:center!important;
   box-sizing:border-box!important;
 }
+/* Richard: reducir el panel de Bendición y dar más altura al panel de Poder/Acción/Maldición. */
+@media(min-width:901px){
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-specific-panel{flex-grow:2.1!important}
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{flex-grow:.65!important}
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{padding-top:8px!important;padding-bottom:8px!important;gap:5px!important}
+}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
