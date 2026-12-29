@@ -3007,7 +3007,7 @@ function enterMode(mode,trigger){
   const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
   panel.style.cssText='display:flex;flex-direction:column;width:100%;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;outline:none;box-shadow:none;border:1px solid #9b7c4f;padding:18px 14px 12px';
   const content=document.createElement('div');content.id='detailContent';content.style.cssText='display:flex;flex:1 1 auto;flex-direction:column;width:100%;min-height:0;overflow:auto;box-sizing:border-box';
-  const heading=document.createElement('h2');heading.className='sheet-title bond-main-heading';heading.textContent='Mi vínculo';heading.style.cssText='margin:0!important;padding:0!important;font-family:Georgia,serif!important;font-size:.88rem!important;font-weight:700!important;line-height:1.25!important;letter-spacing:.075em!important;color:#d9bd8c!important;text-align:center!important;text-transform:uppercase!important;flex:0 0 auto!important';
+  const heading=document.createElement('div');heading.className='bond-main-heading';heading.textContent='Mi vínculo';
   content.append(heading,template.content.cloneNode(true));
   const close=document.createElement('button');close.type='button';close.className='detail-bottom-close';close.setAttribute('aria-label','Volver al artefacto');close.title='Volver';close.innerHTML='<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
   close.addEventListener('click',()=>{source.classList.remove('has-popup');view.remove();trigger.focus()});
@@ -4240,3 +4240,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   color:#e4d7c2!important;
   text-align:center!important;
 }
+
+<style id="bond-isolated-final-layout">
+/* Este encabezado deja de heredar las reglas globales de h2 y .sheet-title. */
+.column-detail-view #detailContent>.bond-main-heading{
+  all:unset!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  color:#d9bd8c!important;
+  font-family:Georgia,serif!important;
+  font-size:.88rem!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:.075em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+}
+/* Eliminar el hueco acumulado justo bajo el encabezado. */
+.column-detail-view #detailContent>.bond-v2{
+  margin-top:-24px!important;
+  padding-top:0!important;
+}
+.column-detail-view #detailContent>.bond-v2>.bond-nature-section{
+  margin-top:0!important;
+  padding-top:0!important;
+}
+</style>
