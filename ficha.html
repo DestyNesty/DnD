@@ -3250,6 +3250,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
 
 <style id="bond-v2-layout-refinement">
 /* Mi vínculo: jerarquía tipográfica y ritmo vertical unificados. */
+/* Acercar la caja de Naturaleza al título y liberar espacio para el ritual. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  margin-top:-18px!important;
+  margin-bottom:0!important;
+  padding-top:0!important;
+}
+
 .column-detail-view:has(.bond-v2) #detailContent{
   padding:0 3px 54px!important;
   scrollbar-gutter:stable;
