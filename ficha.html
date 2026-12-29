@@ -2312,11 +2312,11 @@ function enterMode(mode,trigger){
   const artifactArticle=/^Corazón/i.test(artifactName)?'El':/^Pluma/i.test(artifactName)?'La':'El';
   const ultimateName=isRichard?'Camino 2 | Bala de dios.':'Camino 1 | Poder definitivo.';
   const ultimateDescription=isRichard?'En combate puedes tumbar a uno de tus compañeros durante un turno disparándole una bala incapacitante. Mientras dure el combate, esto te suma la misma destreza que acabar con un enemigo. Puedes hacerlo una vez por aliado.':'El poder definitivo de la constelación aún está por descubrir.';
-  right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>'+esc(artifact.power||'Por descubrir.')+'</p></div><div class="artifact-section"><h3>Acción</h3><p>'+esc(artifact.action||'Por descubrir.')+'</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="'+esc(artifact.note||'')+'">'+esc(artifact.curseTitle||('Maldición de '+artifactName.replace(/^Corazón de la /i,'').toLowerCase()))+'</h3><p>'+esc(artifact.curse||'Por descubrir.')+'</p></div></div></section><section class="sheet-panel artifact-blessing-panel"><h3>BENDICIÓN DE '+esc(isRichard?'ARTERIS':'THALASSAR')+'</h3><p class="blessing-line">'+esc(artifactArticle+' '+artifactName+' canaliza el brillo de la constelación.')+'</p><div class="blessing-ultimate locked-ultimate"><h4>'+esc(ultimateName)+'</h4><p>'+esc(ultimateDescription)+'</p></div></section>';
+  right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>'+esc(artifact.power||'Por descubrir.')+'</p></div><div class="artifact-section"><h3>Acción</h3><p>'+esc(artifact.action||'Por descubrir.')+'</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="'+esc(artifact.note||'')+'">'+esc(artifact.curseTitle||('Maldición de '+artifactName.replace(/^Corazón de la /i,'').toLowerCase()))+'</h3><p>'+esc(artifact.curse||'Por descubrir.')+'</p></div></div></section><section class="sheet-panel artifact-blessing-panel"><h3>BENDICIÓN DE '+esc(isRichard?'ARTERIS':'THALASSAR')+'</h3><p class="blessing-line">'+esc(artifactArticle+' '+artifactName+' canaliza el brillo de la constelación.')+'</p><div class="blessing-ultimate locked-ultimate"><p><strong>'+esc(ultimateName)+'</strong> '+esc(ultimateDescription)+'</p></div></section>';
   const curse=right.querySelector('.artifact-section.curse');
   if(curse&&(artifact.progressLabel||isRichard)){
    const state=document.createElement('div');state.className='curse-state';
-   state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21l8-8M7 17C4 8 15 3 21 3c0 8-5 16-14 14zM11 13l7-7M10 15l5 0"/></svg></span> '+esc(artifact.progressLabel||(isRichard?'con la hemólisis':''))+'</span><span hidden></span>';
+   state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8M9 2v5l-3.5 9.2A4.2 4.2 0 0 0 9.4 22h5.2a4.2 4.2 0 0 0 3.9-5.8L15 7V2"/><path d="M7.2 15h9.6M9 7h6"/></svg></span> '+esc(artifact.progressLabel||(isRichard?'con la hemólisis':''))+'</span><span hidden></span>';
    curse.appendChild(state);
    const refresh=()=>{let darkness=0;if(isRichard){const max=Number(character?.states?.Vida??character?.states?.vida??30);darkness=Math.max(0,Math.min(1,1-max/30));}else{let n=0;try{n=Math.max(0,Math.min(10,Number(localStorage.getItem(artifact.progressKey||('dnd-curse-'+token)))||0))}catch{}darkness=n/10;}state.style.setProperty('--curse',String(darkness));state.querySelector('.curse-pearl').style.setProperty('--dark',String(darkness));state.querySelector('.curse-pearl').title=isRichard?'Vitalidad máxima: '+(character?.states?.Vida??30):'Conciliación: '+Math.round(darkness*10)+' / 10';right.closest('.sheet')?.classList.toggle('curse-dark',darkness>=.99)};
    refresh();window.addEventListener('dnd-curse-update',refresh);
@@ -2767,3 +2767,16 @@ page=n;storyPart=0;showStory(false)
 <style>.guide-center-star-tools{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto 0}.guide-center-star-tools button{background:#211e1a;border:1px solid #806b4c;color:#d9bd8c;padding:8px 10px;font:.68rem Georgia,serif;letter-spacing:.04em;cursor:pointer}.guide-center-star-tools button[aria-pressed=true]{background:#66502e;color:#fff0c8}@media(max-width:850px){.guide-center-star-tools{max-width:100%}}</style>
 
 <style>.guide-mini-adding{cursor:crosshair!important}.guide-mini-removing .guide-mini-star{cursor:pointer!important}.guide-mini-removing .guide-mini-star circle{stroke:#ffb6a2;stroke-width:1;filter:drop-shadow(0 0 3px #ff8b70)}.guide-center-star-tools button[aria-pressed=true]{background:#806033!important;color:#fff0c8!important;box-shadow:0 0 9px #caa66a55}</style>
+
+<style>
+/* Corrección de lectura del artefacto: conservar el tamaño de texto y presentar la ulti como texto corrido. */
+@media(min-width:1051px){
+ .artifact-reading-mode .artifact-specific-panel .artifact-section h3{font-size:.9rem!important;margin:0 0 5px!important}
+ .artifact-reading-mode .artifact-specific-panel .artifact-section p{font-size:.8rem!important;line-height:1.5!important}
+ .artifact-reading-mode .artifact-blessing-panel>h3{font-size:.82rem!important}
+ .artifact-reading-mode .artifact-blessing-panel .blessing-line{font-size:.8rem!important;line-height:1.5!important}
+ .artifact-reading-mode .blessing-ultimate p{font-size:.8rem!important;line-height:1.5!important}
+}
+.artifact-blessing-panel .blessing-ultimate p{margin:0!important}
+.artifact-blessing-panel .blessing-ultimate p strong{display:inline!important;font-weight:700!important}
+</style>
