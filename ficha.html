@@ -2216,7 +2216,87 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .bond-v2 .bond-line{top:24px!important}
 .bond-v2 .bond-dust{width:100%;height:30px}
 .bond-v2 .bond-objectives li{border:1px solid #b99561!important;background:linear-gradient(110deg,#69512b57,#121419fa)!important;box-shadow:inset 0 0 14px #a77c4244,0 0 5px #a77c4233!important}
-</style><style>.bond-v2 .bond-dust{overflow:visible!important;pointer-events:none!important;width:100%!important;height:30px!important;top:-15px!important;left:0!important}.bond-v2 .bond-line{overflow:visible!important}</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+</style><style>.bond-v2 .bond-dust{overflow:visible!important;pointer-events:none!important;width:100%!important;height:30px!important;top:-15px!important;left:0!important}.bond-v2 .bond-line{overflow:visible!important}</style>
+<style id="bond-nature-box-height-balance">
+/* Dar más presencia a Naturaleza sin comprimir el resto del vínculo. */
+.column-detail-view:has(.bond-v2) #detailContent{
+  padding-bottom:40px!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+.column-detail-view:has(.bond-v2) #detailContent>.sheet-title{
+  margin-bottom:5px!important;
+  padding-bottom:6px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  min-height:82px!important;
+  padding:0 2px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+  min-height:74px!important;
+  padding:16px 20px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 section:not(.bond-nature-section){
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 h3{
+  margin-bottom:6px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{
+  min-height:32px!important;
+  padding:5px 5px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-stars,
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{
+  min-height:50px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{
+  padding-top:21px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star svg,
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-line{
+  top:21px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-prophecy-text{
+  min-height:2em!important;
+  margin-top:3px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-ritual>p{
+  margin:3px 0 6px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives{
+  gap:5px!important;
+  margin-top:6px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{
+  min-height:34px!important;
+  padding:6px 12px!important;
+}
+@media(max-width:650px){
+  .sheet-layout.artifact-reading-mode>.left-column:has(.column-detail-view){
+    height:88svh!important;
+    min-height:88svh!important;
+    max-height:88svh!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .detail-panel{
+    height:min(88svh,840px)!important;
+    min-height:min(88svh,840px)!important;
+    max-height:88svh!important;
+    padding:12px 12px 9px!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view #detailContent{
+    padding:0 3px 48px!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-nature-section{
+    min-height:82px!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-nature{
+    min-height:74px!important;
+  }
+}
+</style>
+</head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
