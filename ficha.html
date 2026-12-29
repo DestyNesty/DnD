@@ -2348,7 +2348,7 @@ function enterMode(mode,trigger){
    const inner=left.querySelector('.artifact-main-inner');
    const archive=document.createElement('details');
    archive.className='artifact-archive';
-   archive.innerHTML='<summary>Archivo del artefacto</summary><div class="artifact-archive-content"><h3>Objetos de poder</h3><p>Se denomina objetos de poder a las reliquias capaces de manifestar facultades extraordinarias, vinculadas a una constelación y a su portador.</p><h3>Registro individual</h3><p><strong>Denominación:</strong> '+esc(artifactName)+'</p><p><strong>Constelación:</strong> Hemólisis</p><h3>Archivos anteriores al hallazgo</h3><p>Información pendiente de registrar.</p><h3>Manifestaciones</h3><p>Información pendiente de registrar.</p><h3>Hipótesis</h3><p>Información pendiente de registrar.</p></div>';
+   archive.innerHTML='<summary class="sheet-title title-trigger">VER GRIMORIO DE ARTEFACTOS</summary><div class="artifact-archive-content"><h3>Objetos de poder</h3><p>Se denomina objetos de poder a las reliquias capaces de manifestar facultades extraordinarias, vinculadas a una constelación y a su portador.</p><h3>Registro individual</h3><p><strong>Denominación:</strong> '+esc(artifactName)+'</p><p><strong>Constelación:</strong> Hemólisis</p><h3>Archivos anteriores al hallazgo</h3><p>Información pendiente de registrar.</p><h3>Manifestaciones</h3><p>Información pendiente de registrar.</p><h3>Hipótesis</h3><p>Información pendiente de registrar.</p></div>';
    inner.appendChild(archive);
   }
   const constellationName=isRichard?'Hemólisis':'Alcurnia';
@@ -3115,4 +3115,12 @@ page=n;storyPart=0;showStory(false)
  .sheet-layout.artifact-reading-mode.unified-entry>.right-column>section.artifact-richard-panel .artifact-section:nth-child(3){animation-delay:.32s!important}
  .sheet-layout.artifact-reading-mode.unified-entry>.right-column:has(>section.artifact-richard-panel)>section.artifact-blessing-panel{animation-delay:.40s!important}
 }
+</style>
+
+<style id="grimoire-inventory-style">
+.artifact-main-inner .artifact-archive{border:0!important;background:none!important;box-shadow:none!important;text-align:center;width:100%;margin:0;padding:0}
+.artifact-main-inner .artifact-archive>summary.title-trigger{display:block;list-style:none;cursor:pointer;width:100%;padding:0 0 9px!important;margin:0!important;border:0!important;background:none!important;font-family:Georgia,serif;text-align:center}
+.artifact-main-inner .artifact-archive>summary::-webkit-details-marker{display:none}
+.artifact-main-inner .artifact-archive>summary:hover{color:#f3dfb8}
+.artifact-main-inner .artifact-archive .artifact-archive-content{border-top:1px solid #806b4c;text-align:left;padding:8px 10px 12px}
 </style>
