@@ -2165,7 +2165,12 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  border:1px solid #514638!important;
  box-shadow:none!important;
 }
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bamum:wght@400..700&display=swap" rel="stylesheet"><style>
+.bond-content section{padding:10px 0;border-bottom:1px solid #66543e}
+.bond-content section:last-child{border-bottom:0}
+.bond-content h3{margin:0 0 7px!important;text-transform:uppercase;letter-spacing:.1em}
+.bond-content p{line-height:1.55!important}
+</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
@@ -2348,7 +2353,7 @@ function enterMode(mode,trigger){
    const inner=left.querySelector('.artifact-main-inner');
    const archive=document.createElement('div');
    archive.className='artifact-archive';
-   archive.innerHTML='<button type="button" class="sheet-title title-trigger" id="openGrimoire">VER GRIMORIO DE ARTEFACTOS</button><template id="grimoireContent"><div class="artifact-archive-content"><h3>Objetos de poder</h3><p>Se denomina objetos de poder a las reliquias capaces de manifestar facultades extraordinarias, vinculadas a una constelación y a su portador.</p><h3>Registro individual</h3><p><strong>Denominación:</strong> '+esc(artifactName)+'</p><p><strong>Constelación:</strong> Hemólisis</p><h3>Archivos anteriores al hallazgo</h3><p>Información pendiente de registrar.</p><h3>Manifestaciones</h3><p>Información pendiente de registrar.</p><h3>Hipótesis</h3><p>Información pendiente de registrar.</p></div></template>';
+   archive.innerHTML='<button type="button" class="sheet-title title-trigger" id="openGrimoire">VER TU VÍNCULO</button><template id="grimoireContent"><div class="artifact-archive-content bond-content"><section><h3>Presagios</h3><p>Visiones y fragmentos del destino del portador, ligados a la maldición de la Hemólisis.</p><p><i>Presagios por revelar.</i></p></section><section><h3>Inscripciones</h3><p>Las marcas de la reliquia permanecen escritas en una lengua desconocida. Su traducción se revelará a medida que se investiguen.</p><p><i>Inscripciones por descubrir.</i></p></section><section><h3>Ritual de vinculación</h3><p>Descifra todas las inscripciones de la reliquia para conocer el perdón que exige. Después, sigue la traza de la constelación de la Hemólisis para vincularte con ella.</p></section></div></template>';
    inner.appendChild(archive);
   }
   const constellationName=isRichard?'Hemólisis':'Alcurnia';
@@ -2378,7 +2383,7 @@ function enterMode(mode,trigger){
   const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
   panel.style.cssText='display:flex;flex-direction:column;width:100%;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;outline:none;box-shadow:none;border:1px solid #9b7c4f;padding:18px 14px 12px';
   const content=document.createElement('div');content.id='detailContent';content.style.cssText='display:flex;flex:1 1 auto;flex-direction:column;width:100%;min-height:0;overflow:auto;box-sizing:border-box';
-  const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Grimorio de artefactos';
+  const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Tu vínculo';
   content.append(heading,template.content.cloneNode(true));
   const close=document.createElement('button');close.type='button';close.className='detail-bottom-close';close.setAttribute('aria-label','Volver al artefacto');close.title='Volver';close.innerHTML='<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
   close.addEventListener('click',()=>{source.classList.remove('has-popup');view.remove();trigger.focus()});
