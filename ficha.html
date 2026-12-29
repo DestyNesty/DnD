@@ -2417,7 +2417,7 @@ function enterMode(mode,trigger){
     const missions=Array.isArray(a.bondMissions)?a.bondMissions:defaults;
     const m=Array.isArray(a.bondManifestations)?a.bondManifestations:[];
     const p=Array.isArray(a.bondProphecy)?a.bondProphecy:[];
-    const dust=(i)=>i<unlocked-1?'<svg class="bond-dust" aria-hidden="true"><path class="bond-dust-route" id="bond-dust-route-'+token+'-'+i+'" d="M0 15 H100" fill="none" stroke="none"/>'+Array.from({length:12},(_,j)=>'<circle r="'+(j%3===0?2.1:1.35)+'" fill="#ffe7ad" opacity="0"><animateMotion dur="'+(7+j*1.17)+'s" begin="'+(-j*1.23)+'s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;'+(j%3===0?.95:.72)+';0" keyTimes="0;.22;1" dur="'+(2.2+j*.13)+'s" begin="'+(j*.31)+'s" repeatCount="indefinite"/></circle>').join('')+'</svg>':'';
+    const dust=(i)=>i<unlocked-1?'<svg class="bond-dust" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="bond-dust-route" id="bond-dust-route-'+token+'-'+i+'" d="M0 15 H100" fill="none" stroke="none"/><circle r="2.1" fill="#ffe7ad" opacity="0"><animateMotion dur="7s" begin="0s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.22;1" dur="2.2s" begin="0s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="8.17s" begin="-1.23s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="2.33s" begin="0.31s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="9.34s" begin="-2.46s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="2.46s" begin="0.62s" repeatCount="indefinite"/></circle><circle r="2.1" fill="#ffe7ad" opacity="0"><animateMotion dur="10.51s" begin="-3.69s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.22;1" dur="2.59s" begin="0.93s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="11.68s" begin="-4.92s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="2.72s" begin="1.24s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="12.85s" begin="-6.15s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="2.85s" begin="1.55s" repeatCount="indefinite"/></circle><circle r="2.1" fill="#ffe7ad" opacity="0"><animateMotion dur="14.02s" begin="-7.38s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.22;1" dur="2.98s" begin="1.86s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="15.19s" begin="-8.61s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="3.11s" begin="2.17s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="16.36s" begin="-9.84s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="3.24s" begin="2.48s" repeatCount="indefinite"/></circle><circle r="2.1" fill="#ffe7ad" opacity="0"><animateMotion dur="17.53s" begin="-11.07s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.22;1" dur="3.37s" begin="2.79s" repeatCount="indefinite"/></circle><circle r="1.35" fill="#ffe7ad" opacity="0"><animateMotion dur="18.7s" begin="-12.3s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.72;0" keyTimes="0;.22;1" dur="3.5s" begin="3.1s" repeatCount="indefinite"/></circle><circle r="2.1" fill="#ffe7ad" opacity="0"><animateMotion dur="7s" begin="-0.37s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;.95;0" keyTimes="0;.22;1" dur="2.2s" begin="0.37s" repeatCount="indefinite"/></circle></svg>':'';
     tpl.innerHTML='<div class="artifact-archive-content bond-content bond-v2"><section class="bond-nature-section"><div class="bond-nature">'+esc(a.nature||'Por descubrir.')+'</div></section><section><h3>Manifestaciones del vínculo</h3><div class="bond-manifests">'+Array.from({length:4},(_,i)=>'<button type="button" class="bond-manifest">'+esc(m[i]?.title||'Manifestación '+(i+1))+'<span class="bond-tooltip">'+esc(m[i]?.description||'Aún no se ha revelado.')+'</span></button>').join('')+'</div></section><section class="bond-prophecy"><h3>Profecía</h3><div class="bond-stars">'+names.map((n,i)=>'<div class="bond-star-cell">'+(i<5?'<span class="bond-line">'+dust(i)+'</span>':'')+'<button type="button" data-bond-star="'+i+'" data-unlocked="'+unlocked+'" class="bond-star '+(i<unlocked?'lit':'locked')+(i===unlocked-1?' selected':'')+'"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle class="star-halo" r="8"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></svg><span>'+esc(n)+'</span></button></div>').join('')+'</div><p class="bond-prophecy-text" aria-live="polite">'+esc(p[unlocked-1]||'La estrella aún no ha pronunciado su palabra.')+'</p><template class="bond-prophecy-data">'+esc(JSON.stringify(p))+'</template></section><section class="bond-ritual"><h3>Ritual de vinculación</h3><p>Para obtener la bendición de '+esc(isRichard?'Hemólisis':'Alcurnia')+', deberás seguir sus preceptos.</p><ul class="bond-objectives">'+[first,second,third].map((done,i)=>'<li class="'+(done?'objective-done':'')+'">'+esc(missions[i]||defaults[i])+'</li>').join('')+'</ul>'+(complete?'<h4>Bendición liberada</h4><p><strong>'+esc(a.blessingName||'Bendición')+'</strong></p><p>'+esc(a.ultimateName||'')+' '+esc(a.ultimateDescription||'')+'</p>':'')+'</section></div>';
    }
    const fitBondDust=()=>archive.querySelectorAll('.bond-dust').forEach(svg=>{const w=svg.getBoundingClientRect().width;if(w>0){svg.setAttribute('viewBox','0 0 '+w+' 30');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('width','100%');svg.setAttribute('height','30');const route=svg.querySelector('.bond-dust-route');if(route)route.setAttribute('d','M0 15 H'+w)}});
@@ -3450,5 +3450,92 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   .bond-v2 h3{font-size:.82rem!important}
   .bond-v2 .bond-star{font-size:.6rem!important}
   .bond-v2 .bond-objectives li{font-size:.78rem!important}
+}
+</style>
+
+
+<style id="bond-popup-mobile-and-separators">
+/* Eliminar las líneas divisorias entre categorías. */
+.column-detail-view .bond-v2 section+section{
+  border-top:0!important;
+}
+.column-detail-view .bond-v2 section{
+  border-bottom:0!important;
+}
+/* El polvo usa las mismas partículas y cadencias que la constelación principal. */
+.column-detail-view .bond-v2 .bond-dust{
+  display:block!important;
+  position:absolute!important;
+  inset:-15px 0 auto!important;
+  width:100%!important;
+  height:30px!important;
+  overflow:visible!important;
+  background:none!important;
+  box-shadow:none!important;
+  animation:none!important;
+  pointer-events:none!important;
+}
+.column-detail-view .bond-v2 .bond-dust circle{
+  filter:drop-shadow(0 0 2px rgba(255,225,164,.65));
+}
+/* En móvil, el desplegable ocupa una altura útil y su contenido puede desplazarse. */
+@media(max-width:650px){
+  .sheet-layout.artifact-reading-mode{
+    display:flex!important;
+    flex-direction:column!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .sheet-layout.artifact-reading-mode>.left-column{
+    position:relative!important;
+    display:flex!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+  }
+  .sheet-layout.artifact-reading-mode>.left-column>.sheet-panel{
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .detail-panel{
+    height: min(82svh, 780px)!important;
+    min-height: min(82svh, 780px)!important;
+    max-height:82svh!important;
+    padding:14px 12px 10px!important;
+    overflow:hidden!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view #detailContent{
+    min-height:0!important;
+    max-height:100%!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    padding:0 3px 58px!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 section{
+    padding:9px 0!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-nature-section{
+    margin-top:-12px!important;
+  }
+  .sheet-layout.artifact-reading-mode .column-detail-view .detail-bottom-close{
+    position:absolute!important;
+    bottom:8px!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    z-index:5!important;
+  }
 }
 </style>
