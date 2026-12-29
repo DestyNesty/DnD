@@ -2593,6 +2593,116 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   .column-detail-view:has(.bond-v2) .bond-v2 .bond-dust{top:-22px!important}
 }
 </style>
+
+<style id="bond-current-layout-fixes">
+/* Retirar el signo añadido entre las manifestaciones. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests .bond-manifest:first-child:after{
+  content:none!important;
+  display:none!important;
+}
+
+/* Compactar la parte superior y acercar Naturaleza al título. */
+.column-detail-view:has(.bond-v2) .column-detail-view .detail-panel{
+  padding:16px 20px 10px!important;
+}
+.column-detail-view:has(.bond-v2) #detailContent{
+  padding:0 8px 42px!important;
+  gap:0!important;
+}
+.column-detail-view:has(.bond-v2) #detailContent>.sheet-title{
+  margin:0 0 1px!important;
+  padding:0 0 2px!important;
+  line-height:1.15!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  min-height:0!important;
+  height:auto!important;
+  margin:-8px 0 0!important;
+  padding:0 2px 3px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+  min-height:48px!important;
+  height:auto!important;
+  padding:8px 22px!important;
+}
+
+/* Igualar los márgenes entre manifestaciones, profecía y ritual. */
+.column-detail-view:has(.bond-v2) .bond-v2 section{
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests{
+  margin:0!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-prophecy{
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-ritual{
+  padding-top:5px!important;
+}
+
+/* Línea continua centrada con los seis núcleos de las estrellas. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-stars{
+  position:relative!important;
+  width:100%!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  align-items:start!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-line{
+  position:absolute!important;
+  left:50%!important;
+  top:16px!important;
+  width:100%!important;
+  height:1px!important;
+  transform:none!important;
+  background:rgba(185,149,97,.78)!important;
+  z-index:0!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-dust{
+  top:-15px!important;
+  height:30px!important;
+  width:100%!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{
+  position:relative!important;
+  z-index:1!important;
+  min-height:72px!important;
+  padding:39px 2px 0!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star svg{
+  position:absolute!important;
+  top:16px!important;
+  left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:25px!important;
+  height:25px!important;
+  margin:0!important;
+}
+
+/* Quitar solo el separador previo al primer precepto. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:first-child{
+  border-top:0!important;
+}
+
+/* Los títulos de los desplegables usan la misma tipografía que los títulos de caja. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{
+  font-family:Georgia,serif!important;
+  font-size:.88rem!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:.075em!important;
+  color:#d9bd8c!important;
+  text-transform:uppercase!important;
+}
+@media(max-width:650px){
+  .column-detail-view:has(.bond-v2) #detailContent{padding:0 5px 48px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{margin-top:-5px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{min-height:48px!important;padding:8px 20px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{font-size:.82rem!important}
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
