@@ -2296,6 +2296,94 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   }
 }
 </style>
+
+<style id="bond-reference-box-treatment">
+/* Naturaleza: marco abierto tipo corchete, amplio y adaptable al contenido. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  min-height:104px!important;
+  padding:0 10px!important;
+  margin:0 auto!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+  position:relative!important;
+  min-height:96px!important;
+  padding:20px 34px!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:
+    linear-gradient(#a58a5d,#a58a5d) left top/1px 100% no-repeat,
+    linear-gradient(#a58a5d,#a58a5d) right top/1px 100% no-repeat!important;
+  font-size:.9rem!important;
+  line-height:1.55!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:before,
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:after{
+  content:"✧"!important;
+  top:5px!important;
+  color:#e4c995!important;
+  font-size:12px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:before{left:-5px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:after{right:-5px!important}
+/* Ritual: preceptos como líneas breves con corchetes ornamentales, no tarjetas. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  margin:7px 0 0!important;
+  padding:0 2px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:6px 25px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  background:none!important;
+  color:#d9bd8c!important;
+  font:400 .8rem/1.35 Georgia,serif!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:before,
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:after{
+  position:absolute!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:13px!important;
+  height:calc(100% - 5px)!important;
+  box-sizing:border-box!important;
+  color:#e4c995!important;
+  font:12px/1 Georgia,serif!important;
+  border-top:1px solid rgba(165,138,93,.85)!important;
+  border-bottom:1px solid rgba(165,138,93,.85)!important;
+  content:"✧"!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:before{
+  left:0!important;
+  border-left:1px solid rgba(165,138,93,.85)!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:after{
+  right:0!important;
+  border-right:1px solid rgba(165,138,93,.85)!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done{
+  color:#aab596!important;
+}
+@media(max-width:650px){
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{min-height:96px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{min-height:88px!important;padding:17px 28px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{min-height:32px!important;padding:5px 22px!important;font-size:.76rem!important}
+}
+</style>
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
