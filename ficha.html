@@ -2420,7 +2420,7 @@ function enterMode(mode,trigger){
     const dust=(i)=>i<unlocked-1?'<svg class="bond-dust" aria-hidden="true"><path class="bond-dust-route" id="bond-dust-route-'+token+'-'+i+'" d="M0 15 H100" fill="none" stroke="none"/>'+Array.from({length:12},(_,j)=>'<circle r="'+(j%3===0?2.1:1.35)+'" fill="#ffe7ad" opacity="0"><animateMotion dur="'+(7+j*1.17)+'s" begin="'+(-j*1.23)+'s" repeatCount="indefinite"><mpath href="#bond-dust-route-'+token+'-'+i+'"/></animateMotion><animate attributeName="opacity" values="0;'+(j%3===0?.95:.72)+';0" keyTimes="0;.22;1" dur="'+(2.2+j*.13)+'s" begin="'+(j*.31)+'s" repeatCount="indefinite"/></circle>').join('')+'</svg>':'';
     tpl.innerHTML='<div class="artifact-archive-content bond-content bond-v2"><section class="bond-nature-section"><div class="bond-nature">'+esc(a.nature||'Por descubrir.')+'</div></section><section><h3>Manifestaciones del vínculo</h3><div class="bond-manifests">'+Array.from({length:4},(_,i)=>'<button type="button" class="bond-manifest">'+esc(m[i]?.title||'Manifestación '+(i+1))+'<span class="bond-tooltip">'+esc(m[i]?.description||'Aún no se ha revelado.')+'</span></button>').join('')+'</div></section><section class="bond-prophecy"><h3>Profecía</h3><div class="bond-stars">'+names.map((n,i)=>'<div class="bond-star-cell">'+(i<5?'<span class="bond-line">'+dust(i)+'</span>':'')+'<button type="button" data-bond-star="'+i+'" data-unlocked="'+unlocked+'" class="bond-star '+(i<unlocked?'lit':'locked')+(i===unlocked-1?' selected':'')+'"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle class="star-halo" r="8"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/></svg><span>'+esc(n)+'</span></button></div>').join('')+'</div><p class="bond-prophecy-text" aria-live="polite">'+esc(p[unlocked-1]||'La estrella aún no ha pronunciado su palabra.')+'</p><template class="bond-prophecy-data">'+esc(JSON.stringify(p))+'</template></section><section class="bond-ritual"><h3>Ritual de vinculación</h3><p>Para obtener la bendición de '+esc(isRichard?'Hemólisis':'Alcurnia')+', deberás seguir sus preceptos.</p><ul class="bond-objectives">'+[first,second,third].map((done,i)=>'<li class="'+(done?'objective-done':'')+'">'+esc(missions[i]||defaults[i])+'</li>').join('')+'</ul>'+(complete?'<h4>Bendición liberada</h4><p><strong>'+esc(a.blessingName||'Bendición')+'</strong></p><p>'+esc(a.ultimateName||'')+' '+esc(a.ultimateDescription||'')+'</p>':'')+'</section></div>';
    }
-   const fitBondDust=()=>archive.querySelectorAll('.bond-dust').forEach(svg=>{const w=svg.getBoundingClientRect().width;if(w>0)svg.querySelector('.bond-dust-route').setAttribute('d','M0 15 H'+w)});
+   const fitBondDust=()=>archive.querySelectorAll('.bond-dust').forEach(svg=>{const w=svg.getBoundingClientRect().width;if(w>0){svg.setAttribute('viewBox','0 0 '+w+' 30');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('width','100%');svg.setAttribute('height','30');const route=svg.querySelector('.bond-dust-route');if(route)route.setAttribute('d','M0 15 H'+w)}});
    inner.appendChild(archive);
    requestAnimationFrame(fitBondDust);
    const bondDustObserver=new ResizeObserver(()=>{if(archive.isConnected)fitBondDust();else bondDustObserver.disconnect()});bondDustObserver.observe(archive);
@@ -3244,5 +3244,204 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
 .artifact-section,
 .artifact-archive{
   background:radial-gradient(ellipse at center,#28272d,#15161a 75%)!important;
+}
+</style>
+
+
+<style id="bond-v2-layout-refinement">
+/* Mi vínculo: jerarquía tipográfica y ritmo vertical unificados. */
+.column-detail-view:has(.bond-v2) #detailContent{
+  padding:0 3px 54px!important;
+  scrollbar-gutter:stable;
+}
+.column-detail-view:has(.bond-v2) #detailContent>.sheet-title{
+  flex:0 0 auto;
+  margin:0 0 8px!important;
+  padding:0 0 10px;
+  color:#e4c995;
+  font:700 1.18rem/1.2 Georgia,serif!important;
+  letter-spacing:.09em;
+  text-align:center;
+  text-transform:uppercase;
+}
+.bond-v2{
+  display:flex;
+  flex-direction:column;
+  gap:0!important;
+  width:100%;
+  box-sizing:border-box;
+  color:#e4c995;
+  font-family:Georgia,serif!important;
+  font-size:.84rem!important;
+  line-height:1.45!important;
+}
+.bond-v2 section{
+  flex:0 0 auto;
+  width:100%;
+  box-sizing:border-box;
+  padding:10px 0!important;
+  margin:0!important;
+  border:0!important;
+}
+.bond-v2 section+section{
+  border-top:1px solid rgba(128,107,76,.38)!important;
+}
+.bond-v2 h3{
+  margin:0 0 8px!important;
+  padding:0!important;
+  color:#d9bd8c!important;
+  font:700 .88rem/1.25 Georgia,serif!important;
+  letter-spacing:.075em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+}
+.bond-v2 p{
+  margin:5px 0!important;
+  color:#e4d7c2;
+  font:400 .82rem/1.45 Georgia,serif!important;
+  text-align:center;
+}
+.bond-v2 .bond-nature-section{
+  padding:4px 0 10px!important;
+  border-top:0!important;
+}
+.bond-v2 .bond-nature{
+  min-height:66px!important;
+  padding:10px 22px!important;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  color:#c5a879!important;
+  font:italic .84rem/1.45 Georgia,serif!important;
+  text-align:center;
+}
+.bond-v2 .bond-manifests{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0!important;
+  width:100%;
+}
+.bond-v2 .bond-manifest{
+  min-width:0;
+  min-height:34px!important;
+  padding:7px 5px!important;
+  color:#e4c995!important;
+  font:400 .78rem/1.25 Georgia,serif!important;
+  text-align:center;
+}
+.bond-v2 .bond-tooltip{
+  z-index:8;
+  padding:9px 10px!important;
+  color:#e4d7c2!important;
+  background:#19191d!important;
+  font:400 .78rem/1.45 Georgia,serif!important;
+  text-align:left;
+}
+.bond-v2 .bond-prophecy{
+  padding-top:11px!important;
+  padding-bottom:9px!important;
+  background-image:
+    radial-gradient(circle,rgba(226,205,166,.55) .45px,transparent .85px),
+    radial-gradient(circle,rgba(226,205,166,.34) .45px,transparent .85px),
+    radial-gradient(circle,rgba(226,205,166,.42) .4px,transparent .8px)!important;
+  background-size:53px 59px,79px 71px,101px 89px!important;
+  background-position:4px 8px,22px 31px,43px 16px!important;
+}
+.bond-v2 .bond-stars{
+  min-height:55px;
+  align-items:start;
+}
+.bond-v2 .bond-star{
+  min-width:0;
+  min-height:55px;
+  padding:24px 1px 0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  color:#d9bd8c!important;
+  font:400 .66rem/1.2 Georgia,serif!important;
+  text-align:center!important;
+}
+.bond-v2 .bond-star span{
+  display:block;
+  width:100%;
+  margin:0!important;
+  line-height:1.2!important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.bond-v2 .bond-star svg{
+  top:24px!important;
+  width:24px!important;
+  height:24px!important;
+}
+.bond-v2 .bond-line{
+  top:24px!important;
+  left:50%;
+  height:1px!important;
+}
+.bond-v2 .bond-dust{
+  display:block!important;
+  position:absolute!important;
+  left:0!important;
+  top:-15px!important;
+  width:100%!important;
+  height:30px!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  animation:none!important;
+}
+.bond-v2 .bond-dust circle{
+  filter:drop-shadow(0 0 2px rgba(255,215,145,.9));
+}
+.bond-v2 .bond-prophecy-text{
+  min-height:2.4em;
+  margin:5px 0 0!important;
+  font-size:.78rem!important;
+}
+.bond-v2 .bond-ritual{
+  padding-top:11px!important;
+}
+.bond-v2 .bond-ritual>p{
+  margin:4px 0 8px!important;
+}
+.bond-v2 .bond-objectives{
+  display:grid!important;
+  gap:7px!important;
+  margin:8px 0 0!important;
+  padding:0!important;
+}
+.bond-v2 .bond-objectives li{
+  min-height:38px;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  margin:0!important;
+  padding:8px 13px!important;
+  color:#d9bd8c!important;
+  font:400 .82rem/1.35 Georgia,serif!important;
+  text-align:center!important;
+}
+.bond-v2 .bond-objectives li.objective-done{
+  color:#aab596!important;
+}
+.bond-v2 h4{
+  margin:10px 0 5px!important;
+  color:#e4c995!important;
+  font:700 .84rem/1.3 Georgia,serif!important;
+  text-align:center;
+}
+@media(max-width:520px){
+  .column-detail-view:has(.bond-v2) .detail-panel{padding:14px 11px 10px!important}
+  .bond-v2{font-size:.8rem!important}
+  .bond-v2 section{padding:8px 0!important}
+  .bond-v2 h3{font-size:.82rem!important}
+  .bond-v2 .bond-star{font-size:.6rem!important}
+  .bond-v2 .bond-objectives li{font-size:.78rem!important}
 }
 </style>
