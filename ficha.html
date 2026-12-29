@@ -3027,3 +3027,40 @@ page=n;storyPart=0;showStory(false)
  }
 }
 </style>
+
+<style id="richard-four-panels">
+/* Richard: cuatro paneles hermanos visuales, sin marco contenedor. */
+.sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel)>section.artifact-richard-panel,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel>.artifact-specific-inner{
+ display:contents!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel) .artifact-section{
+ background:linear-gradient(145deg,rgba(42,38,39,.97),rgba(17,19,23,.98))!important;
+ border:1px solid #806b4c!important;outline:1px solid rgba(128,107,76,.24)!important;outline-offset:3px!important;
+ box-shadow:0 8px 24px #0006!important; border-radius:0!important;
+ padding:10px 14px!important;margin:0!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel) .artifact-section h3{
+ margin:0!important;padding:0!important;text-align:center!important;line-height:1.2!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel) .artifact-section p{
+ background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;text-align:center!important;line-height:1.35!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel) .curse-state{
+ margin:0!important;padding:0!important;text-align:center!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel)>section.artifact-blessing-panel{
+ margin:0!important;padding:10px 14px!important;gap:6px!important;overflow:visible!important;
+}
+@media(min-width:901px){
+ .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel){
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.25fr)!important;
+  gap:10px!important;overflow:visible!important;
+ }
+}
+@media(max-width:900px){
+ .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel){gap:10px!important;}
+}
+</style>
