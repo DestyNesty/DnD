@@ -2503,9 +2503,9 @@ function showGuide(){
    document.addEventListener('pointerup',finishSigilDrag,true);document.addEventListener('pointercancel',finishSigilDrag,true);
    applySecondImage();applyFirstImage();
    if(isRichard){
-    const bindRange=(id,fn)=>{const el=card.querySelector('#'+id);if(el)el.addEventListener('input',()=>{fn(Number(el.value));applySecondImage();applyFirstImage();try{localStorage.setItem(imageKey,JSON.stringify(imageSettings));localStorage.setItem(image2Key,JSON.stringify(image2Settings))}catch{}})};
-    card.querySelector('#editConstellationBackground')?.addEventListener('click',()=>{activeSigilLayer='background';const p=card.querySelector('#backgroundEditor');p.hidden=!p.hidden});
-    card.querySelector('#editConstellationLines')?.addEventListener('click',()=>{activeSigilLayer='lines';const p=card.querySelector('#linesEditor');p.hidden=!p.hidden});
+    const bindRange=(id,fn)=>{const el=app.querySelector('#'+id);if(el)el.addEventListener('input',()=>{fn(Number(el.value));applySecondImage();applyFirstImage();try{localStorage.setItem(imageKey,JSON.stringify(imageSettings));localStorage.setItem(image2Key,JSON.stringify(image2Settings))}catch{}})};
+    app.querySelector('#editConstellationBackground')?.addEventListener('click',()=>{activeSigilLayer='background';const p=app.querySelector('#backgroundEditor');p.hidden=!p.hidden});
+    app.querySelector('#editConstellationLines')?.addEventListener('click',()=>{activeSigilLayer='lines';const p=app.querySelector('#linesEditor');p.hidden=!p.hidden});
     bindRange('backgroundSize',v=>image2Settings.size=v);
     bindRange('backgroundHue',v=>image2Settings.hue=v);
     bindRange('backgroundExposure',v=>image2Settings.exposure=v);
