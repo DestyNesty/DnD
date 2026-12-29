@@ -3232,3 +3232,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
 .sheet-layout.artifact-reading-mode .artifact-main-inner:has(#openGrimoire)>.artifact-archive{position:absolute;bottom:0;left:0;right:0;width:100%;margin:0!important}
 .sheet-layout.artifact-reading-mode #openGrimoire{display:block;width:100%;text-align:center;margin:0!important}
 </style>
+
+
+<style id="unified-panel-background">
+/* Unificar el fondo de los paneles y desplegables con las cajas de Constelación y Trasfondo. */
+:root{
+  --panel:radial-gradient(ellipse at center,#28272d,#15161a 75%);
+}
+.sheet-panel,
+.column-detail-view .detail-panel,
+.artifact-section,
+.artifact-archive{
+  background:radial-gradient(ellipse at center,#28272d,#15161a 75%)!important;
+}
+</style>
