@@ -2891,3 +2891,38 @@ page=n;storyPart=0;showStory(false)
  }
 }
 </style>
+
+<style>
+/* Richard: eliminar por completo el centrado vertical que crea huecos sobre Poder y bajo Estado de conciliación. */
+@media(min-width:901px){
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel>.artifact-specific-inner{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 4px!important;
+  justify-content:flex-start!important;
+  align-content:flex-start!important;
+  gap:5px!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel .artifact-section{
+  flex:0 0 auto!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel .curse-state{
+  margin-bottom:0!important;
+ }
+}
+</style>
