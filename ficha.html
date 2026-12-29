@@ -3101,3 +3101,18 @@ page=n;storyPart=0;showStory(false)
 .artifact-archive-content h3{color:#d9bd8c;font-size:.85rem;letter-spacing:.06em;margin:14px 0 5px}
 .artifact-archive-content p{font-size:.8rem;line-height:1.45;margin:4px 0}
 </style>
+
+<style id="richard-section-entry">
+@media(prefers-reduced-motion:no-preference){
+ .sheet-layout.artifact-reading-mode.unified-entry>.right-column>section.artifact-richard-panel{
+  animation:none!important;
+ }
+ .sheet-layout.artifact-reading-mode.unified-entry>.right-column>section.artifact-richard-panel .artifact-section{
+  animation:sheet-card-rise .65s cubic-bezier(.16,1,.3,1) both!important;
+ }
+ .sheet-layout.artifact-reading-mode.unified-entry>.right-column>section.artifact-richard-panel .artifact-section:nth-child(1){animation-delay:.16s!important}
+ .sheet-layout.artifact-reading-mode.unified-entry>.right-column>section.artifact-richard-panel .artifact-section:nth-child(2){animation-delay:.24s!important}
+ .sheet-layout.artifact-reading-mode.unified-entry>.right-column>section.artifact-richard-panel .artifact-section:nth-child(3){animation-delay:.32s!important}
+ .sheet-layout.artifact-reading-mode.unified-entry>.right-column:has(>section.artifact-richard-panel)>section.artifact-blessing-panel{animation-delay:.40s!important}
+}
+</style>
