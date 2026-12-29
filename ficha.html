@@ -2493,6 +2493,106 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   }
 }
 </style>
+
+<style id="bond-layout-refine-stars-manifests-nature">
+/* Naturaleza: subir el bloque y darle más altura útil. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  min-height:122px!important;
+  margin-top:-9px!important;
+  margin-bottom:2px!important;
+  padding:0 10px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+  min-height:112px!important;
+  padding:23px 34px!important;
+  box-sizing:border-box!important;
+}
+/* Manifestaciones: dos columnas separadas solo por un eje vertical ornamental. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0!important;
+  padding:3px 0!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests:after{
+  content:none!important;
+  display:none!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests:before{
+  content:"✧"!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:50%!important;
+  top:5px!important;
+  bottom:5px!important;
+  width:1px!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#c5a879!important;
+  font:12px/1 Georgia,serif!important;
+  background:linear-gradient(to bottom,rgba(165,138,93,.12),rgba(197,168,121,.85) 22%,rgba(197,168,121,.85) 78%,rgba(165,138,93,.12))!important;
+  box-shadow:0 0 4px rgba(197,168,121,.18)!important;
+  pointer-events:none!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{
+  min-height:39px!important;
+  padding:7px 12px!important;
+  border:0!important;
+  background:transparent!important;
+}
+/* Profecía: la línea y las estrellas quedan arriba; los nombres, debajo y sin solaparse. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-stars{
+  min-height:75px!important;
+  align-items:start!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{
+  min-height:72px!important;
+  padding:39px 2px 0!important;
+  gap:3px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star svg{
+  top:4px!important;
+  width:25px!important;
+  height:25px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-line{
+  top:16px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-dust{
+  top:-23px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star span{
+  position:relative!important;
+  z-index:2!important;
+  display:block!important;
+  margin-top:0!important;
+  line-height:1.2!important;
+  text-shadow:0 1px 3px #111!important;
+}
+@media(max-width:650px){
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+    min-height:112px!important;
+    margin-top:-7px!important;
+  }
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+    min-height:104px!important;
+    padding:20px 27px!important;
+  }
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{min-height:37px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-stars{min-height:70px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-star{
+    min-height:68px!important;
+    padding-top:36px!important;
+    font-size:.62rem!important;
+  }
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-star svg{top:3px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-line{top:15px!important}
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-dust{top:-22px!important}
+}
+</style>
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
