@@ -2354,7 +2354,7 @@ function enterMode(mode,trigger){
    const inner=left.querySelector('.artifact-main-inner');
    const archive=document.createElement('div');
    archive.className='artifact-archive';
-   archive.innerHTML='<button type="button" class="sheet-title title-trigger" id="openGrimoire">VER TU VÍNCULO</button><template id="grimoireContent"><div class="artifact-archive-content bond-content"><section><h3>Naturaleza del vínculo</h3><p>Por descubrir.</p></section><section><h3>Profecía</h3><p>La profecía permanece oculta.</p></section><section><h3>Manifestaciones</h3><p>Aún no se han manifestado señales conocidas.</p></section><section><h3>Ritual de la sexta estrella</h3><p>El ritual permanece sellado hasta completar la sexta estrella de la constelación y portar el artefacto.</p></section></div></template>';
+   archive.innerHTML='<button type="button" class="sheet-title title-trigger" id="openGrimoire">VER MI VÍNCULO</button><template id="grimoireContent"><div class="artifact-archive-content bond-content"><section><h3>Naturaleza del vínculo</h3><p>Por descubrir.</p></section><section><h3>Profecía</h3><p>La profecía permanece oculta.</p></section><section><h3>Manifestaciones</h3><p>Aún no se han manifestado señales conocidas.</p></section><section><h3>Ritual de la sexta estrella</h3><p>El ritual permanece sellado hasta completar la sexta estrella de la constelación y portar el artefacto.</p></section></div></template>';
    if(artifact.gmConfigured){
     const t=archive.querySelector('template');
     const ritualStatus=artifact.ritualStatus||'sealed';
@@ -2392,7 +2392,7 @@ function enterMode(mode,trigger){
   const panel=document.createElement('section');panel.className='sheet-panel detail-panel';
   panel.style.cssText='display:flex;flex-direction:column;width:100%;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;outline:none;box-shadow:none;border:1px solid #9b7c4f;padding:18px 14px 12px';
   const content=document.createElement('div');content.id='detailContent';content.style.cssText='display:flex;flex:1 1 auto;flex-direction:column;width:100%;min-height:0;overflow:auto;box-sizing:border-box';
-  const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Tu vínculo';
+  const heading=document.createElement('h2');heading.className='sheet-title';heading.textContent='Mi vínculo';
   content.append(heading,template.content.cloneNode(true));
   const close=document.createElement('button');close.type='button';close.className='detail-bottom-close';close.setAttribute('aria-label','Volver al artefacto');close.title='Volver';close.innerHTML='<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 5l12 9L28 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
   close.addEventListener('click',()=>{source.classList.remove('has-popup');view.remove();trigger.focus()});
