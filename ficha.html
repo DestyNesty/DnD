@@ -169,6 +169,10 @@ main{padding:42px 32px 38px}
 .trait-card b{font-size:.76rem;font-weight:normal;color:#ead4ae}
 .trait-tip{display:none;position:absolute;z-index:20;left:0;top:100%;width:min(300px,90vw);padding:10px;background:#211e20;border:1px solid #a68a60;color:#e0d1b8;font-size:.7rem;line-height:1.4;box-shadow:0 8px 18px #000b}
 .trait-card:hover .trait-tip,.trait-card:focus-within .trait-tip{display:block}
+/* Rasgos: elimina la franja lateral y centra ligeramente los textos */
+.trait-card.locked-trait,.trait-card.unlocked-trait{box-shadow:none!important}
+.detail-traits .trait-card{padding-top:10px;padding-bottom:6px;align-content:center}
+.detail-traits .trait-card b{transform:translateY(2px)}
 .trait-card.locked-trait{border-color:#9b536c;background:linear-gradient(110deg,#281923,#17151d);color:#e8b6c8;box-shadow:inset 3px 0 #a64e70}.trait-card.locked-trait small,.trait-card.locked-trait b{color:#e6a9c1}.trait-card.locked-trait .trait-indicator{color:#f0a8c6}.trait-card.unlocked-trait{border-color:#668a70;background:linear-gradient(110deg,#17251e,#15191a)}.trait-card.unlocked-trait small{color:#9bc6a3}
 .inventory-panel .inventory-hint,.inventory-hint{font-size:.68rem;color:#bda985;text-align:center;margin:0 0 9px;font-style:italic;line-height:1.35}
 .inventory-preview{display:none}
