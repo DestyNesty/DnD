@@ -2305,10 +2305,10 @@ function enterMode(mode,trigger){
   left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Emblema del artefacto"><span>'+esc(artifactSymbol)+'</span><small>Emblema del artefacto</small></div><h2>'+esc(artifactSymbol+' '+artifactName)+'</h2><p class="artifact-description"><i>«'+esc(artifact.description||'Descripción pendiente.')+'»</i></p></div></section>';
   const isRichard=String(character?.name||'').toLowerCase()==='richard corell';
   const constellationName=isRichard?'Hemólisis':'Alcurnia';
-  const artifactPhrase=/^Corazón/i.test(artifactName)?'del '+artifactName:'de la '+artifactName;
-  const ultimateName=isRichard?'Bala de dios':'Poder definitivo';
+  const artifactArticle=/^Corazón/i.test(artifactName)?'El':/^Pluma/i.test(artifactName)?'La':'El';
+  const ultimateName=isRichard?'Camino 2 | Bala de dios.':'Camino 1 | Poder definitivo.';
   const ultimateDescription=isRichard?'En combate puedes tumbar a uno de tus compañeros durante un turno disparándole una bala incapacitante. Mientras dure el combate, esto te suma la misma destreza que acabar con un enemigo. Puedes hacerlo una vez por aliado.':'El poder definitivo de la constelación aún está por descubrir.';
-  right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>'+esc(artifact.power||'Por descubrir.')+'</p></div><div class="artifact-section"><h3>Acción</h3><p>'+esc(artifact.action||'Por descubrir.')+'</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="'+esc(artifact.note||'')+'">'+esc(artifact.curseTitle||('Maldición de '+artifactName.replace(/^Corazón de la /i,'').toLowerCase()))+'</h3><p>'+esc(artifact.curse||'Por descubrir.')+'</p></div></div></section><section class="sheet-panel artifact-blessing-panel"><h3>BENDICIÓN DE '+esc(constellationName)+'</h3><p class="blessing-line">La constelación te ilumina y te concede su poder a través '+esc(artifactPhrase)+'.</p><div class="blessing-ultimate"><h4>'+esc(ultimateName)+'</h4><p>'+esc(ultimateDescription)+'</p></div></section>';
+  right.innerHTML='<section class="sheet-panel artifact-specific-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>'+esc(artifact.power||'Por descubrir.')+'</p></div><div class="artifact-section"><h3>Acción</h3><p>'+esc(artifact.action||'Por descubrir.')+'</p></div><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="'+esc(artifact.note||'')+'">'+esc(artifact.curseTitle||('Maldición de '+artifactName.replace(/^Corazón de la /i,'').toLowerCase()))+'</h3><p>'+esc(artifact.curse||'Por descubrir.')+'</p></div></div></section><section class="sheet-panel artifact-blessing-panel"><h3>BENDICIÓN DE LA CONSTELACIÓN DE '+esc(constellationName.toUpperCase())+'</h3><p class="blessing-line">'+esc(artifactArticle+' '+artifactName+' canaliza el poder de la constelación de '+constellationName+'.')+'</p><div class="blessing-ultimate locked-ultimate"><h4>'+esc(ultimateName)+'</h4><p>'+esc(ultimateDescription)+'</p></div></section>';
   const curse=right.querySelector('.artifact-section.curse');
   if(curse&&artifact.progressLabel){
    const state=document.createElement('div');state.className='curse-state';
@@ -2447,7 +2447,7 @@ function showGuide(){
  try{if(token==='c749ca1c-a5ac-47f2-a0d5-43a0d2b38856'&&!localStorage.getItem(resetKey)){localStorage.removeItem(layoutKey);localStorage.removeItem('dnd-mini-stars-'+token);localStorage.setItem(resetKey,'1')}}catch{}
  let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const isRichard=String(d.name||'').toLowerCase()==='richard corell';
- const names=isRichard?['Vespera','Rubí','Sanguis','Eritria','Médula','Rubedo']:['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
+ const names=isRichard?['Vespera','Rubí','Sanguis','Eritria','Médula','Enchu-Tao']:['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
  const stars=points.map(([x,y],i)=>'<g class="guide-star '+(i<unlocked?'lit':'locked')+'" data-star="'+i+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+names[i]+'"><circle class="star-hit" r="12" fill="transparent"/><path class="star-ray" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7Z"/><circle class="star-core" r="1.5"/><path class="star-spark" d="M-7 -4l1 1 M6 4l1 1 M5 -6l1 -1"/><text class="star-name" y="17" text-anchor="middle">'+names[i]+'</text></g>').join('');
  const imageKey='dnd-sigil-settings-'+token, miniKey='dnd-mini-stars-'+token, image2Key='dnd-sigil2-settings-'+token;
  let imageSettings={x:0,y:0,width:220,height:250,brightness:1.32,opacity:1,exposure:1,hue:0};
@@ -2463,7 +2463,7 @@ function showGuide(){
  mountViewNavigation('character');bindAmbientPlayer();
  const guideLayout=app.querySelector('.guide-layout');setTimeout(()=>guideLayout?.classList.remove('unified-entry'),1500);
  const card=app.querySelector('.guide-layout .left-column .guide-card'),detail=card.querySelector('.star-detail');
- const achievements=isRichard?['Ha iniciado tu ascensión hasta Rubedo','Te consigues alinear con la habilidad de Verdugo','Te consigues despojar de tu debilidad de Ira','Te consigues alinear con la habilidad de Ira','Te consigues alinear con la habilidad de Verdugo','Rubedo te ha concedido un gran poder a través del Corazón de la Hemólisis']:['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
+ const achievements=isRichard?['Ha iniciado tu ascensión hasta Rubedo','Te consigues alinear con la habilidad de Verdugo','Te consigues despojar de tu debilidad de Ira','Te consigues alinear con la habilidad de Ira','Te consigues alinear con la habilidad de Verdugo','Enchu-Tao te ha concedido un gran poder a través del Corazón de la Hemólisis']:['Has llegado al capítulo 1','Has llegado al capítulo 2','Has llegado al capítulo 3','Has llegado al capítulo 4','Has llegado al capítulo 5','Has llegado al final de la campaña'];
   const achievementSubtitles=isRichard?['La Hemólisis ha reconocido tu sangre.','Has desbloqueado la habilidad de Verdugo.','Has conseguido despojarte de la debilidad de Ira.','Has desbloqueado la habilidad de Ira.','Has reforzado tu vínculo con el camino de Verdugo.','El Corazón de la Hemólisis te concede su bendición.']:['Ha iniciado tu ascensión hasta Thalassar','habilidad específica 1','Te consigues despojar de tu debilidad de Voto de Jesucristo','habilidad específica 2','Te consigues despojar de tu debilidad de Entre dos mundos','Entras en comunión con Pluma de la Alcurnia'];
  const all=[...card.querySelectorAll('.guide-star')];
  function select(i){all.forEach((x,j)=>{x.classList.toggle('selected',j===i);x.setAttribute('aria-pressed',String(j===i))});detail.innerHTML='<strong>'+(i<unlocked?achievements[i]:'Llega a la sesión '+(i+1)+' para alcanzar esta estrella.')+'</strong>'+'<small>'+achievementSubtitles[i]+'</small>'}
@@ -2663,5 +2663,30 @@ page=n;storyPart=0;showStory(false)
   font-size:.8rem!important;
   line-height:1.5!important;
 }
+
+</style><style>
+
+/* Artefacto: textos centrados, mismo tamaño y sin separadores internos. */
+.artifact-specific-panel .artifact-section+.artifact-section{border-top:0!important}
+.artifact-specific-panel .artifact-section h3,
+.artifact-specific-panel .artifact-section p{text-align:center!important}
+.artifact-specific-panel .artifact-section h3{font-size:.9rem!important}
+.artifact-specific-panel .artifact-section p,
+.artifact-blessing-panel .blessing-line,
+.artifact-blessing-panel .blessing-ultimate p{font-size:.8rem!important;line-height:1.5!important}
+.artifact-blessing-panel .blessing-line{border:0!important;padding-bottom:0!important}
+.artifact-blessing-panel .blessing-ultimate h4{font-size:.9rem!important}
+.artifact-blessing-panel .locked-ultimate{border:1px solid #806b4c!important;background:linear-gradient(145deg,#29231b,#191817)!important;padding:10px!important;opacity:.72!important;filter:saturate(.65)!important;box-shadow:inset 3px 0 #806b4c!important}
+.artifact-blessing-panel .locked-ultimate h4,
+.artifact-blessing-panel .locked-ultimate p{color:#b99a68!important}
+.guide-tools{display:flex;flex-direction:column;gap:7px;width:min(100%,270px);margin:10px auto 0}
+.guide-tools button{font:.78rem Georgia,serif;color:#e2c48e;background:#211d19;border:1px solid #806c4b;padding:7px 10px;cursor:pointer}
+.guide-tools .sigil-editor{display:grid;gap:8px;padding:10px;border:1px solid #806b4c;background:#171719}
+.guide-tools .sigil-editor[hidden]{display:none!important}
+.guide-tools .sigil-editor label{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;font-size:.75rem}
+.guide-tools .sigil-editor input{width:100%;accent-color:#cbb184}
+.guide-tools .sigil-editor small{color:#bca77f;text-align:center}
+.guide-constellation .guide-sigil-second{pointer-events:all;cursor:grab}
+.guide-constellation .guide-sigil-image{pointer-events:all;cursor:grab}
 
 </style></body></html>
