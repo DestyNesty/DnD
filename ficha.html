@@ -2382,7 +2382,7 @@ function enterMode(mode,trigger){
    inner.appendChild(archive);
   }
   artifact.bondCurseClear=true;
-  try{const k='dnd-bond-curse-failed-'+token;const broken=isRichard?Number(character?.states?.Vida??character?.states?.vida??30)<=0:Number(localStorage.getItem(artifact.progressKey||('dnd-curse-'+token)))>=10;if(broken||localStorage.getItem(k)==='1')artifact.bondCurseClear=false;}catch{}
+  try{const k='dnd-bond-curse-failed-'+token;const reset=String(artifact.curseReset||'');if(localStorage.getItem(k+'-reset')!==reset){localStorage.removeItem(k);localStorage.setItem(k+'-reset',reset)}const broken=isRichard?Number(character?.states?.Vida??character?.states?.vida??30)<=0:Number(localStorage.getItem(artifact.progressKey||('dnd-curse-'+token)))>=10;if(broken)localStorage.setItem(k,'1');if(broken||localStorage.getItem(k)==='1')artifact.bondCurseClear=false;}catch{}
   const constellationName=isRichard?'Hemólisis':'Alcurnia';
   const artifactArticle=/^Corazón/i.test(artifactName)?'El':/^Pluma/i.test(artifactName)?'La':'El';
     const ultimateName=(artifact.ritualFirst===true&&artifact.ritualSecond===true&&artifact.bondCurseClear===true)?(artifact.ultimateName||(isRichard?'Camino 2 | Bala de dios.':'Camino 1 | Poder definitivo.')):(isRichard?'Camino 2 | ???':'Camino 1 | ???');
@@ -2393,7 +2393,7 @@ function enterMode(mode,trigger){
    const state=document.createElement('div');state.className='curse-state';
    state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8M9 2v5l-3.5 9.2A4.2 4.2 0 0 0 9.4 22h5.2a4.2 4.2 0 0 0 3.9-5.8L15 7V2"/><path d="M7.2 15h9.6M9 7h6"/></svg></span> '+esc(artifact.progressLabel||(isRichard?'con la hemólisis':''))+'</span><span hidden></span>';
    curse.appendChild(state);
-   const refresh=()=>{let darkness=0;if(isRichard){const max=Number(character?.states?.Vida??character?.states?.vida??30);darkness=Math.max(0,Math.min(1,1-max/30));}else{let n=0;try{n=Math.max(0,Math.min(10,Number(localStorage.getItem(artifact.progressKey||('dnd-curse-'+token)))||0))}catch{}darkness=n/10;}state.style.setProperty('--curse',String(darkness));state.querySelector('.curse-pearl').style.setProperty('--dark',String(darkness));state.querySelector('.curse-pearl').title=isRichard?'Vitalidad máxima: '+(character?.states?.Vida??30):'Conciliación: '+Math.round(darkness*10)+' / 10';right.closest('.sheet')?.classList.toggle('curse-dark',darkness>=.99)};
+   const refresh=()=>{let darkness=0;if(isRichard){const max=Number(character?.states?.Vida??character?.states?.vida??30);darkness=Math.max(0,Math.min(1,1-max/30));}else{let n=0;try{n=Math.max(0,Math.min(10,Number(localStorage.getItem(artifact.progressKey||('dnd-curse-'+token)))||0))}catch{}darkness=n/10;}if(darkness>=1){try{localStorage.setItem('dnd-bond-curse-failed-'+token,'1')}catch{}}state.style.setProperty('--curse',String(darkness));state.querySelector('.curse-pearl').style.setProperty('--dark',String(darkness));state.querySelector('.curse-pearl').title=isRichard?'Vitalidad máxima: '+(character?.states?.Vida??30):'Conciliación: '+Math.round(darkness*10)+' / 10';right.closest('.sheet')?.classList.toggle('curse-dark',darkness>=.99)};
    refresh();window.addEventListener('dnd-curse-update',refresh);
   }
   const artifactButton=center.querySelector('#openArtifact');
