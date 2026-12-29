@@ -2344,9 +2344,10 @@ function enterMode(mode,trigger){
   const artifact=character?.artifact?.gmConfigured?character.artifact:isSilvaire
    ? (character?.artifact?.name==='Pluma de la Alcurnia'?character.artifact:defaultPluma)
    : (character?.artifact||defaultPluma);
+  if(artifact.gmConfigured&&artifact.active===false){left.innerHTML='<section class="sheet-panel"><h2>Artefacto inactivo</h2></section>';right.innerHTML='<section class="sheet-panel"><p>El artefacto está desactivado.</p></section>';return;}
   const artifactName=artifact.name||'Artefacto sin nombre';
   const artifactSymbol=isRichard?(artifact.symbol||'☫'):(isSilvaire?'𖡄':(artifact.symbol||character?.artifactSymbol||'𖡄'));
-  left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Emblema del artefacto"><span>'+esc(artifactSymbol)+'</span><small>Emblema del artefacto</small></div><h2>'+esc(artifactSymbol+' '+artifactName)+'</h2><p class="artifact-description"><i>«'+esc(artifact.description||'Descripción pendiente.')+'»</i></p></div></section>';
+  left.innerHTML='<section class="sheet-panel artifact-main-panel"><div class="artifact-main-inner"><div class="artifact-image" aria-label="Emblema del artefacto">'+(artifact.image?'<img src="'+esc(artifact.image)+'" alt="Ilustración del artefacto" style="width:100%;height:100%;object-fit:contain">':'<span>'+esc(artifactSymbol)+'</span><small>Emblema del artefacto</small>')+'</div><h2>'+esc(artifactSymbol+' '+artifactName)+'</h2><p class="artifact-description"><i>«'+esc(artifact.description||'Descripción pendiente.')+'»</i></p></div></section>';
   // Archivo de investigación: prototipo exclusivo de Richard.
   if(isRichard||artifact.gmConfigured){
    const panel=left.querySelector('.artifact-main-panel');
