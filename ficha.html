@@ -3544,3 +3544,63 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   }
 }
 </style>
+
+
+<style id="bond-nature-box-centering">
+/* Reconstrucción de la caja superior de Naturaleza del vínculo. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:88px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0 12px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:88px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:18px 34px!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+  float:none!important;
+  inset:auto!important;
+  color:#c5a879!important;
+  font:italic  .88rem/1.5 Georgia,serif!important;
+  text-align:center!important;
+  text-indent:0!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section:before,
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section:after{
+  position:absolute!important;
+  top:15px!important;
+  bottom:15px!important;
+  display:flex!important;
+  justify-content:space-between!important;
+  writing-mode:vertical-rl!important;
+  color:#e4c995!important;
+  font:12px Georgia,serif!important;
+  pointer-events:none!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section:before{left:2px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section:after{right:2px!important}
+@media(max-width:600px){
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section,
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{
+    min-height:80px!important;
+  }
+}
+</style>
