@@ -2522,20 +2522,17 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
   display:none!important;
 }
 .column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests:before{
-  content:"✧"!important;
+  content:""!important;
   position:absolute!important;
   z-index:2!important;
   left:50%!important;
-  top:5px!important;
-  bottom:5px!important;
-  width:1px!important;
-  transform:translateX(-50%)!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  color:#c5a879!important;
-  font:12px/1 Georgia,serif!important;
-  background:linear-gradient(to bottom,rgba(165,138,93,.12),rgba(197,168,121,.85) 22%,rgba(197,168,121,.85) 78%,rgba(165,138,93,.12))!important;
+  top:50%!important;
+  bottom:auto!important;
+  width:34px!important;
+  height:1px!important;
+  transform:translate(-50%,-50%)!important;
+  display:block!important;
+  background:linear-gradient(to right,rgba(165,138,93,.12),rgba(197,168,121,.85) 25%,rgba(197,168,121,.85) 75%,rgba(165,138,93,.12))!important;
   box-shadow:0 0 4px rgba(197,168,121,.18)!important;
   pointer-events:none!important;
 }
