@@ -4615,3 +4615,85 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
 }
 </style>
 
+
+
+<style>
+/* Silvaire y futuros artefactos: un solo marco por caja y cuatro alturas idénticas. */
+.sheet-layout.artifact-reading-mode>.right-column{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:8px!important;
+  height:var(--artifact-height)!important;
+  min-height:0!important;
+  max-height:var(--artifact-height)!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+  display:flex!important;
+  flex:1 1 0px!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:12px 14px!important;
+  box-sizing:border-box!important;
+  overflow:auto!important;
+  align-self:stretch!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel .artifact-specific-inner{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel .artifact-section,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel .artifact-section.curse{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel .artifact-section h3,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel .artifact-section p{
+  text-align:center!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+@media(max-width:900px){
+ .sheet-layout.artifact-reading-mode>.right-column{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel,
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+  flex:1 1 0px!important;
+  height:auto!important;
+  min-height:150px!important;
+ }
+}
+</style>
