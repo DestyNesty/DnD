@@ -4606,5 +4606,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   margin-top:0!important;
   padding-top:0!important;
 }
+
+/* Bajar únicamente la caja de Naturaleza y sus laterales, sin alterar el flujo de la columna. */
+.column-detail-view:has(.bond-v2) #detailContent>.bond-v2>.bond-nature-section{
+  transform:translateY(8px)!important;
+}
 </style>
 
