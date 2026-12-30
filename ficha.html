@@ -2986,12 +2986,56 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
+
+<style id="final-guide-layout-and-grimoire-alignment">
+/* La vista de constelación cabe en la ventana sin un scroll vertical residual. */
+@media(min-width:1051px){
+ .guide-page>.sheet-head{
+  padding-bottom:10px!important;
+ }
+ .sheet-layout.guide-layout{
+  height:calc(100vh - 210px)!important;
+  min-height:0!important;
+  max-height:none!important;
+ }
+ .guide-page>.view-navigation{
+  margin:6px auto 0!important;
+  padding-top:2px!important;
+ }
+}
+/* VER MI VÍNCULO comparte la línea inferior de VER TUS HAZAÑAS. */
+.sheet-layout.artifact-reading-mode .artifact-main-inner:has(#openGrimoire){
+ padding-bottom:0!important;
+}
+.sheet-layout.artifact-reading-mode .artifact-main-inner:has(#openGrimoire)>.artifact-archive{
+ bottom:0!important;
+ transform:none!important;
+}
+.sheet-layout.artifact-reading-mode #openGrimoire{
+ display:block!important;
+ width:100%!important;
+ min-height:42px!important;
+ box-sizing:border-box!important;
+ padding:12px 14px!important;
+ margin:0!important;
+ line-height:1.2!important;
+}
+/* En pantallas pequeñas la vista de guía mantiene su flujo vertical natural. */
+@media(max-width:1050px){
+ .sheet-layout.guide-layout{height:auto!important;min-height:0!important}
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
 const safeUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
-const app=document.querySelector('#app');const token=new URLSearchParams(location.search).get('p');
+const app=document.querySelector('#app');
+/* Eliminar marcadores de salto escapados que puedan quedar como texto suelto al inicio. */
+const cleanLeadingEscapedBreaks=()=>{while(app?.firstChild?.nodeType===3&&/^(?:(?:\\\\[rn])|\\s)+$/.test(app.firstChild.nodeValue||''))app.removeChild(app.firstChild)};
+if(app&&window.MutationObserver){new MutationObserver(cleanLeadingEscapedBreaks).observe(app,{childList:true});cleanLeadingEscapedBreaks()}
+const token=new URLSearchParams(location.search).get('p');
 const attrs=['Fuerza','Persuasión','Intimidación','Sigilo','Maniobra','Espectáculo','Memoria','Percepción','Salvación'];
 const WEAPON_CATALOG=[
 {className:'Asaltante',name:'Machete',type:'CaC · Penetración',damage:'20',range:'1',optimalRange:'1',effect:'Penetración'},
