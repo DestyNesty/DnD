@@ -2769,6 +2769,42 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
+
+<style id="bond-balanced-layout-final">
+/* Ritmo vertical unificado de Mi vínculo: elimina alturas y márgenes heredados. */
+.column-detail-view:has(.bond-v2) .detail-panel{padding:16px 18px 14px!important}
+.column-detail-view:has(.bond-v2) #detailContent{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;row-gap:0!important;padding:0 3px 12px!important;overflow-y:auto!important}
+.column-detail-view:has(.bond-v2) #detailContent>.sheet-title,.column-detail-view:has(.bond-v2) #detailContent>.bond-main-heading{margin:0 0 7px!important;padding:0 0 2px!important;line-height:1.25!important}
+.column-detail-view:has(.bond-v2) #detailContent>.bond-v2{margin:0!important;padding:0!important;gap:0!important}
+.column-detail-view:has(.bond-v2) .bond-v2 section{margin:0!important;padding:7px 0!important;border:0!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section{min-height:0!important;height:auto!important;margin:0!important;padding:0 2px 6px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{min-height:50px!important;height:auto!important;margin:0!important;padding:9px 22px!important;line-height:1.4!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests{margin:0!important;min-height:34px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{min-height:34px!important;padding:5px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-prophecy{padding-top:7px!important;padding-bottom:6px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-stars,.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{min-height:60px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{padding:37px 2px 0!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star svg,.column-detail-view:has(.bond-v2) .bond-v2 .bond-line{top:15px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-prophecy-text{min-height:1.8em!important;margin:3px 0 0!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-ritual{padding-top:7px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-ritual>p{margin:3px 0 6px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives{gap:5px!important;margin:5px 0 0!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{min-height:34px!important;padding:6px 12px!important;line-height:1.3!important}
+.column-detail-view:has(.bond-v2) .detail-bottom-close{position:static!important;inset:auto!important;transform:none!important;flex:none!important;margin:10px auto 0!important}
+@media(max-width:650px){
+.sheet-layout.artifact-reading-mode>.left-column,.sheet-layout.artifact-reading-mode>.left-column:has(.column-detail-view){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important}
+.sheet-layout.artifact-reading-mode .column-detail-view{position:relative!important;inset:auto!important;display:flex!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .detail-panel{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;padding:14px 12px 12px!important;overflow:visible!important}
+.sheet-layout.artifact-reading-mode .column-detail-view #detailContent{height:auto!important;max-height:none!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;padding:0 3px!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 section{padding:6px 0!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-nature-section{padding:0 2px 5px!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-stars,.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star{min-height:56px!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star{padding-top:34px!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star svg,.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-line{top:14px!important}
+.sheet-layout.artifact-reading-mode .column-detail-view .detail-bottom-close{position:static!important;bottom:auto!important;left:auto!important;transform:none!important;margin:12px auto 0!important}
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -4241,6 +4277,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   text-align:center!important;
 }
 
+</style>
 <style id="bond-isolated-final-layout">
 /* Este encabezado deja de heredar las reglas globales de h2 y .sheet-title. */
 .column-detail-view #detailContent>.bond-main-heading{
