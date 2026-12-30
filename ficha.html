@@ -3021,6 +3021,9 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  line-height:1.2!important;
 }
 /* En pantallas pequeñas la vista de guía mantiene su flujo vertical natural. */
+@media(min-width:1051px){
+ .sheet-layout.guide-layout{height:calc(100vh - 210px)!important;min-height:0!important;max-height:none!important}
+}
 @media(max-width:1050px){
  .sheet-layout.guide-layout{height:auto!important;min-height:0!important}
 }
