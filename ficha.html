@@ -3059,15 +3059,29 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 <style id="custom-text-selection">
 /* Selección de texto en la paleta dorada de DestyNesty. */
 ::selection{
-  background:rgba(185,149,97,.58)!important;
+  background:rgba(145,105,48,.72)!important;
   color:inherit!important;
   text-shadow:none!important;
 }
 ::-moz-selection{
-  background:rgba(185,149,97,.58)!important;
+  background:rgba(145,105,48,.72)!important;
   color:inherit!important;
   text-shadow:none!important;
 }
+</style>
+<style id="destynesty-custom-cursors">
+/* Cursores personalizados del paquete Paladins, alojados en assets/cursors/. */
+html,body,*{cursor:url("assets/cursors/Paladins%20Cursor%20Pack%20-%20Normal%20Select.cur"),auto!important;}
+a,button,[role="button"],input[type="button"],input[type="submit"],select,summary,label[for],.clickable{cursor:url("assets/cursors/Paladins%20Cursor%20Pack%20-%20Link.cur"),pointer!important;}
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),textarea,[contenteditable="true"],[contenteditable=""]{cursor:url("assets/cursors/text_select.cur"),text!important;}
+input[type="checkbox"],input[type="radio"]{cursor:url("assets/cursors/alt_select.cur"),pointer!important;}
+[title], [aria-label]{ }
+[draggable="true"],.draggable{cursor:url("assets/cursors/move.cur"),move!important;}
+.resize-horizontal{cursor:url("assets/cursors/horizontal_resize.cur"),ew-resize!important;}
+.resize-vertical{cursor:url("assets/cursors/vert_resize.cur"),ns-resize!important;}
+.resize-diagonal-1{cursor:url("assets/cursors/diagonal_resize1.cur"),nwse-resize!important;}
+.resize-diagonal-2{cursor:url("assets/cursors/diagonal_resize2.cur"),nesw-resize!important;}
+:disabled,[aria-disabled="true"]{cursor:url("assets/cursors/Paladins%20Cursor%20Pack%20-%20Busy.cur"),not-allowed!important;}
 </style>
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
