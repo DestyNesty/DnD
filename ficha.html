@@ -2805,6 +2805,25 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
+
+<style id="bond-centering-stars-gold-final">
+/* Centrado geométrico: los estilos genéricos del desplegable reservaban 42px a la derecha
+   y el gutter del scroll desplazaba el contenido hacia la izquierda. */
+.column-detail-view:has(.bond-v2) .detail-panel{padding-left:18px!important;padding-right:18px!important}
+.column-detail-view:has(.bond-v2) #detailContent{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important;scrollbar-gutter:auto!important}
+.column-detail-view:has(.bond-v2) #detailContent>h2,.column-detail-view:has(.bond-v2) #detailContent>.sheet-title,.column-detail-view:has(.bond-v2) #detailContent>.bond-main-heading{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;text-align:center!important;transform:none!important}
+.column-detail-view:has(.bond-v2) #detailContent>.bond-v2{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;transform:none!important}
+.column-detail-view:has(.bond-v2) .bond-v2 section,.column-detail-view:has(.bond-v2) .bond-v2 h3,.column-detail-view:has(.bond-v2) .bond-v2 p,.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests,.column-detail-view:has(.bond-v2) .bond-v2 .bond-stars{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star{padding-top:31px!important;gap:1px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star span{margin-top:0!important;line-height:1.15!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-star svg,.column-detail-view:has(.bond-v2) .bond-v2 .bond-line{top:13px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives{width:100%!important;margin-left:0!important;margin-right:0!important;padding:0!important;gap:7px!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:8px 14px 8px 30px!important;border:1px solid rgba(185,149,97,.48)!important;border-radius:2px!important;background:linear-gradient(105deg,rgba(185,149,97,.12) 0%,rgba(34,29,25,.48) 48%,rgba(185,149,97,.07) 100%)!important;box-shadow:inset 0 0 12px rgba(185,149,97,.045)!important;color:#dfc28f!important;text-decoration:none!important;transition:background .25s,border-color .25s,box-shadow .25s}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:before{content:"◇"!important;left:10px!important;color:#c6a16a!important;font:13px Georgia,serif!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done{color:#f0d7a4!important;text-decoration:none!important;border-color:rgba(207,170,105,.78)!important;background:linear-gradient(105deg,rgba(190,148,77,.34) 0%,rgba(105,78,43,.23) 48%,rgba(190,148,77,.13) 100%)!important;box-shadow:inset 0 0 16px rgba(226,190,126,.13),0 0 8px rgba(185,149,97,.08)!important}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done:before{content:"✧"!important;color:#f0d7a4!important}
+@media(max-width:650px){.sheet-layout.artifact-reading-mode .column-detail-view .detail-panel{padding-left:12px!important;padding-right:12px!important}.sheet-layout.artifact-reading-mode .column-detail-view #detailContent{padding-left:0!important;padding-right:0!important;scrollbar-gutter:auto!important}.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star{padding-top:29px!important}.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star svg,.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-line{top:12px!important}}
+</style>
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
