@@ -2869,6 +2869,36 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
+
+<style id="bond-nature-prophecy-effective">
+/* Selectores directos: Mi vínculo se renderiza dentro de .artifact-archive,
+   no dentro de .column-detail-view. */
+.artifact-archive .bond-v2 .bond-nature-section,
+.bond-v2 .bond-nature-section{
+  min-height:94px!important;
+  height:auto!important;
+  padding:0 2px 12px!important;
+  margin:0 0 7px!important;
+}
+.artifact-archive .bond-v2 .bond-nature,
+.bond-v2 .bond-nature{
+  min-height:78px!important;
+  height:auto!important;
+  padding:18px 24px!important;
+}
+.artifact-archive .bond-v2 .bond-prophecy-text,
+.bond-v2 .bond-prophecy-text{
+  margin-top:0!important;
+  min-height:2em!important;
+  font-style:italic!important;
+  line-height:1.35!important;
+}
+.artifact-archive .bond-v2 .bond-prophecy-text:before,
+.bond-v2 .bond-prophecy-text:before{content:"“"!important}
+.artifact-archive .bond-v2 .bond-prophecy-text:after,
+.bond-v2 .bond-prophecy-text:after{content:"”"!important}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
