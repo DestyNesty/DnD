@@ -2170,7 +2170,9 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .bond-content section:last-child{border-bottom:0}
 .bond-content h3{margin:0 0 7px!important;text-transform:uppercase;letter-spacing:.1em}
 .bond-content p{line-height:1.55!important}
-</style>\n<style id="bond-mission-tracking">.bond-content section{padding:10px 0;border-bottom:1px solid #66543e}.bond-content section:last-child{border-bottom:0}.bond-content h3{margin:0 0 7px;color:#d9bd8c;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase}.bond-content h4{margin:12px 0 5px;color:#e4c995;font-size:.82rem;font-weight:normal}.bond-content p{margin:5px 0;white-space:pre-wrap}.bond-content .ritual-status{color:#e4c995;font-style:italic}.bond-objectives{list-style:none;padding:0;margin:8px 0}.bond-objectives li{position:relative;padding:5px 8px 5px 24px;border-left:1px solid #806b4c;margin:5px 0}.bond-objectives li:before{content:'◇';position:absolute;left:7px;color:#b99561}.bond-objectives li.objective-done{color:#9eaa8b;text-decoration:line-through}.bond-objectives li.objective-done:before{content:'✓';color:#b6c69a}</style>\n<style>
+</style>
+<style id="bond-mission-tracking">.bond-content section{padding:10px 0;border-bottom:1px solid #66543e}.bond-content section:last-child{border-bottom:0}.bond-content h3{margin:0 0 7px;color:#d9bd8c;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase}.bond-content h4{margin:12px 0 5px;color:#e4c995;font-size:.82rem;font-weight:normal}.bond-content p{margin:5px 0;white-space:pre-wrap}.bond-content .ritual-status{color:#e4c995;font-style:italic}.bond-objectives{list-style:none;padding:0;margin:8px 0}.bond-objectives li{position:relative;padding:5px 8px 5px 24px;border-left:1px solid #806b4c;margin:5px 0}.bond-objectives li:before{content:'◇';position:absolute;left:7px;color:#b99561}.bond-objectives li.objective-done{color:#9eaa8b;text-decoration:line-through}.bond-objectives li.objective-done:before{content:'✓';color:#b6c69a}</style>
+<style>
 .bond-v2 section{padding:14px 0}.bond-v2 h3{text-align:center}.bond-nature{min-height:6em;display:grid;place-items:center;text-align:center;border:1px solid #806b4c;padding:12px;white-space:pre-wrap;box-sizing:border-box}
 .bond-manifests{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bond-manifest,.bond-star{font:inherit;color:#e4c995;background:transparent;cursor:pointer}.bond-manifest{position:relative;border:1px solid #806b4c;padding:8px}.bond-tooltip{display:none;position:absolute;z-index:5;bottom:100%;left:0;width:100%;box-sizing:border-box;background:#211c19;border:1px solid #806b4c;padding:8px;white-space:pre-wrap}.bond-manifest:hover .bond-tooltip,.bond-manifest:focus-visible .bond-tooltip,.bond-manifest.open .bond-tooltip{display:block}
 .bond-prophecy{background-image:radial-gradient(1px 1px at 12% 30%,#e5cf9d 95%,transparent),radial-gradient(1px 1px at 65% 75%,#c7a86c 95%,transparent),radial-gradient(1px 1px at 82% 18%,#e5cf9d 95%,transparent);background-size:39px 47px,53px 41px,67px 57px}
@@ -2991,12 +2993,12 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 /* La vista de constelación cabe en la ventana sin un scroll vertical residual. */
 @media(min-width:1051px){
  .guide-page>.sheet-head{
-  padding-bottom:10px!important;
+  padding-bottom:12px!important;
  }
  .sheet-layout.guide-layout{
-  height:calc(100vh - 210px)!important;
+  height:clamp(530px,calc(100vh - 150px),760px)!important;
   min-height:0!important;
-  max-height:none!important;
+  max-height:760px!important;
  }
  .guide-page>.view-navigation{
   margin:6px auto 0!important;
@@ -3021,9 +3023,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
  line-height:1.2!important;
 }
 /* En pantallas pequeñas la vista de guía mantiene su flujo vertical natural. */
-@media(min-width:1051px){
- .sheet-layout.guide-layout{height:calc(100vh - 210px)!important;min-height:0!important;max-height:none!important}
-}
+
 @media(max-width:1050px){
  .sheet-layout.guide-layout{height:auto!important;min-height:0!important}
 }
@@ -3036,7 +3036,7 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
-<style id="constellation-no-page-scroll">@media (min-width:901px){html,body{height:100%;overflow-y:hidden}body{overflow-x:hidden}}</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
