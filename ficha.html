@@ -4701,6 +4701,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
 
 <style id="artifact-four-sibling-panels">
 /* Los cuatro paneles son hermanos directos: sin contenedores ni subcajas internas. */
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+ outline:0!important;outline-offset:0!important;box-shadow:none!important;
+}
 .sheet-layout.artifact-reading-mode>.right-column{
  display:flex!important;flex-direction:column!important;gap:8px!important;
  height:var(--artifact-height)!important;max-height:var(--artifact-height)!important;
