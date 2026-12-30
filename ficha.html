@@ -3321,8 +3321,8 @@ function enterMode(mode,trigger){
   const artifactArticle=/^Corazón/i.test(artifactName)?'El':/^Pluma/i.test(artifactName)?'La':'El';
     const ultimateName=(artifact.ritualFirst===true&&artifact.ritualSecond===true&&artifact.bondCurseClear===true)?(artifact.ultimateName||(isRichard?'Camino 2 | Bala de dios.':'Camino 1 | Poder definitivo.')):(isRichard?'Camino 2 | ???':'Camino 1 | ???');
   const ultimateDescription=(artifact.ritualFirst===true&&artifact.ritualSecond===true&&artifact.bondCurseClear===true)?(artifact.ultimateDescription||'La bendición ha sido liberada.'):'La bendición se reserva a quienes completen su camino de vinculación con '+artifactArticle.toLowerCase()+' '+artifactName+'. Refuerza tu vínculo con el artefacto de la '+constellationName+' para recibirla.';
-  right.innerHTML='<section class="sheet-panel artifact-box-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Poder</h3><p>'+esc(artifact.gmConfigured?artifact.power||'Por descubrir.':isRichard?'La persona que lo equipa copia el daño recibido almacenando su propia sangre en el vial.':(artifact.power||'Por descubrir.'))+'</p></div></div></section><section class="sheet-panel artifact-box-panel"><div class="artifact-specific-inner"><div class="artifact-section"><h3>Acción</h3><p>'+esc(artifact.gmConfigured?artifact.action||'Por descubrir.':isRichard?'A través del vial puede imbuir sus armas, y transferirles la fuerza del daño que recibió, una fuerza que no se perderá mientras acierte su ataque.':(artifact.action||'Por descubrir.'))+'</p></div></div></section><section class="sheet-panel artifact-box-panel"><div class="artifact-specific-inner"><div class="artifact-section curse"><h3 tabindex="0" class="curse-help" data-tip="'+esc(artifact.note||'')+'">'+esc(artifact.gmConfigured?'Maldición':isRichard?'Maldición de la hemólisis.':(artifact.curseTitle||('Maldición de '+artifactName.replace(/^Corazón de la /i,'').toLowerCase())))+'</h3><p>'+esc(artifact.gmConfigured?artifact.curse||'Por descubrir.':isRichard?'Si un compañero es abatido, el portador comenzará a sangrar hasta que sea reanimado, y el portador reafirme el «pacto de sangre» con el Vial. Cada vez que eso pase, el portador deberá pagar el precio de la sangre, sacrificando una parte de su vitalidad para siempre.':(artifact.curse||'Por descubrir.'))+'</p></div></div></section><section class="sheet-panel artifact-blessing-panel"><h3>BENDICIÓN DE '+esc(artifact.blessingName|| (isRichard?'ARTERIS':'THALASSAR'))+'</h3><p class="blessing-line">'+esc(artifactArticle+' '+artifactName+' canaliza el brillo de la constelación.')+'</p><div class="blessing-ultimate locked-ultimate"><p><strong>'+esc(ultimateName)+'</strong> '+esc(ultimateDescription)+'</p></div></section>';
-  const curse=right.querySelector('.artifact-section.curse');
+  right.innerHTML='<section class="sheet-panel artifact-box-panel"><h3>Poder</h3><p>'+esc(artifact.gmConfigured?artifact.power||'Por descubrir.':isRichard?'La persona que lo equipa copia el daño recibido almacenando su propia sangre en el vial.':(artifact.power||'Por descubrir.'))+'</p></section><section class="sheet-panel artifact-box-panel"><h3>Acción</h3><p>'+esc(artifact.gmConfigured?artifact.action||'Por descubrir.':isRichard?'A través del vial puede imbuir sus armas, y transferirles la fuerza del daño que recibió, una fuerza que no se perderá mientras acierte su ataque.':(artifact.action||'Por descubrir.'))+'</p></section><section class="sheet-panel artifact-box-panel curse"><h3 tabindex="0" class="curse-help" data-tip="'+esc(artifact.note||'')+'">'+esc(artifact.gmConfigured?'Maldición':isRichard?'Maldición de la hemólisis.':(artifact.curseTitle||('Maldición de '+artifactName.replace(/^Corazón de la /i,'').toLowerCase())))+'</h3><p>'+esc(artifact.gmConfigured?artifact.curse||'Por descubrir.':isRichard?'Si un compañero es abatido, el portador comenzará a sangrar hasta que sea reanimado, y el portador reafirme el «pacto de sangre» con el Vial. Cada vez que eso pase, el portador deberá pagar el precio de la sangre, sacrificando una parte de su vitalidad para siempre.':(artifact.curse||'Por descubrir.'))+'</p></section><section class="sheet-panel artifact-blessing-panel"><h3>BENDICIÓN DE '+esc(artifact.blessingName|| (isRichard?'ARTERIS':'THALASSAR'))+'</h3><p class="blessing-line">'+esc(artifactArticle+' '+artifactName+' canaliza el brillo de la constelación.')+'</p><div class="blessing-ultimate locked-ultimate"><p><strong>'+esc(ultimateName)+'</strong> '+esc(ultimateDescription)+'</p></div></section>';
+  const curse=right.querySelector('.artifact-box-panel.curse');
   if(curse&&(artifact.progressLabel||isRichard)){
    const state=document.createElement('div');state.className='curse-state';
    state.innerHTML='<span>Estado de conciliación <span class="curse-pearl" aria-label="Estado de la maldición"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8M9 2v5l-3.5 9.2A4.2 4.2 0 0 0 9.4 22h5.2a4.2 4.2 0 0 0 3.9-5.8L15 7V2"/><path d="M7.2 15h9.6M9 7h6"/></svg></span> '+esc(artifact.progressLabel||(isRichard?'con la hemólisis':''))+'</span><span hidden></span>';
@@ -4694,6 +4694,45 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   flex:1 1 0px!important;
   height:auto!important;
   min-height:150px!important;
+ }
+}
+</style>
+
+
+<style id="artifact-four-sibling-panels">
+/* Los cuatro paneles son hermanos directos: sin contenedores ni subcajas internas. */
+.sheet-layout.artifact-reading-mode>.right-column{
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ height:var(--artifact-height)!important;max-height:var(--artifact-height)!important;
+ min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel,
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+ flex:1 1 0!important;width:100%!important;height:0!important;min-height:0!important;
+ max-height:none!important;margin:0!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:center!important;overflow:auto!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel{
+ padding:12px 14px!important;text-align:center!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel h3{
+ margin:0 0 7px!important;padding:0!important;text-align:center!important;
+ color:#d9bd8c!important;font-size:.9rem!important;letter-spacing:.1em!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel p{
+ margin:0!important;padding:0!important;text-align:center!important;
+ background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;
+ color:#e3d6c1!important;font-size:.8rem!important;line-height:1.5!important;
+}
+.sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel.curse{
+ position:relative!important;
+}
+@media(max-width:900px){
+ .sheet-layout.artifact-reading-mode>.right-column{height:auto!important;max-height:none!important;overflow:visible!important}
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel,
+ .sheet-layout.artifact-reading-mode>.right-column>section.artifact-blessing-panel{
+  flex:1 1 0!important;height:auto!important;min-height:150px!important;
  }
 }
 </style>
