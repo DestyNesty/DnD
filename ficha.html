@@ -3039,27 +3039,6 @@ const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 let character=null;let page=0;let showCharacterSheet=()=>{};
 const safeUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 const app=document.querySelector('#app');
-/* Quitar marcadores literales de salto al principio de cualquier texto renderizado. */
-const stripLeadingBreakMarkers=node=>{
- if(node.nodeType===3){
-  let value=node.nodeValue||'',i=0;
-  while(i<value.length){
-   if(value.charCodeAt(i)<=32){i++;continue}
-   if(value.charCodeAt(i)===92&&(value[i+1]==='n'||value[i+1]==='r')){i+=2;continue}
-   break;
-  }
-  if(i>0)node.nodeValue=value.slice(0,i).replace(/\\\\[nr]/g,'')+value.slice(i);
-  return;
- }
- if(node.nodeType===1&&node.tagName!=='SCRIPT'&&node.tagName!=='STYLE'){
-  for(const child of [...node.childNodes])stripLeadingBreakMarkers(child);
- }
-};
-const cleanRenderedBreakMarkers=()=>{if(document.body)stripLeadingBreakMarkers(document.body)};
-if(document.body&&window.MutationObserver){
- new MutationObserver(cleanRenderedBreakMarkers).observe(document.body,{childList:true,subtree:true,characterData:true});
- cleanRenderedBreakMarkers();
-}
 const token=new URLSearchParams(location.search).get('p');
 const attrs=['Fuerza','Persuasión','Intimidación','Sigilo','Maniobra','Espectáculo','Memoria','Percepción','Salvación'];
 const WEAPON_CATALOG=[
