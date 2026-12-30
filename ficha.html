@@ -2931,6 +2931,51 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 }
 </style>
 
+
+<style id="dropdown-title-and-ritual-spacing">
+/* Todos los títulos principales de desplegables usan la escala de los títulos de caja. */
+.column-detail-view .detail-panel #detailContent>.sheet-title,
+.column-detail-view .detail-panel #detailContent>h2.sheet-title{
+  all:unset!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:0 0 12px!important;
+  padding:0!important;
+  color:#d9bd8c!important;
+  font-family:Georgia,serif!important;
+  font-size:.88rem!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:.075em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+}
+/* Más aire entre el título del ritual, su explicación y el primer desafío. */
+.artifact-archive-content.bond-content.bond-v2 .bond-ritual{
+  padding-top:9px!important;
+}
+.artifact-archive-content.bond-content.bond-v2 .bond-ritual>h3{
+  margin:4px 0 11px!important;
+}
+.artifact-archive-content.bond-content.bond-v2 .bond-ritual>p{
+  margin:0 0 13px!important;
+  line-height:1.45!important;
+}
+.artifact-archive-content.bond-content.bond-v2 .bond-objectives{
+  margin-top:0!important;
+  gap:7px!important;
+}
+/* Equilibrio general de los contenidos de los demás desplegables. */
+.column-detail-view .detail-panel #detailContent>.specialist-intro{
+  margin-top:0!important;
+}
+.column-detail-view .detail-panel #detailContent>.attribute-list{
+  margin-top:10px!important;
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
