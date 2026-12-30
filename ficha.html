@@ -2824,6 +2824,31 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done:before{content:"✧"!important;color:#f0d7a4!important}
 @media(max-width:650px){.sheet-layout.artifact-reading-mode .column-detail-view .detail-panel{padding-left:12px!important;padding-right:12px!important}.sheet-layout.artifact-reading-mode .column-detail-view #detailContent{padding-left:0!important;padding-right:0!important;scrollbar-gutter:auto!important}.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star{padding-top:29px!important}.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-star svg,.sheet-layout.artifact-reading-mode .column-detail-view .bond-v2 .bond-line{top:12px!important}}
 </style>
+
+<style id="bond-ritual-compact-cards">
+/* Tarjetas de preceptos más bajas sin alterar su decoración dorada. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives{
+  gap:6px!important;
+}
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{
+  min-height:0!important;
+  height:auto!important;
+  padding:5px 12px!important;
+  line-height:1.25!important;
+}
+@media(max-width:650px){
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives{
+    gap:5px!important;
+  }
+  .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{
+    min-height:0!important;
+    height:auto!important;
+    padding:5px 10px!important;
+    line-height:1.25!important;
+  }
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
