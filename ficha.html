@@ -2899,6 +2899,38 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 .bond-v2 .bond-prophecy-text:after{content:"”"!important}
 </style>
 
+
+<style id="bond-final-spacing-balance">
+/* Ajuste final: liberar el hueco bajo Naturaleza y repartirlo en el ritual. */
+.artifact-archive-content.bond-content.bond-v2 .bond-nature-section{
+  margin-bottom:0!important;
+  padding-bottom:5px!important;
+}
+.artifact-archive-content.bond-content.bond-v2>section{
+  padding-top:6px!important;
+  padding-bottom:6px!important;
+}
+.artifact-archive-content.bond-content.bond-v2>section>h3{
+  margin-top:3px!important;
+  margin-bottom:6px!important;
+}
+.artifact-archive-content.bond-content.bond-v2 .bond-objectives{
+  margin-top:5px!important;
+  margin-bottom:4px!important;
+  gap:5px!important;
+}
+.artifact-archive-content.bond-content.bond-v2 .bond-objectives li{
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+  line-height:1.25!important;
+}
+@media(max-width:650px){
+  .sheet-layout.artifact-reading-mode .column-detail-view #detailContent{
+    padding-bottom:62px!important;
+  }
+}
+</style>
+
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
