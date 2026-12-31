@@ -150,6 +150,26 @@
  .combatant.turn-active .module-one{grid-template-columns:repeat(2,minmax(0,1fr))}
  .combatant.turn-active .module-two{grid-column:2;grid-row:4}
 }
+
+/* Acabado compacto del módulo 1 */
+.combatant.turn-active .combat-main h3 .state-label{display:none}
+.combatant.turn-active .module-one{grid-template-columns:minmax(76px,.85fr) minmax(94px,1.05fr) minmax(94px,1.05fr) minmax(42px,.48fr) minmax(0,.68fr);gap:3px}
+.combatant.turn-active .m1-wait,.combatant.turn-active .m1-heal,.combatant.turn-active .m1-attack,.combatant.turn-active .m1-damage,.combatant.turn-active .m1-injury{padding-left:3px;padding-right:3px;gap:3px}
+.combatant.turn-active .m1-wait button,.combatant.turn-active .m1-heal>button,.combatant.turn-active .m1-attack>button{font-size:.59rem;min-height:25px;padding:3px 3px;white-space:nowrap}
+.combatant.turn-active .m1-subcontrol{font-size:.53rem;min-height:18px}
+.combatant.turn-active .m1-subcontrol button{font-size:.55rem;padding:2px 4px}
+.combatant.turn-active .m1-subcontrol select{font-size:.53rem;padding:2px 1px}
+.combatant.turn-active .m1-damage{justify-content:center}
+.combatant.turn-active .m1-damage-value{display:flex;align-items:baseline;justify-content:center;gap:2px;min-height:25px}
+.combatant.turn-active .m1-damage-value strong,.combatant.turn-active .m1-damage-value input{font-size:1.55rem;font-weight:normal;line-height:1;width:38px;max-width:38px;padding:0 1px;border:0;background:transparent}
+.combatant.turn-active .m1-damage-value small{font-size:.55rem;letter-spacing:.03em}
+.combatant.turn-active .m1-damage button{font-size:.49rem;padding:2px 3px;white-space:nowrap}
+.combatant.turn-active .m1-injury{justify-content:center}
+.combatant.turn-active .m1-injury button{font-size:.48rem;padding:3px 1px;white-space:nowrap}
+.combatant.turn-active .module-two{gap:4px;padding-left:5px}
+.combatant.turn-active .m2-actions{gap:2px}
+.combatant.turn-active .m2-actions button{font-size:.53rem;padding:2px 0}
+.combatant.turn-active .artifact-control{width:58px;min-width:58px;height:58px}
 </style></head><body><main id="app"><section class="panel"><p class="muted">Consola de combate</p><p>Cargando combate…</p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -209,8 +229,8 @@ const action=active&&p.team==='ally'?'<div class="module-one">'+
 '<div class="m1-wait"><button data-wait="'+p.id+'">Ⅱ ESPERAR</button><button data-lift="'+p.id+'" class="'+(s.lift===1?'chosen':s.lift===2?'critical':'')+'">✦ LEVANTAR</button></div>'+
 '<div class="m1-heal"><button data-heal-action="'+p.id+'">＋ CURAR</button><div class="m1-subcontrol"><button data-heal-prev="'+p.id+'">‹</button><span>'+ (healItem?esc(healItem.name)+' ('+Number(healItem.quantity)+')':'Sin objetos') +'</span><button data-heal-next="'+p.id+'">›</button></div></div>'+
 '<div class="m1-attack"><button data-attack-action="'+p.id+'" class="'+(s.stage===1?'chosen':s.stage===2?'critical':s.stage>=3?'severe':'')+'">⚔ ATACAR</button><div class="m1-subcontrol"><select data-weapon-slot="'+p.id+'" title="'+esc(weaponForSlot(p,s.weaponSlot).name||'Arma seleccionada')+'"><option value="principal" '+(s.weaponSlot==='principal'?'selected':'')+'>Principal</option><option value="secundaria" '+(s.weaponSlot==='secundaria'?'selected':'')+'>Secundaria</option><option value="custom" '+(s.weaponSlot==='custom'?'selected':'')+'>Custom</option></select></div></div>'+
-(s.stage?'<div class="m1-damage"><span class="m1-xpv">× PV</span>'+(s.weaponSlot==='custom'?'<input aria-label="Daño custom" type="number" min="0" data-custom-damage="'+p.id+'" value="'+Number(s.customDamage||0)+'">':'<strong>'+esc(String(weaponForSlot(p,s.weaponSlot).damage||0))+'</strong>')+'<button data-optimal="'+p.id+'" class="'+(s.optimal?'chosen':'')+'">ÓPTIMO</button></div>':'<div class="m1-damage"><span class="m1-xpv">× PV</span><span class="muted">—</span><span class="m1-opt-placeholder">ÓPTIMO</span></div>')+
-(s.stage>1?'<div class="m1-injury"><button data-injury-part="'+p.id+'" data-part="brazos" class="'+(s.injuryPart==='brazos'?'chosen':'')+'">♢ BRAZOS</button><button data-injury-part="'+p.id+'" data-part="piernas" class="'+(s.injuryPart==='piernas'?'chosen':'')+'">♢ PIERNAS</button></div>':'<div class="m1-injury"><span>♢ BRAZOS</span><span>♢ PIERNAS</span></div>')+
+(s.stage?'<div class="m1-damage"><div class="m1-damage-value">'+(s.weaponSlot==='custom'?'<input aria-label="Daño custom" type="number" min="0" data-custom-damage="'+p.id+'" value="'+Number(s.customDamage||0)+'">':'<strong>'+esc(String(weaponForSlot(p,s.weaponSlot).damage||0))+'</strong>')+'<small>PV</small></div><button data-optimal="'+p.id+'" class="'+(s.optimal?'chosen':'')+'">ÓPTIMO</button></div>':'')+
+(s.stage>1?'<div class="m1-injury"><button data-injury-part="'+p.id+'" data-part="brazos" class="'+(s.injuryPart==='brazos'?'chosen':'')+'">♢ BRAZOS</button><button data-injury-part="'+p.id+'" data-part="piernas" class="'+(s.injuryPart==='piernas'?'chosen':'')+'">♢ PIERNAS</button></div>':'')+
 '</div>'+(s.lift?'<p class="m1-feedback">Levantar '+(s.lift===2?'crítico · 20 PV':'normal · 10 PV')+'</p>':''):'';
 const artifactAvailable=artifact.ritualFirst===true&&artifact.ritualSecond===true&&artifact.bondCurseClear!==false;
 const moduleTwo=active&&p.team==='ally'?'<div class="module-two"><div class="m2-actions"><button data-ability="'+p.id+'" '+(locked?'disabled':'')+' class="'+(s.ability===2?'critical':s.ability===1?'chosen':'')+'">HABILIDAD</button><button data-blessing="'+p.id+'" '+(locked?'disabled':'')+' class="'+(artifactAvailable?'chosen':'')+'">BENDICIÓN</button></div><button class="artifact-control '+(locked?'cursed':'')+'" data-artifact="'+p.id+'" title="'+esc((artifact.name||'Artefacto')+' · '+(curse.remaining!==null&&curse.max?curse.remaining+' | '+curse.max:'Vínculo'))+'"><span class="artifact-glyph">'+esc(artifact.symbol||p.artifactSymbol||'𖡄')+'</span><span class="curse-meter"><span style="width:'+cursePct+'%"></span></span></button></div>':'';
