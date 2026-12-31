@@ -3290,6 +3290,7 @@ function enterMode(mode,trigger){
   const artifact=character?.artifact?.gmConfigured?character.artifact:isSilvaire
    ? (character?.artifact?.name==='Pluma de la Alcurnia'?character.artifact:defaultPluma)
    : (character?.artifact||defaultPluma);
+  if(isSilvaire)artifact.curse='Efectos aparentemente permanentes de los objetos legendarios, como en el caso de la ceguera, son psicológicos y en algún momento de reconciliación con el objeto podrían ser posibles de revertirse.';
   if(artifact.gmConfigured&&artifact.active===false){left.innerHTML='<section class="sheet-panel"><h2>Artefacto inactivo</h2></section>';right.innerHTML='<section class="sheet-panel"><p>El artefacto está desactivado.</p></section>';return;}
   const artifactName=artifact.name||'Artefacto sin nombre';
   const artifactSymbol=isRichard?(artifact.symbol||'☫'):(isSilvaire?'𖡄':(artifact.symbol||character?.artifactSymbol||'𖡄'));
