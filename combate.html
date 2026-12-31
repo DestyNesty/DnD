@@ -31,6 +31,40 @@
 .action-detail label{min-width:90px;flex:1}
 .action-detail input,.action-detail select{padding:6px}
 @media(max-width:700px){.battle-columns{grid-template-columns:1fr}.combatant{grid-template-columns:52px minmax(0,1fr);padding:9px}.agility-rail{padding-right:5px}.module-one button,.module-two button{font-size:.75rem;padding:6px 7px}.module-three{grid-column:2}}
+
+/* Distribución de tarjetas según el esquema modular */
+.combat-main{display:contents}
+.combatant:not(.turn-active){grid-template-columns:64px minmax(0,1fr)}
+.combatant:not(.turn-active) .combat-main h3{grid-column:2}
+.combatant:not(.turn-active) .module-three{grid-column:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px 12px}
+.combatant:not(.turn-active) .vitals{display:contents}
+.combatant:not(.turn-active) .vitals span:first-child{grid-column:1;grid-row:1}
+.combatant:not(.turn-active) .indicators{grid-column:2;grid-row:1;margin:0}
+.combatant:not(.turn-active) .vitals span:nth-child(2){grid-column:3;grid-row:1}
+.combatant:not(.turn-active) .pv-track{grid-column:1/-1;grid-row:2;margin:0;height:8px}
+.combatant.turn-active{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);align-items:start}
+.combatant.turn-active .combat-main h3{grid-column:2/4}
+.combatant.turn-active .module-three{grid-column:2/4;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px 12px}
+.combatant.turn-active .vitals{display:contents}
+.combatant.turn-active .vitals span:first-child{grid-column:1;grid-row:1}
+.combatant.turn-active .indicators{grid-column:2;grid-row:1;margin:0}
+.combatant.turn-active .vitals span:nth-child(2){grid-column:3;grid-row:1}
+.combatant.turn-active .pv-track{grid-column:1/-1;grid-row:2;margin:0;height:8px}
+.combatant.turn-active .module-one{grid-column:2;grid-row:3;align-content:start}
+.combatant.turn-active .module-two{grid-column:3;grid-row:3;align-content:start;border-top:0;border-left:1px solid #514332;padding:8px 0 0 10px}
+.combatant.turn-active .action-detail{grid-column:2/4;grid-row:4}
+.combatant.turn-active .combat-main>.module-one:not(.module-two){min-width:0}
+.combatant.turn-active .module-two button{white-space:nowrap}
+@media(max-width:700px){
+ .combatant.turn-active{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr)}
+ .combatant.turn-active .module-one,.combatant.turn-active .module-two{flex-direction:column;align-items:stretch}
+ .combatant.turn-active .module-two{padding-left:7px}
+ .combatant:not(.turn-active) .module-three,.combatant.turn-active .module-three{grid-template-columns:1fr}
+ .combatant:not(.turn-active) .vitals span:first-child,.combatant.turn-active .vitals span:first-child,
+ .combatant:not(.turn-active) .indicators,.combatant.turn-active .indicators,
+ .combatant:not(.turn-active) .vitals span:nth-child(2),.combatant.turn-active .vitals span:nth-child(2),
+ .combatant:not(.turn-active) .pv-track,.combatant.turn-active .pv-track{grid-column:1;grid-row:auto}
+}
 </style></head><body><main id="app"><section class="panel"><p class="muted">Consola de combate</p><p>Cargando combate…</p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -92,7 +126,7 @@ const action=active&&p.team==='ally'?'<div class="module-one"><button data-wait=
 ''+
 '<div class="module-two"><button class="artifact-control '+(locked?'cursed':'')+'" data-artifact="'+p.id+'" title="'+esc(artifact.name||'Artefacto')+'"><span class="artifact-glyph">'+esc(artifact.symbol||p.artifactSymbol||'𖡄')+'</span><span><span class="curse-meter"><span style="width:'+cursePct+'%"></span></span><small>'+(curse.remaining!==null&&curse.max?curse.remaining+' | '+curse.max:'Vínculo')+'</small></span></button><button data-ability="'+p.id+'" '+(locked?'disabled':'')+' class="'+(s.ability===2?'critical':s.ability===1?'chosen':'')+'">Habilidad</button><button data-blessing="'+p.id+'" '+(locked?'disabled':'')+' class="'+(artifact.ritualFirst===true&&artifact.ritualSecond===true&&artifact.bondCurseClear!==false?'chosen':'')+'">Bendición</button></div>':'';
 const pvpct=p.maxPV?Math.max(0,Math.min(100,p.pv/p.maxPV*100)):0;
-return '<article class="combatant '+p.team+'" data-id="'+p.id+'" data-state="'+(p.incapacitated?'incapacitated':'active')+'"><aside class="agility-rail"><small>AGILIDAD</small><strong>'+Number(p.agility||0)+'</strong></aside><div class="combat-main"><h3><span>'+esc(p.name)+'</span><span class="state-label">'+(p.dead?'Muerto':p.incapacitated?'Abatido':active?'TURNO':'')+'</span></h3><div class="module-three"><div class="vitals"><span title="'+esc(armorName(p))+'">Armadura <b>'+p.armor+'</b></span><span>PV <b>'+p.pv+'/'+p.maxPV+'</b></span></div><div class="pv-track"><span style="width:'+pvpct+'%"></span></div><div class="indicators"><span class="module-caption">LESIONES</span>'+injuries+'<span class="module-caption">ESTADOS</span>'+statuses+'</div></div>'+action+(p.waiting&&p.team==='ally'?'<div class="module-one"><button data-resume="'+p.id+'" '+(p.agility<Math.max(0,...allies.filter(x=>!x.dead&&!x.incapacitated&&!x.waiting).map(x=>x.agility))?'disabled':'')+'>Reanudar turno</button></div>':'')+(p.team==='enemy'&&p.specialMoves?.length?'<button class="special" data-moves="'+p.id+'">𖣔 Movimientos</button><div class="special-list hidden" data-move-list="'+p.id+'">'+p.specialMoves.map(m=>'<p><b>'+esc(m.name)+'</b> '+esc(m.description)+'</p>').join('')+'</div>':'')+'</div></article>'
+return '<article class="combatant '+p.team+(active&&p.team==='ally'?' turn-active':'')+'" data-id="'+p.id+'" data-state="'+(p.incapacitated?'incapacitated':'active')+'"><aside class="agility-rail"><small>AGILIDAD</small><strong>'+Number(p.agility||0)+'</strong></aside><div class="combat-main"><h3><span>'+esc(p.name)+'</span><span class="state-label">'+(p.dead?'Muerto':p.incapacitated?'Abatido':active?'TURNO':'')+'</span></h3><div class="module-three"><div class="vitals"><span title="'+esc(armorName(p))+'">Armadura <b>'+p.armor+'</b></span><span>PV <b>'+p.pv+'/'+p.maxPV+'</b></span></div><div class="pv-track"><span style="width:'+pvpct+'%"></span></div><div class="indicators"><span class="module-caption">LESIONES</span>'+injuries+'<span class="module-caption">ESTADOS</span>'+statuses+'</div></div>'+action+(p.waiting&&p.team==='ally'?'<div class="module-one"><button data-resume="'+p.id+'" '+(p.agility<Math.max(0,...allies.filter(x=>!x.dead&&!x.incapacitated&&!x.waiting).map(x=>x.agility))?'disabled':'')+'>Reanudar turno</button></div>':'')+(p.team==='enemy'&&p.specialMoves?.length?'<button class="special" data-moves="'+p.id+'">𖣔 Movimientos</button><div class="special-list hidden" data-move-list="'+p.id+'">'+p.specialMoves.map(m=>'<p><b>'+esc(m.name)+'</b> '+esc(m.description)+'</p>').join('')+'</div>':'')+'</div></article>'
 }
 host.innerHTML='<div class="combat-toolbar"><div><div class="turn">RONDA '+combat.round+' · '+(g?(g.team==='ally'?'TURNO DE ALIADOS':'TURNO DE ENEMIGOS'):'SIN COMBATIENTES ACTIVOS')+'</div><p class="muted">'+(g?'Agilidad '+g.agility+' · '+g.people.map(p=>esc(p.name)).join(', '):'Todos los combatientes están incapacitados o muertos.')+'</p></div><div class="actions"><button id="prevTurn">← Atrás</button><button id="nextTurn">Siguiente turno →</button><button id="addMid">＋ Añadir enemigo</button><button id="finish" class="special">Finalizar combate</button></div></div><div class="battle-columns"><section><h2 class="side-title">ALIADOS</h2>'+allies.map(card).join('')+'</section><section><h2 class="side-title">ENEMIGOS</h2>'+enemies.map(card).join('')+(down.length?'<div class="incapacitated-list"><h3>Enemigos abatidos</h3>'+down.map(card).join('')+'</div>':'')+'</section></div><p id="globalStatus" class="status"></p>';
 host.querySelectorAll('[data-moves]').forEach(b=>b.onclick=()=>host.querySelector('[data-move-list="'+b.dataset.moves+'"]').classList.toggle('hidden'));
