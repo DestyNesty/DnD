@@ -173,6 +173,14 @@ body.scene-mode button,body.scene-mode input,body.scene-mode a{cursor:url("https
 @media(max-width:720px){.gm-shared-item{grid-template-columns:1fr 1fr}.gm-shared-item strong{grid-column:1/-1}}
 body.scene-mode .scene-menu button:not(:disabled),body.scene-mode .scene-menu button:not(:disabled) *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}</style><style id="scene-root-cursor">
 html:has(body.scene-mode){cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.svg?v=20261231") 0 28,default!important}
+</style><style id="scene-root-selection-volume-cursor">
+html.scene-mode,html.scene-mode body,html.scene-mode body *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.svg?v=20261231") 0 28,default!important}
+html.scene-mode button,html.scene-mode input,html.scene-mode a,
+html.scene-mode input.ambient-volume,
+html.scene-mode input.ambient-volume::-webkit-slider-thumb,
+html.scene-mode input.ambient-volume::-moz-range-thumb{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}
+html.scene-mode ::selection{background:rgba(196,155,88,.82)!important;color:#17151a!important;text-shadow:none!important}
+html.scene-mode ::-moz-selection{background:rgba(196,155,88,.82)!important;color:#17151a!important;text-shadow:none!important}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 
 <style>
@@ -554,16 +562,25 @@ const sceneChapterData=()=>sceneChapters()[sceneChapter-1]||{};
 async function loadScene(){try{const {data,error}=await db.rpc('dnd_public_scene');if(error)throw error;sceneData=data||{characters:[],config:{}};sceneChapter=Math.max(1,Math.min(7,Number(sceneConfig().chapter)||1));}catch(e){console.warn('No se pudo cargar el escenario',e)}home()}
 function sceneMusic(){
  const host=document.querySelector('.scene-music');if(!host)return;
- if(sceneReturnFrame){const info=sceneReturnInfo||{};host.innerHTML='<button class="ambient-toggle" aria-label="Reproducir o pausar">'+(info.playing?'Ⅱ':'▶')+'</button><span class="ambient-status">Tema de personaje | '+esc(info.title||'')+'</span><input class="ambient-volume" aria-label="Volumen" type="range" min="0" max="1" step=".05" value="'+(info.volume??.65)+'">';const send=(action,value)=>sceneReturnFrame?.contentWindow.postMessage({type:'dorsalis-audio-control',action,value},location.origin);host.querySelector('button').onclick=()=>{info.playing=!info.playing;send('toggle');host.querySelector('button').textContent=info.playing?'Ⅱ':'▶'};host.querySelector('input').oninput=e=>{info.volume=Number(e.target.value);send('volume',info.volume)};return}const ch=sceneChapterData(),url=safeUrl(ch.audio||'');
+ const ch=sceneChapterData(),url=safeUrl(ch.audio||'');
  host.innerHTML='<button type="button" class="ambient-toggle" aria-label="Reproducir o pausar">'+(scenePlaying?'Ⅱ':'▶')+'</button><span class="ambient-status">Tema de capítulo | '+esc(ch.title||'Capítulo '+sceneChapter)+'</span><input class="ambient-volume" aria-label="Volumen" type="range" min="0" max="1" step=".05" value="'+sceneVolume+'">';
  const btn=host.querySelector('button'),vol=host.querySelector('input');
- const start=()=>{if(!url)return;if(sceneReturnFrame){try{sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin)}catch{}sceneReturnFrame.remove();sceneReturnFrame=null;}if(!sceneAudio||sceneAudio.dataset.url!==url){if(sceneAudio)sceneAudio.pause();sceneAudio=new Audio(url);sceneAudio.dataset.url=url;sceneAudio.loop=true;sceneAudio.volume=0}const audio=sceneAudio;if(audio.paused)audio.play().then(()=>fadeSceneAudio(audio,sceneVolume)).catch(()=>{});};
- btn.disabled=!url;btn.onclick=()=>{if(!url)return;scenePlaying=!scenePlaying;if(scenePlaying)start();else sceneAudio?.pause();btn.textContent=scenePlaying?'Ⅱ':'▶'};
+ const start=()=>{
+  if(!url)return;
+  if(!sceneAudio||sceneAudio.dataset.url!==url){
+   if(sceneAudio)sceneAudio.pause();
+   sceneAudio=new Audio(url);sceneAudio.dataset.url=url;sceneAudio.loop=true;sceneAudio.volume=0;
+  }
+  const audio=sceneAudio;
+  if(audio.paused)audio.play().then(()=>fadeSceneAudio(audio,sceneVolume,undefined,500)).catch(()=>{});
+ };
+ btn.disabled=!url;
+ btn.onclick=()=>{if(!url)return;scenePlaying=!scenePlaying;if(scenePlaying)start();else sceneAudio?.pause();btn.textContent=scenePlaying?'Ⅱ':'▶'};
  vol.oninput=()=>{sceneVolume=Number(vol.value);if(sceneAudio)sceneAudio.volume=sceneVolume};
  if(scenePlaying&&url){start();const retry=()=>{if(scenePlaying&&sceneMode!=='ficha')start()};document.addEventListener('pointerdown',retry,{once:true});document.addEventListener('keydown',retry,{once:true})}
 }
 function sceneShell(mode){
- sceneMode=mode;document.body.classList.add('scene-mode');
+ sceneMode=mode;document.documentElement.classList.add('scene-mode');document.body.classList.add('scene-mode');
  const ch=sceneChapterData(),bg=safeUrl(ch.image||'');
  app.innerHTML='<div class="dorsalis-scene"><div class="scene-bg"></div><img class="scene-logo" src="dorsalis.png" alt="DORSALIS"><div class="scene-people"></div><div class="scene-menu scene-fade"></div><div class="scene-music"></div></div>';
  const back=app.querySelector('.scene-bg');if(bg)back.style.backgroundImage='url('+JSON.stringify(bg)+')';
@@ -586,27 +603,42 @@ function sceneLogin(button){
  const form=document.createElement('form');form.className='scene-login';form.innerHTML='<p>Solo el verdadero GM conoce la clave. Demuestra que eres él o márchate sin causar problemas.</p><input type="password" aria-label="Clave del GM" autocomplete="current-password" placeholder="Clave del GM" required><button>Entrar</button>';menu.append(form);const align=()=>{const r=button.getBoundingClientRect();form.style.top=(r.top+r.height/2)+'px'};align();window.addEventListener('resize',align,{once:true});form.querySelector('input').focus();
  form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('button');submit.disabled=true;gmKey=form.querySelector('input').value;try{await gmRequest('GET');form.innerHTML='<p>Bienvenido maestro</p>';setTimeout(()=>{master().catch(error)},700)}catch(x){gmKey='';form.classList.add('fail');form.innerHTML='<p>No posees el poder de un Maestro del Juego</p>';setTimeout(()=>{form.classList.add('retreat');setTimeout(()=>form.remove(),450)},1000)}}
 }
+let sceneCharacterTransition=false;
 function enterSceneCharacter(c,i){
- if(!c?.token)return;
- sceneMode='ficha';
- if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>{audio.pause();audio.currentTime=0})}
+ if(!c?.token||sceneCharacterTransition)return;
+ sceneCharacterTransition=true;
+ const sameCharacter=!!sceneReturnFrame&&String(sceneReturnToken||'')===String(c.token);
+ const savedFrame=sameCharacter?sceneReturnFrame:null;
+ const savedInfo=sameCharacter?(sceneReturnInfo||{}):null;
  const people=app.querySelector('.scene-people');
  people?.querySelectorAll('.scene-person').forEach((p,j)=>{if(j!==i)p.style.opacity='0';else{p.style.transform='scale(1.12)';p.classList.add('lit')}});
- if(sceneReturnFrame&&String(sceneReturnToken||'')===String(c.token)){
-  const frame=sceneReturnFrame,info=sceneReturnInfo||{};
-  sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null;sceneFrame=frame;
-  frame.style.visibility='visible';frame.style.pointerEvents='auto';frame.classList.add('ready');
-  if(info.fadeOnReturn&&info.playing)frame.contentWindow.postMessage({type:'dorsalis-fade-in'},location.origin);
-  return;
- }
- if(sceneReturnFrame){try{sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin)}catch{}sceneReturnFrame.remove();sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null}
- const frame=document.createElement('iframe');frame.className='scene-frame';frame.title='Ficha de personaje';frame.src='ficha.html?p='+encodeURIComponent(c.token)+'&scene=1';sceneFrame=frame;document.body.append(frame);frame.onload=()=>frame.classList.add('ready');
+ const afterMenuFade=()=>{
+  sceneMode='ficha';
+  if(sceneReturnFrame){
+   if(sameCharacter){
+    sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null;sceneFrame=savedFrame;
+    savedFrame.style.visibility='visible';savedFrame.style.pointerEvents='auto';savedFrame.classList.add('ready');
+    if(savedInfo?.fadeOnReturn&&savedInfo?.playing)savedFrame.contentWindow.postMessage({type:'dorsalis-fade-in'},location.origin);
+   }else{
+    try{sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin)}catch{}
+    sceneReturnFrame.remove();sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null;
+    const frame=document.createElement('iframe');frame.className='scene-frame';frame.title='Ficha de personaje';frame.src='ficha.html?p='+encodeURIComponent(c.token)+'&scene=1';sceneFrame=frame;document.body.append(frame);frame.onload=()=>frame.classList.add('ready');
+   }
+  }else{
+   const frame=document.createElement('iframe');frame.className='scene-frame';frame.title='Ficha de personaje';frame.src='ficha.html?p='+encodeURIComponent(c.token)+'&scene=1';sceneFrame=frame;document.body.append(frame);frame.onload=()=>frame.classList.add('ready');
+  }
+  sceneCharacterTransition=false;
+ };
+ if(sceneAudio&&!sceneAudio.paused){
+  const audio=sceneAudio;
+  fadeSceneAudio(audio,0,()=>{audio.pause();audio.currentTime=0;afterMenuFade()},500);
+ }else afterMenuFade();
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==sceneFrame?.contentWindow||!['dorsalis-allies','dorsalis-character-menu'].includes(e.data?.type))return;
  const frame=sceneFrame,fromCharacterMenu=e.data.type==='dorsalis-character-menu';
  const info={...e.data,fadeOnReturn:fromCharacterMenu};
- if(fromCharacterMenu&&info.playing)frame.contentWindow.postMessage({type:'dorsalis-fade-out'},location.origin);
+ if(fromCharacterMenu)frame.contentWindow.postMessage({type:'dorsalis-fade-out'},location.origin);
  const finish=()=>{
   if(sceneFrame!==frame)return;
   frame.classList.remove('ready');sceneReturnFrame=frame;sceneReturnInfo=info;
