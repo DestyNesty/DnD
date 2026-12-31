@@ -53,7 +53,8 @@
 .combatant:not(.turn-active) .module-three{grid-row:2;margin-bottom:0}
 .combatant:not(.turn-active) .agility-rail{grid-row:1/3}
 .combatant:not(.turn-active) .module-one,.combatant:not(.turn-active) .module-two,.combatant:not(.turn-active) .action-detail{display:none}
-.combatant.turn-active .module-three{margin-bottom:12px}
+.combatant.turn-active{grid-template-columns:94px minmax(0,2fr) minmax(0,1fr)}
+.combatant.turn-active .module-three{grid-column:2/4;margin-bottom:12px}
 .combatant.turn-active .module-one{grid-column:2;grid-row:3}
 .combatant.turn-active .module-two{grid-column:3;grid-row:3}
 .combatant.turn-active .action-detail{grid-column:2/4;grid-row:4}
