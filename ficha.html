@@ -3588,10 +3588,10 @@ async function refreshLiveCharacter(){
 }
 function setupCharacterRealtime(){
  if(!token||characterRealtimeChannel)return;
- characterRealtimeChannel=realtimeDb.channel('character:'+token,{config:{private:true}})
+ characterRealtimeChannel=realtimeDb.channel('character:'+token)
   .on('broadcast',{event:'character-updated'},()=>refreshLiveCharacter())
   .subscribe((status,error)=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Realtime de personaje:',error||status)});
- campaignRealtimeChannel=realtimeDb.channel('campaign:public',{config:{private:true}})
+ campaignRealtimeChannel=realtimeDb.channel('campaign:public')
   .on('broadcast',{event:'campaign-updated'},()=>refreshLiveCharacter())
   .subscribe((status,error)=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Realtime de campaña:',error||status)});
 }
