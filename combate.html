@@ -177,7 +177,7 @@
 .combatant.turn-active .m2-actions{align-items:flex-end;text-align:right}
 .combatant.turn-active .m2-actions button{text-align:right}
 </style></head><body><main id="app"><section class="panel"><p class="muted">Consola de combate</p><p>Cargando combate…</p></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const API='https://rmitcsybvepxnqtxgagf.supabase.co/functions/v1/gm-gateway',SB_URL='https://rmitcsybvepxnqtxgagf.supabase.co',SB_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 const sb=window.supabase?.createClient?window.supabase.createClient(SB_URL,SB_KEY):null,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
