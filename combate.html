@@ -176,6 +176,25 @@
 .combatant.turn-active .module-two{border-left:0;padding-left:4px;justify-content:flex-end}
 .combatant.turn-active .m2-actions{align-items:flex-end;text-align:right}
 .combatant.turn-active .m2-actions button{text-align:right}
+
+/* Corrección de desbordamiento: los módulos comparten el ancho real de la tarjeta */
+.combatant.turn-active .module-one{
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.08fr) minmax(0,1.08fr) minmax(0,.62fr) minmax(0,.68fr);
+  width:100%;min-width:0;gap:4px;
+}
+.combatant.turn-active .module-one>*{min-width:0;max-width:100%}
+.combatant.turn-active .m1-wait button,
+.combatant.turn-active .m1-heal>button,
+.combatant.turn-active .m1-attack>button{width:100%;min-width:0}
+.combatant.turn-active .m1-subcontrol{min-width:0}
+.combatant.turn-active .m1-subcontrol span{min-width:0;overflow-wrap:anywhere;text-align:center}
+.combatant.turn-active .module-two{min-width:0;gap:6px;padding-left:6px}
+.combatant.turn-active .m2-actions{min-width:0;flex:1 1 0}
+.combatant.turn-active .m2-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.combatant.turn-active .artifact-control{flex:0 0 58px}
+@media(min-width:1051px){
+  .combatant.turn-active{grid-template-columns:58px minmax(0,1.9fr) minmax(0,1fr)}
+}
 </style></head><body><main id="app"><section class="panel"><p class="muted">Consola de combate</p><p>Cargando combate…</p></section></main>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
