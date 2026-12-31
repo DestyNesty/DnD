@@ -151,8 +151,8 @@ main:has(.embedded-story){padding:0;max-width:none;width:100%}
 @media(max-width:700px){.gm-story-choice{grid-template-columns:1fr}.gm-story-choice button{justify-self:start}}
 
 </style><style id="scene-cursor-and-constellations">
-body.scene-mode,body.scene-mode *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.svg?v=20261231") 0 28,default!important}
-body.scene-mode button,body.scene-mode input,body.scene-mode a{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}
+body.scene-mode,body.scene-mode *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.png?v=20261231")  0 32,default!important}
+body.scene-mode button,body.scene-mode input,body.scene-mode a{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.png?v=20261231")  0 32,pointer!important}
 .scene-menu .menu-flourish{width:34px;height:16px;margin-right:2px}
 .scene-menu .menu-flourish.end{display:none!important}
 .scene-menu .person-choice{position:relative;display:flex;align-items:center;gap:9px}
@@ -171,14 +171,14 @@ body.scene-mode button,body.scene-mode input,body.scene-mode a{cursor:url("https
 .gm-feat-players input{width:auto;margin:0}
 .gm-chapter-feats p{margin:6px 0;color:#ead9bb}
 @media(max-width:720px){.gm-shared-item{grid-template-columns:1fr 1fr}.gm-shared-item strong{grid-column:1/-1}}
-body.scene-mode .scene-menu button:not(:disabled),body.scene-mode .scene-menu button:not(:disabled) *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}</style><style id="scene-root-cursor">
-html:has(body.scene-mode){cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.svg?v=20261231") 0 28,default!important}
+body.scene-mode .scene-menu button:not(:disabled),body.scene-mode .scene-menu button:not(:disabled) *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.png?v=20261231")  0 32,pointer!important}</style><style id="scene-root-cursor">
+html:has(body.scene-mode){cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.png?v=20261231")  0 32,default!important}
 </style><style id="scene-root-selection-volume-cursor">
-html.scene-mode,html.scene-mode body,html.scene-mode body *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.svg?v=20261231") 0 28,default!important}
+html.scene-mode,html.scene-mode body,html.scene-mode body *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.png?v=20261231")  0 32,default!important}
 html.scene-mode button,html.scene-mode input,html.scene-mode a,
 html.scene-mode input.ambient-volume,
 html.scene-mode input.ambient-volume::-webkit-slider-thumb,
-html.scene-mode input.ambient-volume::-moz-range-thumb{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}
+html.scene-mode input.ambient-volume::-moz-range-thumb{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.png?v=20261231")  0 32,pointer!important}
 html.scene-mode ::selection{background:rgba(196,155,88,.82)!important;color:#17151a!important;text-shadow:none!important}
 html.scene-mode ::-moz-selection{background:rgba(196,155,88,.82)!important;color:#17151a!important;text-shadow:none!important}
 </style></head><body><main id="app"><p>Cargando crónicas…</p></main>
@@ -716,3 +716,9 @@ function sceneEditor(){
 }
 try{if(token){location.replace('ficha.html?p='+encodeURIComponent(token)+(new URLSearchParams(location.search).get('historia')==='1'?'&historia=1':''))}else loadScene()}catch(e){app.innerHTML=header('No se pudo cargar');error(e)}
 </script></body></html>
+
+<style id="scene-cover-text-selection">
+/* En la portada no se selecciona texto, salvo el contexto del personaje enfocado. */
+.dorsalis-scene,.dorsalis-scene *{-webkit-user-select:none!important;user-select:none!important}
+.dorsalis-scene .scene-preview,.dorsalis-scene .scene-preview *{-webkit-user-select:text!important;user-select:text!important}
+</style>
