@@ -3133,8 +3133,10 @@ a,a *,button,button *,[role="button"],[role="button"] *,select,summary,label[for
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li.objective-done{color:#e3d6c1!important}
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-nature{font-size:.76rem!important;line-height:1.5!important}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
+const realtimeDb=createClient(SUPABASE_URL,SUPABASE_KEY);
 let character=null;let page=0;let showCharacterSheet=()=>{};
 const safeUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 const app=document.querySelector('#app');
@@ -3333,6 +3335,7 @@ function setupSpecialist(box){
  render();
 }
 function enterMode(mode,trigger){
+ const activeLayout=document.querySelector('.sheet-layout');if(activeLayout)activeLayout.dataset.liveMode=mode;
  if(mode==='artifact'){
   const layout=document.querySelector('.sheet-layout');
   if(!layout)return;
@@ -3533,6 +3536,66 @@ document.addEventListener('click',e=>{
 if(new URLSearchParams(location.search).get('historia')==='1')showCharacterSheet();
 if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.querySelectorAll('.effect-badge').forEach(b=>b.onclick=()=>b.classList.toggle('open'));}
 
+
+let characterRealtimeChannel=null,campaignRealtimeChannel=null,liveRefreshBusy=false,liveRefreshQueued=false;
+async function refreshLiveCharacter(){
+ if(!token)return;
+ if(liveRefreshBusy){liveRefreshQueued=true;return;}
+ liveRefreshBusy=true;
+ try{
+  const [characterResponse,sceneResponse]=await Promise.all([
+   fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_player_character',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({token})}),
+   fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_public_scene',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).catch(()=>null)
+  ]);
+  if(!characterResponse.ok)throw Error('No se pudieron actualizar los datos del personaje.');
+  const latest=await characterResponse.json();
+  if(!latest?.data)return;
+  let sceneChanged=false;
+  if(sceneResponse?.ok){
+   const scene=await sceneResponse.json();
+   const nextConfig=scene?.config||{};
+   sceneChanged=JSON.stringify(nextConfig)!==JSON.stringify(window.dndCampaignConfig||{});
+   window.dndCampaignConfig=nextConfig;
+   window.dndChapter=Math.max(1,Math.min(6,Number(nextConfig.chapter)||1));
+  }
+  const characterChanged=JSON.stringify(latest.data)!==JSON.stringify(character||{});
+  if(!characterChanged&&!sceneChanged)return;
+  const layout=app.querySelector('.sheet-layout');
+  const activeMode=layout?.dataset.liveMode||'';
+  const storyVisible=!!app.querySelector('.guide-story-text');
+  const scrollY=window.scrollY;
+  const detail=app.querySelector('#detailContent');
+  const detailScroll=detail?.scrollTop||0;
+  character=latest.data;
+  document.title='Ficha · '+(character.name||'Personaje');
+  if(layout){
+   showCharacterSheet();
+   if(activeMode)enterMode(activeMode);
+  }else{
+   showGuide();
+   if(storyVisible)showStory(false);
+  }
+  requestAnimationFrame(()=>{
+   const refreshedDetail=app.querySelector('#detailContent');
+   if(refreshedDetail)refreshedDetail.scrollTop=detailScroll;
+   window.scrollTo(0,scrollY);
+  });
+ }catch(error){console.warn('No se pudo aplicar la actualización en directo:',error)}
+ finally{
+  liveRefreshBusy=false;
+  if(liveRefreshQueued){liveRefreshQueued=false;refreshLiveCharacter();}
+ }
+}
+function setupCharacterRealtime(){
+ if(!token||characterRealtimeChannel)return;
+ characterRealtimeChannel=realtimeDb.channel('character:'+token,{config:{private:true}})
+  .on('broadcast',{event:'character-updated'},()=>refreshLiveCharacter())
+  .subscribe((status,error)=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Realtime de personaje:',error||status)});
+ campaignRealtimeChannel=realtimeDb.channel('campaign:public',{config:{private:true}})
+  .on('broadcast',{event:'campaign-updated'},()=>refreshLiveCharacter())
+  .subscribe((status,error)=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Realtime de campaña:',error||status)});
+}
+
 try{
 if(!token)throw Error('Falta el identificador de la ficha en el enlace.');
 const rpcResponse=await fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_player_character',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({token})});
@@ -3543,6 +3606,7 @@ showGuide();
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
 const inventory=(character.inventory||[]).map(x=>{if(typeof x==='string'){const m=x.trim().match(/^(.*?)(?:\s+(\d+))?$/);return {name:(m?.[1]||x).trim(),quantity:m?.[2]||'1'}}return {name:String(x?.name||''),quantity:String(x?.quantity??1)}}).filter(x=>x.name);
 let characterRef=character;
+setupCharacterRealtime();
 }catch(e){app.innerHTML='<div class="sheet-head"><div class="sheet-kicker">Crónicas · D&D</div><h1 class="sheet-name">Ficha no disponible</h1><p class="muted">'+esc(e.message||e)+'</p></div>'}
 
 function showGuide(){
