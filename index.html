@@ -171,7 +171,9 @@ body.scene-mode button,body.scene-mode input,body.scene-mode a{cursor:url("https
 .gm-feat-players input{width:auto;margin:0}
 .gm-chapter-feats p{margin:6px 0;color:#ead9bb}
 @media(max-width:720px){.gm-shared-item{grid-template-columns:1fr 1fr}.gm-shared-item strong{grid-column:1/-1}}
-body.scene-mode .scene-menu button:not(:disabled),body.scene-mode .scene-menu button:not(:disabled) *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}</style></head><body><main id="app"><p>Cargando crónicas…</p></main>
+body.scene-mode .scene-menu button:not(:disabled),body.scene-mode .scene-menu button:not(:disabled) *{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}</style><style id="scene-root-cursor">
+html:has(body.scene-mode){cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.svg?v=20261231") 0 28,default!important}
+</style></head><body><main id="app"><p>Cargando crónicas…</p></main>
 
 <style>
 body.scene-mode{background:#050a12}body.scene-mode #app{max-width:none;padding:0;margin:0} .dorsalis-scene{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#193b50,#08131f 65%,#03080e);isolation:isolate;color:#e8d4ad}
@@ -542,8 +544,8 @@ host.innerHTML='<div class="gm-editor-head"><div><p class="gm-eyebrow">FICHA ACT
 bindWeaponPickers();bindStoryBuilder(d.story||[]);document.querySelector('#cancel').onclick=()=>master(row?.id);document.querySelector('#edit').onsubmit=async e=>{e.preventDefault();const submit=e.submitter;if(submit)submit.disabled=true;try{const f=new FormData(e.target),out=structuredClone(d);e.target.querySelectorAll('[data-key]').forEach(el=>{const p=el.dataset.key.split('.');if(p[0]==='custom')return;let v=el.value;if(el.type==='number'&&v.trim()!=='')v=Number(v);if(p.length===1)out[p[0]]=v;else{out[p[0]]=out[p[0]]&&typeof out[p[0]]==='object'?out[p[0]]:{};out[p[0]][p[1]]=v}});out.credits=Math.max(0,Number(out.credits)||0);out.level=Math.max(1,Number(out.level)||1);out.experience=Math.max(0,Number(out.experience)||0);out.sessionsSurvived=Math.max(0,Number(out.sessionsSurvived)||0);out.temporaryStatuses=f.getAll('temporaryStatuses');out.feats=String(f.get('feats')||'').split('\n').map(x=>x.trim()).filter(Boolean).map(title=>({title}));out.sceneImages=JSON.parse(String(f.get('sceneImages')||'{}'));out.story=JSON.parse(String(f.get('story')||'[]'));if(!Array.isArray(out.story)||out.story.some(p=>!p||typeof p.text!=='string'||(p.choices&&!Array.isArray(p.choices))))throw Error('Formato de historia incorrecto');if(!out.sceneImages||typeof out.sceneImages!=='object'||Array.isArray(out.sceneImages))throw Error('Formato de ilustraciones incorrecto');if(out.support&&!out.secondary){out.secondary=out.support;delete out.support;}else if(out.secondary)delete out.support;for(const slot of ['main','secondary']){const w=out[slot]||{};const catalog=GM_WEAPONS.find(x=>x.name===w.name);w.rarity=catalog?.rarity||'Común';w.attackTypes=[...document.querySelectorAll('[data-attack-toggle="'+slot+'"].active')].map(x=>x.dataset.value);w.effects=[...document.querySelectorAll('[data-effect-toggle="'+slot+'"]:checked')].map(x=>x.value);w.description=String(w.description||catalog?.description||'').slice(0,40);if(slot==='secondary'){w.weaponClass=SECONDARY_WEAPON_CLASS;w.dexterity=0;}out[slot]=w;}const payload={data:out,published:f.has('published'),updated_at:new Date().toISOString()};await gmRequest('POST','',row?{...payload,id:row.id,player_token:row.player_token}:payload);await master(row?.id)}catch(x){error(x);if(submit)submit.disabled=false}}}
 
 let sceneFadeTimer=0;
-function fadeSceneAudio(audio,target,done){if(!audio){done?.();return}clearInterval(sceneFadeTimer);const from=audio.volume,start=performance.now();sceneFadeTimer=setInterval(()=>{const t=Math.min(1,(performance.now()-start)/650);audio.volume=Math.max(0,Math.min(1,from+(target-from)*t));if(t===1){clearInterval(sceneFadeTimer);done?.()}},25)}
-let sceneReturnFrame=null,sceneReturnInfo=null;
+function fadeSceneAudio(audio,target,done,duration=650){if(!audio){done?.();return}clearInterval(sceneFadeTimer);const from=audio.volume,start=performance.now();sceneFadeTimer=setInterval(()=>{const t=Math.min(1,(performance.now()-start)/duration);audio.volume=Math.max(0,Math.min(1,from+(target-from)*t));if(t===1){clearInterval(sceneFadeTimer);done?.()}},16)}
+let sceneReturnFrame=null,sceneReturnInfo=null,sceneReturnToken=null;
 let sceneData={characters:[],config:{}}, sceneMode='home', sceneChapter=1, sceneAudio=null, sceneVolume=.5, scenePlaying=true, sceneGuideIndex=0, sceneGuidePage=0, sceneFrame=null;
 const categories=['Combate','Supervivencia','Atributos','Estados','Artefactos'];
 const sceneConfig=()=>sceneData.config||{};
@@ -569,7 +571,7 @@ function sceneShell(mode){
  for(let i=0;i<6;i++){const c=sceneData.characters?.[i],p=document.createElement('div');p.className='scene-person';p.dataset.index=i;const url=safeUrl(c?.image||'');if(url){const img=document.createElement('img');img.src=url;img.alt='';p.append(img)}else{p.innerHTML='<div class="reserved" aria-label="Ilustración pendiente">◇</div>'}people.append(p)}
  sceneMusic();return {people,menu}
 }
-function home(){if(sceneReturnFrame){sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin);sceneReturnFrame.remove();sceneReturnFrame=null;sceneReturnInfo=null}const {menu}=sceneShell('home');menu.innerHTML='<button id="choose">Aventureros</button><button id="historyHome">Historia</button><button id="guideHome">Compendio</button><button id="exitHome">Salir</button>';menu.querySelectorAll('button').forEach(b=>{b.innerHTML='<svg class="menu-flourish" viewBox="0 0 34 16" aria-hidden="true"><path d="M3 8 11 3 19 11 29 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M3 4 4 6 6 7 4 8 3 10 2 8 0 7 2 6Z M11 0 12 2 14 3 12 4 11 6 10 4 8 3 10 2Z M19 7 20 9 22 10 20 11 19 13 18 11 16 10 18 9Z M29 1 30 3 32 4 30 5 29 7 28 5 26 4 28 3Z" fill="currentColor"/><circle cx="3" cy="8" r="1" fill="currentColor"/><circle cx="11" cy="3" r="1" fill="currentColor"/><circle cx="19" cy="11" r="1" fill="currentColor"/><circle cx="29" cy="5" r="1" fill="currentColor"/></svg><span>'+esc(b.textContent)+'</span>'});menu.querySelector('#choose').onclick=chooseScene;menu.querySelector('#guideHome').onclick=()=>{app.querySelector('.dorsalis-scene').classList.add('scene-leaving');setTimeout(()=>guideScene(0),400)};menu.querySelector('#exitHome').onclick=exitScene;}
+function home(){if(sceneReturnFrame){sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin);sceneReturnFrame.remove();sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null}const {menu}=sceneShell('home');menu.innerHTML='<button id="choose">Aventureros</button><button id="historyHome">Historia</button><button id="guideHome">Compendio</button><button id="exitHome">Salir</button>';menu.querySelectorAll('button').forEach(b=>{b.innerHTML='<svg class="menu-flourish" viewBox="0 0 34 16" aria-hidden="true"><path d="M3 8 11 3 19 11 29 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M3 4 4 6 6 7 4 8 3 10 2 8 0 7 2 6Z M11 0 12 2 14 3 12 4 11 6 10 4 8 3 10 2Z M19 7 20 9 22 10 20 11 19 13 18 11 16 10 18 9Z M29 1 30 3 32 4 30 5 29 7 28 5 26 4 28 3Z" fill="currentColor"/><circle cx="3" cy="8" r="1" fill="currentColor"/><circle cx="11" cy="3" r="1" fill="currentColor"/><circle cx="19" cy="11" r="1" fill="currentColor"/><circle cx="29" cy="5" r="1" fill="currentColor"/></svg><span>'+esc(b.textContent)+'</span>'});menu.querySelector('#choose').onclick=chooseScene;menu.querySelector('#guideHome').onclick=()=>{app.querySelector('.dorsalis-scene').classList.add('scene-leaving');setTimeout(()=>guideScene(0),400)};menu.querySelector('#exitHome').onclick=exitScene;}
 function chooseScene(){
  const {people,menu}=sceneShell('choose');menu.innerHTML='';
  const preview=document.createElement('aside');preview.className='scene-preview';app.querySelector('.dorsalis-scene').append(preview);
@@ -585,11 +587,34 @@ function sceneLogin(button){
  form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('button');submit.disabled=true;gmKey=form.querySelector('input').value;try{await gmRequest('GET');form.innerHTML='<p>Bienvenido maestro</p>';setTimeout(()=>{master().catch(error)},700)}catch(x){gmKey='';form.classList.add('fail');form.innerHTML='<p>No posees el poder de un Maestro del Juego</p>';setTimeout(()=>{form.classList.add('retreat');setTimeout(()=>form.remove(),450)},1000)}}
 }
 function enterSceneCharacter(c,i){
- if(!c?.token)return;if(sceneReturnFrame){sceneReturnFrame.remove();sceneReturnFrame=null}sceneMode='ficha';if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>{audio.pause();audio.currentTime=0})}
- const people=app.querySelector('.scene-people');people?.querySelectorAll('.scene-person').forEach((p,j)=>{if(j!==i)p.style.opacity='0';else{p.style.transform='scale(1.12)';p.classList.add('lit')}});
+ if(!c?.token)return;
+ sceneMode='ficha';
+ if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>{audio.pause();audio.currentTime=0})}
+ const people=app.querySelector('.scene-people');
+ people?.querySelectorAll('.scene-person').forEach((p,j)=>{if(j!==i)p.style.opacity='0';else{p.style.transform='scale(1.12)';p.classList.add('lit')}});
+ if(sceneReturnFrame&&String(sceneReturnToken||'')===String(c.token)){
+  const frame=sceneReturnFrame,info=sceneReturnInfo||{};
+  sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null;sceneFrame=frame;
+  frame.style.visibility='visible';frame.style.pointerEvents='auto';frame.classList.add('ready');
+  if(info.fadeOnReturn&&info.playing)frame.contentWindow.postMessage({type:'dorsalis-fade-in'},location.origin);
+  return;
+ }
+ if(sceneReturnFrame){try{sceneReturnFrame.contentWindow.postMessage({type:'dorsalis-stop-audio'},location.origin)}catch{}sceneReturnFrame.remove();sceneReturnFrame=null;sceneReturnInfo=null;sceneReturnToken=null}
  const frame=document.createElement('iframe');frame.className='scene-frame';frame.title='Ficha de personaje';frame.src='ficha.html?p='+encodeURIComponent(c.token)+'&scene=1';sceneFrame=frame;document.body.append(frame);frame.onload=()=>frame.classList.add('ready');
 }
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==sceneFrame?.contentWindow||e.data?.type!=='dorsalis-allies')return;const frame=sceneFrame;frame.classList.remove('ready');setTimeout(()=>{sceneReturnFrame=frame;sceneReturnInfo=e.data;frame.style.visibility='hidden';frame.style.pointerEvents='none';sceneFrame=null;chooseScene()},600)});
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==sceneFrame?.contentWindow||!['dorsalis-allies','dorsalis-character-menu'].includes(e.data?.type))return;
+ const frame=sceneFrame,fromCharacterMenu=e.data.type==='dorsalis-character-menu';
+ const info={...e.data,fadeOnReturn:fromCharacterMenu};
+ if(fromCharacterMenu&&info.playing)frame.contentWindow.postMessage({type:'dorsalis-fade-out'},location.origin);
+ const finish=()=>{
+  if(sceneFrame!==frame)return;
+  frame.classList.remove('ready');sceneReturnFrame=frame;sceneReturnInfo=info;
+  sceneReturnToken=String(info.token||new URL(frame.src,location.href).searchParams.get('p')||'');
+  frame.style.visibility='hidden';frame.style.pointerEvents='none';sceneFrame=null;chooseScene();
+ };
+ setTimeout(finish,fromCharacterMenu?500:600);
+});
 function exitScene(){const scene=app.querySelector('.dorsalis-scene');scene.classList.add('scene-black');if(sceneAudio){const audio=sceneAudio;fadeSceneAudio(audio,0,()=>audio.pause())}setTimeout(()=>{window.close();setTimeout(()=>{document.body.innerHTML='';document.body.style.background='#000'},250)},1800)}
 function guideScene(i){
  sceneMode='guide';sceneGuideIndex=i;sceneGuidePage=0;document.body.classList.add('scene-mode');
