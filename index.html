@@ -611,7 +611,7 @@ function artifactEditor(){
  const field=(key,label,value,rows=4)=>'<label>'+label+'<textarea name="'+key+'" rows="'+rows+'">'+esc(value||'')+'</textarea></label>';
  const draw=()=>{
   const row=slots[slot], a={...(defaults[slot]||{}),...(row?.data?.artifact||{})},e=esc;
-  const status=a.ritualStatus||'sealed';
+  const status=a.ritualStatus||'sealed';if(slot===0)a.curse='Efectos aparentemente permanentes de los objetos legendarios, como en el caso de la ceguera, son psicológicos y en algún momento de reconciliación con el objeto podrían ser posibles de revertirse.';
   host.innerHTML='<h2>Mi vínculo</h2><label>Seleccionar artefacto<select id="artifactSelect">'+slots.map((r,i)=>'<option value="'+i+'" '+(slot===i?'selected':'')+'>'+e(defaults[i]?.name||'Espacio reservado '+(i-1))+'</option>').join('')+'</select></label><p class="muted">'+(row?'Vinculado a: '+e(row.data?.name||''):'Espacio reservado, sin personaje asignado.')+'</p><form id="artifactGM"><fieldset '+(!row?'disabled':'')+'><h3>Identidad del artefacto</h3><label>Nombre<input name="name" value="'+e(a.name||'')+'"></label><label><input type="checkbox" name="active" '+(a.active!==false&&row?'checked':'')+'> Activado</label><label>Ilustración (URL)<input name="image" value="'+e(a.image||'')+'"></label>'+field('description','Descripción',a.description)+field('power','Poder',a.power)+field('action','Acción',a.action)+field('curse','Maldición',a.curse)+'<h3>Mi vínculo</h3>'+field('nature','Naturaleza del vínculo',a.nature)+'<button>Guardar vínculo</button></fieldset><p class="muted" id="artifactSave"></p></form>';
   const form=host.querySelector('#artifactGM');
   const extra=document.createElement('fieldset');
@@ -647,6 +647,7 @@ function inventoryEditor(){
   host.querySelectorAll('[data-item-add],[data-item-remove]').forEach(button=>button.onclick=()=>{const index=Number(button.dataset.itemAdd??button.dataset.itemRemove),delta=Math.max(1,Number(host.querySelector('[data-item-amount="'+index+'"]').value)||1),items=inventory.items.map((x,i)=>i===index?{...x,quantity:Math.max(0,x.quantity+(button.hasAttribute('data-item-add')?delta:-delta))}:x);persist({...inventory,items})});
  };
  render();
+ if(!sceneConfig().inventory)saveCampaignConfig({...sceneConfig(),inventory}).catch(e=>{const status=host.querySelector('#sharedInventoryStatus');if(status)status.textContent=e.message});
 }
 function sceneEditor(){
  const host=document.querySelector('#gm-editor'),cfg=sceneConfig(),chapters=sceneChapters(),guide=cfg.guide||[];
