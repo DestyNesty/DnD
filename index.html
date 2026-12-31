@@ -456,6 +456,18 @@ async function gmRequest(method,path='',payload){
  });
  const result=await response.json().catch(()=>({error:'Respuesta no válida del servidor'}));
  if(!response.ok)throw Error(result.error||'No se pudo completar la operación');
+ if(method==='POST'&&payload?.player_token){
+  const notices=[{topic:'character:'+payload.player_token,event:'character-updated'}];
+  if(payload.data?.campaignScene)notices.push({topic:'campaign:public',event:'campaign-updated'});
+  await Promise.all(notices.map(async notice=>{
+   const channel=db.channel(notice.topic);
+   try{
+    const status=await channel.send({type:'broadcast',event:notice.event,payload:{updated_at:payload.updated_at||new Date().toISOString()}});
+    if(status!=='ok')console.warn('No se pudo enviar el aviso Realtime:',notice.topic,status);
+   }catch(notifyError){console.warn('No se pudo enviar el aviso Realtime:',notifyError)}
+   finally{await db.removeChannel(channel)}
+  }));
+ }
  return result;
 }
 const WEAPON_CLASSES=['Asaltante','Duelista','Pistolero','Apoyo','Juggernaut','Francotirador'];
