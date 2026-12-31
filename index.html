@@ -155,7 +155,7 @@ body.scene-mode,body.scene-mode *{cursor:url("https://destynesty.github.io/DnD/a
 body.scene-mode button,body.scene-mode input,body.scene-mode a{cursor:url("https://destynesty.github.io/DnD/assets/cursors/link.svg?v=20261231") 0 28,pointer!important}
 .scene-menu .menu-flourish{width:34px;height:16px;margin-right:2px}
 .scene-menu .menu-flourish.end{display:none!important}
-.scene-menu .person-choice{display:flex;align-items:center;gap:9px}
+.scene-menu .person-choice{position:relative;display:flex;align-items:center;gap:9px}
 .choice-glyph{position:relative;display:inline-grid;place-items:center;min-width:24px;font-size:1.15rem;color:#d9bd8c;text-shadow:0 0 8px #c59a53}
 .choice-name{position:relative}
 .glyph-dust{position:absolute;left:2px;top:50%;width:26px;height:26px;transform:translateY(-50%);pointer-events:none;animation:glyphOrbit 7s linear infinite}
@@ -604,7 +604,7 @@ function artifactEditor(){
  const find=name=>rows.find(r=>String(r.data?.name||'').toLowerCase().includes(name));
  const slots=[find('savière')||find('saviere'),find('richard'),null,null,null,null];
  const defaults=[
-  {name:'Pluma de la Alcurnia',symbol:'𖡄',active:true,description:'Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.',power:'La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.',action:'A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.',curse:'Si el portador no es quien levanta a un compañero, la pluma absorberá parte de su propia sangre para restaurar su vitalidad. Cada vez que esto sucede, la sangre se oscurece y se vuelve más pesada. Si se oscurece del todo, la visión del portador también lo hará.',blessingName:'Thalassar'},
+  {name:'Pluma de la Alcurnia',symbol:'𖡄',active:true,description:'Una pluma blanca bañada en la sangre del mesías. Se dobla al presenciar un alma agonizante.',power:'La persona que la equipa puede crear un recuerdo del último estado vital de un compañero.',action:'A través de la pluma puede restaurar la salud anterior de un compañero o de sí mismo, pero quien la recibe debe estar preparado para beber de su sangre.',curse:'Efectos aparentemente permanentes de los objetos legendarios, como en el caso de la ceguera, son psicológicos y en algún momento de reconciliación con el objeto podrían ser posibles de revertirse.',blessingName:'Thalassar'},
   {name:'Corazón de la Hemólisis',symbol:'☫',active:true,power:'La persona que lo equipa copia el daño recibido almacenando su propia sangre en el vial.',action:'A través del vial puede imbuir sus armas, y transferirles la fuerza del daño que recibió, una fuerza que no se perderá mientras acierte su ataque.',curse:'Si un compañero es abatido, el portador comenzará a sangrar hasta que sea reanimado, y el portador reafirme el «pacto de sangre» con el Vial. Cada vez que eso pase, el portador deberá pagar el precio de la sangre, sacrificando una parte de su vitalidad para siempre.',prophecy:'Visiones y fragmentos del destino del portador, ligados a la maldición de la Hemólisis.',blessingName:'Arteris'}
  ];
  let slot=0;
