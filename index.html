@@ -636,17 +636,23 @@ function enterSceneCharacter(c,i){
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!['dorsalis-allies','dorsalis-character-menu'].includes(e.data?.type))return;
- const frame=(sceneFrame?.contentWindow===e.source?sceneFrame:[...document.querySelectorAll('iframe.scene-frame')].find(candidate=>candidate.contentWindow===e.source));
- if(!frame)return;
- sceneFrame=frame;
+ // Resolver el iframe por su ventana emisora, sin depender de sceneFrame.
+ const frame=Array.from(document.querySelectorAll('iframe')).find(candidate=>candidate.contentWindow===e.source);
+ if(!frame||!frame.isConnected)return;
  const fromCharacterMenu=e.data.type==='dorsalis-character-menu';
  const info={...e.data,fadeOnReturn:fromCharacterMenu};
+ sceneFrame=frame;
  if(fromCharacterMenu)frame.contentWindow.postMessage({type:'dorsalis-fade-out'},location.origin);
  const finish=()=>{
-  if(sceneFrame!==frame)return;
-  frame.classList.remove('ready');sceneReturnFrame=frame;sceneReturnInfo=info;
+  if(!frame.isConnected)return;
+  frame.classList.remove('ready');
+  sceneReturnFrame=frame;
+  sceneReturnInfo=info;
   sceneReturnToken=String(info.token||new URL(frame.src,location.href).searchParams.get('p')||'');
-  frame.style.visibility='hidden';frame.style.pointerEvents='none';sceneFrame=null;chooseScene();
+  frame.style.visibility='hidden';
+  frame.style.pointerEvents='none';
+  if(sceneFrame===frame)sceneFrame=null;
+  chooseScene();
  };
  setTimeout(finish,fromCharacterMenu?500:600);
 });
