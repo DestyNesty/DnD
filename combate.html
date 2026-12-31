@@ -62,8 +62,8 @@ const participants=selected.map(r=>{const d=r.data||{},s=d.states||{};return {id
 combat={active:true,round:1,groupIndex:0,participants,turnUndo:[],startedAt:new Date().toISOString()};combat.turnStartSnapshot=snapshot();persist();tab='combat';render()};}
 function roman(n){return ['I','II','III','IV','V','VI','VII','VIII','IX','X'][n-1]||String(n)}
 function activeGroups(){if(!combat)return[];const groups=[];for(const team of ['ally','enemy']){const list=combat.participants.filter(p=>p.team===team&&!p.dead&&!p.incapacitated&&!p.waiting&&p.pv>0).sort((a,b)=>b.agility-a.agility);for(const p of list){let g=groups.find(x=>x.team===team&&x.agility===p.agility);if(!g){g={team,agility:p.agility,people:[]};groups.push(g)}g.people.push(p)}}return groups}
-function snapshot(){return {round:combat.round,groupIndex:combat.groupIndex,participants:structuredClone(combat.participants)}}
-function applySnapshot(s){combat.round=s.round;combat.groupIndex=s.groupIndex;combat.participants=structuredClone(s.participants);combat.lastActionSnapshot=null;persist();render()}
+function snapshot(){return {round:combat.round,groupIndex:combat.groupIndex,participants:structuredClone(combat.participants),actionSelections:structuredClone(combat.actionSelections||{})}}
+function applySnapshot(s){combat.round=s.round;combat.groupIndex=s.groupIndex;combat.participants=structuredClone(s.participants);combat.actionSelections=structuredClone(s.actionSelections||{});combat.lastActionSnapshot=null;persist();render()}
 function applyEndTurnBleeding(){combat.participants.forEach(p=>{if(p.bleeding&&!p.dead){p.pv=Math.max(0,p.pv-5);if(p.pv<=0)p.incapacitated=true}})}
 function nextTurn(){const groups=activeGroups();if(!groups.length)return;combat.turnUndo.push(structuredClone(combat.turnStartSnapshot||snapshot()));applyEndTurnBleeding();if(combat.groupIndex+1>=groups.length){combat.round++;combat.groupIndex=0}else combat.groupIndex++;combat.turnStartSnapshot=snapshot();persist();render()}
 function previousTurn(){if(!combat.turnUndo.length)return;const s=combat.turnUndo.pop();applySnapshot(s);combat.turnStartSnapshot=snapshot();persist();render()}
