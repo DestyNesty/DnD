@@ -108,6 +108,48 @@
  .m2-actions{min-width:80px}
  .artifact-control{width:76px;min-width:76px;height:76px}
 }
+
+/* Ajuste de escala: conservar el esquema y reducir proporciones para que quepa en cada columna */
+.combatant.turn-active{grid-template-columns:58px minmax(0,2fr) minmax(0,1fr);column-gap:8px;row-gap:0;padding:9px 10px}
+.combatant.turn-active .combat-main{min-width:0}
+.combatant.turn-active .combat-main h3{font-size:1.05rem;padding:0 0 4px;line-height:1.15}
+.combatant.turn-active .combat-main h3 .state-label{font-size:.62rem}
+.combatant.turn-active .module-three{grid-column:2/4;gap:4px 8px;margin-bottom:7px;grid-template-columns:minmax(85px,1fr) minmax(0,3fr) minmax(58px,.8fr);grid-template-rows:auto 5px}
+.combatant.turn-active .vitals,.combatant.turn-active .indicators{font-size:.72rem}
+.combatant.turn-active .module-caption{font-size:.58rem}
+.combatant.turn-active .indicator{width:15px;height:15px;min-width:15px}
+.combatant.turn-active .pv-track{height:5px}
+.combatant.turn-active .module-one{grid-column:2;grid-row:3;grid-template-columns:minmax(65px,.85fr) minmax(82px,1.1fr) minmax(82px,1.1fr) minmax(48px,.65fr) minmax(52px,.7fr);gap:4px;padding:5px 5px 1px 0}
+.combatant.turn-active .m1-wait,.combatant.turn-active .m1-heal,.combatant.turn-active .m1-attack,.combatant.turn-active .m1-damage,.combatant.turn-active .m1-injury{gap:4px;padding:1px 4px}
+.combatant.turn-active .m1-wait button,.combatant.turn-active .m1-heal>button,.combatant.turn-active .m1-attack>button{min-height:27px;font-size:.66rem;padding:4px 5px}
+.combatant.turn-active .m1-subcontrol{min-height:20px;gap:2px;font-size:.58rem}
+.combatant.turn-active .m1-subcontrol button{font-size:.65rem;padding:3px 5px}
+.combatant.turn-active .m1-subcontrol select{font-size:.58rem;padding:3px 2px;max-width:100%}
+.combatant.turn-active .m1-xpv{font-size:.68rem}
+.combatant.turn-active .m1-damage strong,.combatant.turn-active .m1-damage input{font-size:.72rem;max-width:48px}
+.combatant.turn-active .m1-damage button,.combatant.turn-active .m1-opt-placeholder{font-size:.5rem;padding:3px}
+.combatant.turn-active .m1-injury button,.combatant.turn-active .m1-injury span{font-size:.52rem;padding:3px 1px}
+.combatant.turn-active .module-two{grid-column:3;grid-row:3;gap:5px;padding:5px 0 1px 7px;min-width:0}
+.combatant.turn-active .m2-actions{min-width:0;flex:1;gap:4px}
+.combatant.turn-active .m2-actions button{font-size:.58rem;padding:3px 1px;white-space:normal}
+.combatant.turn-active .artifact-control{width:64px;min-width:64px;height:64px;padding:5px;gap:5px}
+.combatant.turn-active .artifact-glyph{font-size:1.45rem}
+.combatant.turn-active .artifact-control .curse-meter{height:4px}
+.combatant.turn-active .agility-rail small{font-size:.55rem}
+.combatant.turn-active .agility-rail strong{font-size:1.35rem}
+@media(max-width:1050px){
+ .combatant.turn-active{grid-template-columns:50px minmax(0,1fr)}
+ .combatant.turn-active .module-one{grid-column:2;grid-row:3;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ .combatant.turn-active .module-two{grid-column:2;grid-row:4;border:0;border-top:1px solid #514332;padding:6px 0 0;justify-content:flex-start}
+ .combatant.turn-active .m2-actions{flex:0 1 105px}
+}
+@media(max-width:700px){
+ .combatant.turn-active{grid-template-columns:42px minmax(0,1fr);padding:7px}
+ .combatant.turn-active .module-three{grid-column:2;grid-template-columns:1fr;grid-template-rows:auto auto auto auto;gap:4px}
+ .combatant.turn-active .module-three .vitals span:first-child,.combatant.turn-active .module-three .indicators,.combatant.turn-active .module-three .vitals span:nth-child(2),.combatant.turn-active .module-three .pv-track{grid-column:1;grid-row:auto}
+ .combatant.turn-active .module-one{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .combatant.turn-active .module-two{grid-column:2;grid-row:4}
+}
 </style></head><body><main id="app"><section class="panel"><p class="muted">Consola de combate</p><p>Cargando combate…</p></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
