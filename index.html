@@ -635,8 +635,11 @@ function enterSceneCharacter(c,i){
  }else afterMenuFade();
 }
 window.addEventListener('message',e=>{
- if(e.origin!==location.origin||e.source!==sceneFrame?.contentWindow||!['dorsalis-allies','dorsalis-character-menu'].includes(e.data?.type))return;
- const frame=sceneFrame,fromCharacterMenu=e.data.type==='dorsalis-character-menu';
+ if(e.origin!==location.origin||!['dorsalis-allies','dorsalis-character-menu'].includes(e.data?.type))return;
+ const frame=(sceneFrame?.contentWindow===e.source?sceneFrame:[...document.querySelectorAll('iframe.scene-frame')].find(candidate=>candidate.contentWindow===e.source));
+ if(!frame)return;
+ sceneFrame=frame;
+ const fromCharacterMenu=e.data.type==='dorsalis-character-menu';
  const info={...e.data,fadeOnReturn:fromCharacterMenu};
  if(fromCharacterMenu)frame.contentWindow.postMessage({type:'dorsalis-fade-out'},location.origin);
  const finish=()=>{
