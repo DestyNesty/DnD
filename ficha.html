@@ -3863,7 +3863,33 @@ page=n;storyPart=0;showStory(false)
 .blessing-ultimate p strong{color:#e4c995;font-weight:bold}
 </style><script>
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]');if(b){const root=b.closest('.bond-v2'),i=Number(b.dataset.bondStar),u=Number(b.dataset.unlocked);let p=[];try{p=JSON.parse(root.querySelector('.bond-prophecy-data').content.textContent)}catch{}root.querySelectorAll('[data-bond-star]').forEach(x=>x.classList.toggle('selected',x===b));root.querySelector('.bond-prophecy-text').textContent=i<u?(p[i]||'La estrella aún no ha pronunciado su palabra.'):'Las estrellas guardan silencio. Aún no conoces la profecía completa.'}const m=e.target.closest('.bond-manifest');if(m)m.classList.toggle('open')});
-</script></body></html>
+</script>
+<style id="bond-nature-open-top-bottom-and-background-cursor">
+/* Naturaleza: conservar los laterales y los remates verticales, sin líneas horizontales. */
+.artifact-archive-content.bond-content.bond-v2 .bond-nature{
+  border-top:0!important;
+  border-bottom:0!important;
+  border-left:1px solid rgba(165,138,93,.72)!important;
+  border-right:1px solid rgba(165,138,93,.72)!important;
+  box-shadow:none!important;
+  background-image:
+    linear-gradient(rgba(197,168,121,.9),rgba(197,168,121,.9)),
+    linear-gradient(rgba(197,168,121,.9),rgba(197,168,121,.9)),
+    linear-gradient(rgba(197,168,121,.9),rgba(197,168,121,.9)),
+    linear-gradient(rgba(197,168,121,.9),rgba(197,168,121,.9))!important;
+  background-size:1px 10px,1px 10px,1px 10px,1px 10px!important;
+  background-position:left top,right top,left bottom,right bottom!important;
+  background-repeat:no-repeat!important;
+}
+/* Flecha normal en las superficies vacías de la página y de la ficha.
+   Los selectores específicos de botones, enlaces y controles mantienen sus cursores propios. */
+html,body,#app,main,.sheet-head,.sheet-layout,.sheet-layout>.column,
+.sheet-layout>.artifact-view,.artifact-view,.detail-panel,.column-detail-view,
+.column-detail-view #detailContent,.artifact-archive-content{
+  cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.png?v=20261231") 0 32,default!important;
+}
+</style>
+</body></html>
 <style>.artifact-specific-inner{gap:20px!important}.artifact-specific-inner .artifact-section+.artifact-section{border-top:1px solid #806b4c;padding-top:16px!important;margin-top:2px}.artifact-specific-inner .curse{text-align:center!important;border-top:1px solid #806b4c;padding-top:18px!important}.guide-star-edit-controls{display:flex;justify-content:center;gap:8px;margin:8px auto}.guide-star-edit-controls button{background:#211e1a;border:1px solid #806b4c;color:#d9bd8c;padding:6px 10px;font:.68rem Georgia,serif;letter-spacing:.06em;cursor:pointer}.guide-star-edit-controls button[aria-pressed=true]{background:#66502e;color:#fff0c8}.guide-star-editing .guide-star,.guide-mini-editing .guide-mini-star{cursor:grab}</style>
 
 <style>.guide-center-star-tools{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto 0}.guide-center-star-tools button{background:#211e1a;border:1px solid #806b4c;color:#d9bd8c;padding:8px 10px;font:.68rem Georgia,serif;letter-spacing:.04em;cursor:pointer}.guide-center-star-tools button[aria-pressed=true]{background:#66502e;color:#fff0c8}@media(max-width:850px){.guide-center-star-tools{max-width:100%}}</style>
@@ -4683,9 +4709,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bond-star]
   padding-top:0!important;
 }
 
-/* Bajar la caja de Naturaleza junto con sus adornos laterales, sin desplazar el resto de la columna. */
+/* Bajar únicamente la caja de Naturaleza 10 px, sin mover el resto de la columna. */
 .column-detail-view:has(.bond-v2) #detailContent>.bond-v2>.bond-nature-section{
-  transform:translateY(14px)!important;
+  transform:translateY(10px)!important;
 }
 /* Los dos preceptos usan exactamente el tono de la frase de referencia de Hemólisis. */
 .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li,
