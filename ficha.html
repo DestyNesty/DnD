@@ -3224,14 +3224,17 @@ function fadeCharacterAudio(target,duration,done){
 }
 document.addEventListener('click',e=>{
  const link=e.target?.closest?.('.sheet-home-link');
- if(!link||window.parent===window)return;
+ if(!link)return;
+ if(window.parent===window)return;
  e.preventDefault();
+ e.stopImmediatePropagation();
  window.parent.postMessage({
   type:'dorsalis-character-menu',
   title:character?.ambientAudioTitle||'Tema de personaje',
   playing:!!audioPlayer&&!audioPlayer.paused,
   volume:ambientVolume,
-  token:String(token||'')
+  token:String(token||''),
+  returnTo:'character-selection'
  },location.origin);
 },true);
 
