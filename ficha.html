@@ -3132,6 +3132,81 @@ a,a *,button,button *,[role="button"],[role="button"] *,select,summary,label[for
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li,
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li.objective-done{color:#e3d6c1!important}
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-nature{font-size:.76rem!important;line-height:1.5!important}
+</style><style id="character-incapacitated-complete-palette">
+/* En combate, el dorado de la ficha se convierte en rojo; al reanimar vuelve al dorado. */
+body.character-incapacitated .sheet-head .sheet-kicker,
+body.character-incapacitated .sheet-head .sheet-name,
+body.character-incapacitated .sheet-head .sheet-class,
+body.character-incapacitated .sheet-head .sheet-pronunciation,
+body.character-incapacitated .sheet-head .sheet-origin,
+body.character-incapacitated .sheet-head .sheet-family,
+body.character-incapacitated .ornament,
+body.character-incapacitated .sheet-title,
+body.character-incapacitated .sheet-title:after,
+body.character-incapacitated .vital-row,
+body.character-incapacitated .vital-row span,
+body.character-incapacitated .vital-row b,
+body.character-incapacitated .vital-row svg,
+body.character-incapacitated .quality-card,
+body.character-incapacitated .quality-card span,
+body.character-incapacitated .quality-card b,
+body.character-incapacitated .attr,
+body.character-incapacitated .attr b,
+body.character-incapacitated .attr strong,
+body.character-incapacitated .weapon-dexterity,
+body.character-incapacitated .weapon-optimal,
+body.character-incapacitated .weapon-card,
+body.character-incapacitated .weapon-card h3,
+body.character-incapacitated .weapon-card strong,
+body.character-incapacitated .weapon-card .weapon-name,
+body.character-incapacitated .effect-badge,
+body.character-incapacitated .status-label,
+body.character-incapacitated .status-chip,
+body.character-incapacitated .status-chip svg,
+body.character-incapacitated .need-diamond,
+body.character-incapacitated .need-diamond svg,
+body.character-incapacitated .inv-row,
+body.character-incapacitated .inventory-credits-card,
+body.character-incapacitated .inventory-credits-card b,
+body.character-incapacitated .sheet-panel h2,
+body.character-incapacitated .sheet-panel h3,
+body.character-incapacitated .sheet-panel h4,
+body.character-incapacitated .sheet-panel .section-label,
+body.character-incapacitated .sheet-panel .detail-label,
+body.character-incapacitated .sheet-panel .detail-value,
+body.character-incapacitated .sheet-panel button,
+body.character-incapacitated .sheet-panel button svg,
+body.character-incapacitated .sheet-panel a,
+body.character-incapacitated .view-pearl,
+body.character-incapacitated .view-pearl .pearl-label,
+body.character-incapacitated .view-pearl .pearl-orb{
+ color:#ef8588!important;
+}
+body.character-incapacitated .sheet-panel,
+body.character-incapacitated .vital-row,
+body.character-incapacitated .quality-card,
+body.character-incapacitated .attr,
+body.character-incapacitated .weapon-dexterity,
+body.character-incapacitated .weapon-optimal,
+body.character-incapacitated .weapon-card,
+body.character-incapacitated .effect-badge,
+body.character-incapacitated .status-chip,
+body.character-incapacitated .need-diamond,
+body.character-incapacitated .inv-row,
+body.character-incapacitated .view-pearl .pearl-orb{
+ border-color:#a9434b!important;
+}
+body.character-incapacitated .sheet-panel svg,
+body.character-incapacitated .vital-row svg,
+body.character-incapacitated .status-chip svg,
+body.character-incapacitated .view-pearl svg{
+ stroke:#ef8588!important;
+}
+body.character-incapacitated .view-pearl.is-active .pearl-orb,
+body.character-incapacitated .pearl-orb.is-active{
+ background:radial-gradient(circle,#8c2935,#35141b 70%)!important;
+ box-shadow:0 0 12px #b8323c88!important;
+}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
@@ -3485,7 +3560,15 @@ svgIcon('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12"
 svgIcon('<circle cx="12" cy="12" r="8"/><path d="M4 12h16M8 9v6m4-6v6m4-6v6"/>')
 ];
 function bindSheet(){
-document.body.classList.toggle('character-incapacitated',!!character?.incapacitated);
+function characterIsIncapacitated(){
+ const normalizeName=value=>String(value||'').trim().toLocaleLowerCase('es');
+ const activeCombat=window.dndCampaignConfig?.combat;
+ const participant=activeCombat?.active&&Array.isArray(activeCombat.participants)
+  ?activeCombat.participants.find(p=>p.team==='ally'&&(p.characterToken===token||normalizeName(p.name)===normalizeName(character?.name)))
+  :null;
+ return participant?!!participant.incapacitated||Number(participant.pv)<=0:!!character?.incapacitated;
+}
+document.body.classList.toggle('character-incapacitated',characterIsIncapacitated());
 bindAmbientPlayer();
 const strip=document.querySelector('.status-strip');
 if(strip){const active=new Set(Array.isArray(character?.temporaryStatuses)?character.temporaryStatuses:[]);strip.innerHTML='<span class="status-label">Estados temporales</span>'+statusData.map(([n,d],i)=>'<button type="button" class="status-chip'+(active.has(n)?' is-active':'')+'" aria-label="'+esc(n)+'" aria-pressed="'+active.has(n)+'" data-tip="'+esc(n+' · '+d)+'"><span aria-hidden="true">'+statusIcons[i]+'</span></button>').join('');}
