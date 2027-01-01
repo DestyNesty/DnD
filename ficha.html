@@ -3207,6 +3207,11 @@ body.character-incapacitated .pearl-orb.is-active{
  background:radial-gradient(circle,#8c2935,#35141b 70%)!important;
  box-shadow:0 0 12px #b8323c88!important;
 }
+/* Completa la paleta roja también en elementos con estilos dorados heredados. */
+body.character-incapacitated .sheet :is(h1,h2,h3,h4,p,span,b,strong,small,label,button,a,summary,li,dt,dd,em,i){color:#ef8588!important}
+body.character-incapacitated .sheet *{border-color:#a9434b!important}
+body.character-incapacitated .sheet svg,
+body.character-incapacitated .sheet svg *{stroke:#ef8588!important}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
@@ -3561,10 +3566,15 @@ svgIcon('<circle cx="12" cy="12" r="8"/><path d="M4 12h16M8 9v6m4-6v6m4-6v6"/>')
 ];
 function bindSheet(){
 function characterIsIncapacitated(){
- const normalizeName=value=>String(value||'').trim().toLocaleLowerCase('es');
+ const normalizeName=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es');
  const activeCombat=window.dndCampaignConfig?.combat;
+ const characterId=String(character?.id??character?.characterId??'');
  const participant=activeCombat?.active&&Array.isArray(activeCombat.participants)
-  ?activeCombat.participants.find(p=>p.team==='ally'&&(p.characterToken===token||normalizeName(p.name)===normalizeName(character?.name)))
+  ?activeCombat.participants.find(p=>p.team==='ally'&&(
+    (p.characterToken&&String(p.characterToken)===String(token))||
+    (p.sourceId&&characterId&&String(p.sourceId)===characterId)||
+    normalizeName(p.name)===normalizeName(character?.name)
+   ))
   :null;
  return participant?!!participant.incapacitated||Number(participant.pv)<=0:!!character?.incapacitated;
 }
@@ -3622,6 +3632,19 @@ if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.query
 
 
 let characterRealtimeChannel=null,campaignRealtimeChannel=null,liveRefreshBusy=false,liveRefreshQueued=false;
+function syncIncapacitatedPalette(){
+ const normalizeName=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es');
+ const activeCombat=window.dndCampaignConfig?.combat;
+ const characterId=String(character?.id??character?.characterId??'');
+ const participant=activeCombat?.active&&Array.isArray(activeCombat.participants)
+  ?activeCombat.participants.find(p=>p.team==='ally'&&(
+   (p.characterToken&&String(p.characterToken)===String(token))||
+   (p.sourceId&&characterId&&String(p.sourceId)===characterId)||
+   normalizeName(p.name)===normalizeName(character?.name)
+  )):null;
+ const down=participant?!!participant.incapacitated||Number(participant.pv)<=0:!!character?.incapacitated;
+ document.body.classList.toggle('character-incapacitated',down);
+}
 async function refreshLiveCharacter(){
  if(!token)return;
  if(liveRefreshBusy){liveRefreshQueued=true;return;}
@@ -3643,6 +3666,7 @@ async function refreshLiveCharacter(){
    window.dndChapter=Math.max(1,Math.min(6,Number(nextConfig.chapter)||1));
   }
   const characterChanged=JSON.stringify(latest.data)!==JSON.stringify(character||{});
+  syncIncapacitatedPalette();
   if(!characterChanged&&!sceneChanged)return;
   const layout=app.querySelector('.sheet-layout');
   const activeMode=layout?.dataset.liveMode||'';
@@ -3691,6 +3715,10 @@ const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Esp
 const inventory=(character.inventory||[]).map(x=>{if(typeof x==='string'){const m=x.trim().match(/^(.*?)(?:\s+(\d+))?$/);return {name:(m?.[1]||x).trim(),quantity:m?.[2]||'1'}}return {name:String(x?.name||''),quantity:String(x?.quantity??1)}}).filter(x=>x.name);
 let characterRef=character;
 setupCharacterRealtime();
+// El combate se guarda en la escena compartida, no en la ficha individual.
+// Sondeamos la escena para reflejar abatimiento y reanimación aunque no llegue el broadcast.
+syncIncapacitatedPalette();
+setInterval(()=>{if(document.visibilityState==='visible')refreshLiveCharacter()},1800);
 }catch(e){app.innerHTML='<div class="sheet-head"><div class="sheet-kicker">Crónicas · D&D</div><h1 class="sheet-name">Ficha no disponible</h1><p class="muted">'+esc(e.message||e)+'</p></div>'}
 
 function showGuide(){
