@@ -3711,9 +3711,7 @@ setupCharacterRealtime();
 // El combate se guarda en la escena compartida, no en la ficha individual.
 // Sondeamos la escena para reflejar abatimiento y reanimación aunque no llegue el broadcast.
 syncIncapacitatedPalette();
-setInterval(()=>{if(document.visibilityState==='visible')refreshLiveCharacter()},1200);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveCharacter()});
-window.addEventListener('focus',()=>refreshLiveCharacter());
+setInterval(()=>{if(document.visibilityState==='visible')refreshLiveCharacter()},1800);
 }catch(e){app.innerHTML='<div class="sheet-head"><div class="sheet-kicker">Crónicas · D&D</div><h1 class="sheet-name">Ficha no disponible</h1><p class="muted">'+esc(e.message||e)+'</p></div>'}
 
 function showGuide(){
