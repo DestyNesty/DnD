@@ -3132,160 +3132,49 @@ a,a *,button,button *,[role="button"],[role="button"] *,select,summary,label[for
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li,
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li.objective-done{color:#e3d6c1!important}
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-nature{font-size:.76rem!important;line-height:1.5!important}
-</style><style id="character-incapacitated-complete-palette">
-/* En combate, el dorado de la ficha se convierte en rojo; al reanimar vuelve al dorado. */
-body.character-incapacitated .sheet-head .sheet-kicker,
-body.character-incapacitated .sheet-head .sheet-name,
-body.character-incapacitated .sheet-head .sheet-class,
-body.character-incapacitated .sheet-head .sheet-pronunciation,
-body.character-incapacitated .sheet-head .sheet-origin,
-body.character-incapacitated .sheet-head .sheet-family,
-body.character-incapacitated .ornament,
-body.character-incapacitated .sheet-title,
-body.character-incapacitated .sheet-title:after,
-body.character-incapacitated .vital-row,
-body.character-incapacitated .vital-row span,
-body.character-incapacitated .vital-row b,
-body.character-incapacitated .vital-row svg,
-body.character-incapacitated .quality-card,
-body.character-incapacitated .quality-card span,
-body.character-incapacitated .quality-card b,
-body.character-incapacitated .attr,
-body.character-incapacitated .attr b,
-body.character-incapacitated .attr strong,
-body.character-incapacitated .weapon-dexterity,
-body.character-incapacitated .weapon-optimal,
-body.character-incapacitated .weapon-card,
-body.character-incapacitated .weapon-card h3,
-body.character-incapacitated .weapon-card strong,
-body.character-incapacitated .weapon-card .weapon-name,
-body.character-incapacitated .effect-badge,
-body.character-incapacitated .status-label,
-body.character-incapacitated .status-chip,
-body.character-incapacitated .status-chip svg,
-body.character-incapacitated .need-diamond,
-body.character-incapacitated .need-diamond svg,
-body.character-incapacitated .inv-row,
-body.character-incapacitated .inventory-credits-card,
-body.character-incapacitated .inventory-credits-card b,
-body.character-incapacitated .sheet-panel h2,
-body.character-incapacitated .sheet-panel h3,
-body.character-incapacitated .sheet-panel h4,
-body.character-incapacitated .sheet-panel .section-label,
-body.character-incapacitated .sheet-panel .detail-label,
-body.character-incapacitated .sheet-panel .detail-value,
-body.character-incapacitated .sheet-panel button,
-body.character-incapacitated .sheet-panel button svg,
-body.character-incapacitated .sheet-panel a,
-body.character-incapacitated .view-pearl,
-body.character-incapacitated .view-pearl .pearl-label,
-body.character-incapacitated .view-pearl .pearl-orb{
- color:#ef8588!important;
-}
-body.character-incapacitated .sheet-panel,
-body.character-incapacitated .vital-row,
-body.character-incapacitated .quality-card,
-body.character-incapacitated .attr,
-body.character-incapacitated .weapon-dexterity,
-body.character-incapacitated .weapon-optimal,
-body.character-incapacitated .weapon-card,
-body.character-incapacitated .effect-badge,
-body.character-incapacitated .status-chip,
-body.character-incapacitated .need-diamond,
-body.character-incapacitated .inv-row,
-body.character-incapacitated .view-pearl .pearl-orb{
- border-color:#a9434b!important;
-}
-body.character-incapacitated .sheet-panel svg,
-body.character-incapacitated .vital-row svg,
-body.character-incapacitated .status-chip svg,
-body.character-incapacitated .view-pearl svg{
- stroke:#ef8588!important;
-}
-body.character-incapacitated .view-pearl.is-active .pearl-orb,
-body.character-incapacitated .pearl-orb.is-active{
- background:radial-gradient(circle,#8c2935,#35141b 70%)!important;
- box-shadow:0 0 12px #b8323c88!important;
-}
-/* Completa la paleta roja también en elementos con estilos dorados heredados. */
-body.character-incapacitated .sheet :is(h1,h2,h3,h4,p,span,b,strong,small,label,button,a,summary,li,dt,dd,em,i){color:#ef8588!important}
-body.character-incapacitated .sheet *{border-color:#a9434b!important}
-body.character-incapacitated .sheet svg,
-body.character-incapacitated .sheet svg *{stroke:#ef8588!important}
-</style><style id="incapacitated-palette-svg-and-frame-fix">
-/* Paleta de abatido: recolorea la interfaz sin teñir los fondos ni convertir los SVG en siluetas. */
+</style><style id="incapacitated-refined-palette">
+/* Paleta de abatido: tonos diferenciados sin alterar la geometría de los SVG. */
 body.character-incapacitated{
-  --sheet-state-text:#ef8588;
-  --sheet-state-line:#a9434b;
-  --sheet-state-glow:rgba(195,77,85,.42);
-  --sheet-state-deep:#35141b;
+ --down-title:#d8a19e; --down-heading:#c38b87; --down-text:#c6a19b;
+ --down-muted:#a8807d; --down-value:#e1b5ad; --down-line:#815255;
+ --down-edge:#573a3e; --down-glow:rgba(160,77,82,.28);
 }
-body.character-incapacitated .sheet :is(h1,h2,h3,h4,p,span,b,strong,small,label,button,a,summary,li,dt,dd,em,i,output,.sheet-title,.sheet-kicker,.sheet-name,.sheet-class,.sheet-pronunciation,.sheet-origin,.sheet-family,.ornament,.vital-row,.quality-card,.attr,.weapon-card,.weapon-dexterity,.weapon-optimal,.effect-badge,.status-label,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.section-label,.detail-label,.detail-value,.view-pearl,.pearl-label){
-  color:var(--sheet-state-text)!important;
+body.character-incapacitated .sheet{color:var(--down-text)}
+body.character-incapacitated .sheet .sheet-name{color:var(--down-title)!important}
+body.character-incapacitated .sheet :is(.sheet-class,.sheet-origin,.sheet-family,.sheet-pronunciation,.sheet-kicker){color:var(--down-muted)!important}
+body.character-incapacitated .sheet :is(h2,h3,h4,.section-label,.detail-label,.status-label){color:var(--down-heading)!important}
+body.character-incapacitated .sheet :is(b,strong,.detail-value,.weapon-name){color:var(--down-value)!important}
+body.character-incapacitated .sheet :is(p,span,small,label,em,li,dt,dd,button,a,summary){color:var(--down-text)!important}
+body.character-incapacitated .sheet :is(.sheet-panel,.vital-row,.quality-card,.attr,.weapon-card,.effect-badge,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.guide-card,.portrait-empty,.ambient-toggle){
+ border-color:var(--down-line)!important;outline-color:var(--down-edge)!important;
 }
-body.character-incapacitated .sheet :is(.sheet-panel,.vital-row,.quality-card,.attr,.weapon-card,.effect-badge,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.view-pearl .pearl-orb,.guide-card,.portrait-empty,.ambient-toggle){
-  border-color:var(--sheet-state-line)!important;
+body.character-incapacitated .sheet .sheet-panel{
+ background:linear-gradient(145deg,#302529,#19171b 75%,#151519)!important;
 }
-/* El marco central cambia de color, pero conserva intacto su degradado de fondo. */
+body.character-incapacitated .sheet :is(.vital-row,.attr,.quality-card,.weapon-card,.inventory-credits-card,.inv-row,.effect-badge,.status-chip,.need-diamond){
+ background:linear-gradient(120deg,rgba(113,58,62,.32),rgba(35,25,29,.94) 75%)!important;
+ box-shadow:inset 0 0 12px rgba(151,72,78,.10),0 0 6px rgba(151,72,78,.10)!important;
+}
+/* No sustituir las sombras múltiples ni los pseudoelementos del marco. */
 body.character-incapacitated .sheet .portrait-empty{
-  outline-color:var(--sheet-state-line)!important;
-  box-shadow:0 10px 28px #0008,0 0 9px var(--sheet-state-glow)!important;
+ background-image:linear-gradient(135deg,rgba(151,82,86,.12),transparent 14%),radial-gradient(ellipse at center,#30272c,#17171b 75%)!important;
+ border-color:var(--down-line)!important;
 }
-body.character-incapacitated .sheet .portrait-empty:before,
-body.character-incapacitated .sheet .portrait-empty:after{color:var(--sheet-state-text)!important}
-body.character-incapacitated .sheet .guide-card{outline-color:var(--sheet-state-line)!important}
-/* Los iconos de supervivencia y estados son trazos, no superficies rellenas. */
-body.character-incapacitated .sheet svg,
-body.character-incapacitated .sheet svg *{
-  stroke:var(--sheet-state-text)!important;
-  fill:none!important;
+body.character-incapacitated .sheet .guide-card{
+ background:radial-gradient(ellipse at center,#30272c,#17171b 75%)!important;
 }
-/* La constelación conserva los rellenos intencionados de sus estrellas y partículas. */
-body.character-incapacitated .sheet .guide-constellation .star-hit{fill:transparent!important;stroke:none!important}
-body.character-incapacitated .sheet .guide-constellation .star-ray,
-body.character-incapacitated .sheet .guide-constellation .star-core{
-  fill:var(--sheet-state-text)!important;
-  stroke:var(--sheet-state-text)!important;
-}
-body.character-incapacitated .sheet .guide-constellation .guide-dust circle{
-  fill:#ef8588!important;
-  stroke:none!important;
-}
-body.character-incapacitated .sheet .guide-constellation .guide-mini-star circle{
-  fill:#ef8588!important;
-  stroke:var(--sheet-state-text)!important;
-  filter:drop-shadow(0 0 2px var(--sheet-state-glow))!important;
-}
-/* Los orbes y brillos sí usan degradados: pasan a rojo sin alterar los paneles. */
-body.character-incapacitated .sheet .view-pearl .pearl-orb{
-  background:radial-gradient(circle at 32% 25%,#f4a0a0 0,#bd4e59 22%,#702633 52%,#29171d 82%)!important;
-  border-color:var(--sheet-state-line)!important;
-  color:#ffe0dc!important;
-  box-shadow:inset 0 0 5px #ffd5d055,0 2px 6px #0009,0 0 8px var(--sheet-state-glow)!important;
+body.character-incapacitated .sheet :is(.view-pearl .pearl-orb){
+ background:radial-gradient(circle at 32% 25%,#d3a29d 0,#a46668 24%,#63383f 54%,#2c1e23 85%)!important;
+ border-color:var(--down-line)!important;
+ box-shadow:inset 0 0 5px #d9a6a044,0 2px 6px #0009,0 0 8px var(--down-glow)!important;
 }
 body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb{
-  background:radial-gradient(circle,#8c2935,#35141b 70%)!important;
-  box-shadow:0 0 7px #ef8588,0 0 17px var(--sheet-state-glow),inset 0 0 8px #ffd5d044!important;
+ background:radial-gradient(circle,#79454c,#342128 75%)!important;
+ box-shadow:0 0 12px var(--down-glow),inset 0 0 8px #d9a6a033!important;
 }
-body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-halo{
-  fill:#c34d55!important;
-  filter:blur(3px) drop-shadow(0 0 5px var(--sheet-state-glow))!important;
-}
-body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-ray,
-body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-core{
-  fill:#ef8588!important;
-  stroke:#ef8588!important;
-  filter:drop-shadow(0 0 3px var(--sheet-state-glow))!important;
-}
-body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-spark{stroke:#ef8588!important}
-body.character-incapacitated .sheet .guide-layout .guide-achievement.active b{
-  color:#ffe0dc!important;
-  border-color:var(--sheet-state-line)!important;
-  background:#4a2028!important;
-  box-shadow:0 0 10px var(--sheet-state-glow)!important;
-}
-body.character-incapacitated .sheet .ambient-player,
-body.character-incapacitated .sheet .ambient-toggle{color:var(--sheet-state-text)!important;border-color:var(--sheet-state-line)!important}
+/* Los SVG conservan fill, stroke y sus atributos originales. */
+body.character-incapacitated .sheet svg{color:var(--down-heading)}
+body.character-incapacitated .sheet .guide-constellation :is(.star-ray,.star-core){color:var(--down-value)}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
