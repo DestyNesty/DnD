@@ -3175,7 +3175,50 @@ body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb{
 /* Los SVG conservan fill, stroke y sus atributos originales. */
 body.character-incapacitated .sheet svg{color:var(--down-heading)}
 body.character-incapacitated .sheet .guide-constellation :is(.star-ray,.star-core){color:var(--down-value)}
-</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+</style><style id="incapacitated-remaining-accents">
+body.character-incapacitated{
+ --down-accent:#bb8584;--down-bright:#e1b5ad;--down-dark:#603c43;--down-dim:#82585c;
+}
+body.character-incapacitated .sheet .diamond-track:before{
+ background:linear-gradient(to right,var(--down-accent) var(--fill),#171519 var(--fill))!important;
+}
+body.character-incapacitated .sheet .diamond-track i{border-color:var(--down-dim)!important}
+body.character-incapacitated .sheet .diamond-track i.filled{
+ background:var(--down-accent)!important;border-color:var(--down-bright)!important;box-shadow:0 0 5px #bb858455!important;
+}
+body.character-incapacitated .sheet .center-column .view-navigation:before{
+ background:var(--down-dim)!important;border-color:var(--down-dim)!important;
+}
+body.character-incapacitated .sheet .view-pearl .pearl-orb:before,
+body.character-incapacitated .sheet .view-pearl .pearl-orb:after{
+ border-color:var(--down-accent)!important;box-shadow:0 0 5px #bb858477!important;
+}
+body.character-incapacitated .sheet .ambient-volume{accent-color:var(--down-accent)!important}
+body.character-incapacitated .sheet .ambient-volume::-webkit-slider-runnable-track{background:var(--down-dark)!important}
+body.character-incapacitated .sheet .ambient-volume::-moz-range-track{background:var(--down-dark)!important}
+body.character-incapacitated .sheet .ambient-volume::-moz-range-progress{background:var(--down-accent)!important}
+body.character-incapacitated .sheet .guide-constellation .star-spark{stroke:var(--down-accent)!important}
+body.character-incapacitated .sheet .guide-constellation text{fill:var(--down-bright)!important}
+body.character-incapacitated .sheet .story-first:first-letter{color:var(--down-bright)!important}
+body.character-incapacitated .sheet .artifact-section,
+body.character-incapacitated .sheet .artifact-image,
+body.character-incapacitated .sheet .artifact-main-panel,
+body.character-incapacitated .sheet .artifact-specific-panel,
+body.character-incapacitated .sheet .locked-ultimate{
+ border-color:var(--down-line)!important;
+}
+body.character-incapacitated .sheet .artifact-section,
+body.character-incapacitated .sheet .locked-ultimate{
+ background:linear-gradient(120deg,#38272d,#19171b)!important;
+}
+body.character-incapacitated .sheet .artifact-section :is(h2,h3,h4,p,small,em),
+body.character-incapacitated .sheet .artifact-main-inner :is(h2,p,i,small),
+body.character-incapacitated .sheet :is(.guide-story-heading,.guide-story-progress,.story-page,.story-heading small,.history-button,.trait-tip){
+ color:var(--down-text)!important;
+}
+/* Los iconos conservan fill y stroke propios; los glifos de las perlas conservan su marfil. */
+</style>
+</head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
