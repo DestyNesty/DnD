@@ -3212,6 +3212,80 @@ body.character-incapacitated .sheet :is(h1,h2,h3,h4,p,span,b,strong,small,label,
 body.character-incapacitated .sheet *{border-color:#a9434b!important}
 body.character-incapacitated .sheet svg,
 body.character-incapacitated .sheet svg *{stroke:#ef8588!important}
+</style><style id="incapacitated-palette-svg-and-frame-fix">
+/* Paleta de abatido: recolorea la interfaz sin teñir los fondos ni convertir los SVG en siluetas. */
+body.character-incapacitated{
+  --sheet-state-text:#ef8588;
+  --sheet-state-line:#a9434b;
+  --sheet-state-glow:rgba(195,77,85,.42);
+  --sheet-state-deep:#35141b;
+}
+body.character-incapacitated .sheet :is(h1,h2,h3,h4,p,span,b,strong,small,label,button,a,summary,li,dt,dd,em,i,output,.sheet-title,.sheet-kicker,.sheet-name,.sheet-class,.sheet-pronunciation,.sheet-origin,.sheet-family,.ornament,.vital-row,.quality-card,.attr,.weapon-card,.weapon-dexterity,.weapon-optimal,.effect-badge,.status-label,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.section-label,.detail-label,.detail-value,.view-pearl,.pearl-label){
+  color:var(--sheet-state-text)!important;
+}
+body.character-incapacitated .sheet :is(.sheet-panel,.vital-row,.quality-card,.attr,.weapon-card,.effect-badge,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.view-pearl .pearl-orb,.guide-card,.portrait-empty,.ambient-toggle){
+  border-color:var(--sheet-state-line)!important;
+}
+/* El marco central cambia de color, pero conserva intacto su degradado de fondo. */
+body.character-incapacitated .sheet .portrait-empty{
+  outline-color:var(--sheet-state-line)!important;
+  box-shadow:0 10px 28px #0008,0 0 9px var(--sheet-state-glow)!important;
+}
+body.character-incapacitated .sheet .portrait-empty:before,
+body.character-incapacitated .sheet .portrait-empty:after{color:var(--sheet-state-text)!important}
+body.character-incapacitated .sheet .guide-card{outline-color:var(--sheet-state-line)!important}
+/* Los iconos de supervivencia y estados son trazos, no superficies rellenas. */
+body.character-incapacitated .sheet svg,
+body.character-incapacitated .sheet svg *{
+  stroke:var(--sheet-state-text)!important;
+  fill:none!important;
+}
+/* La constelación conserva los rellenos intencionados de sus estrellas y partículas. */
+body.character-incapacitated .sheet .guide-constellation .star-hit{fill:transparent!important;stroke:none!important}
+body.character-incapacitated .sheet .guide-constellation .star-ray,
+body.character-incapacitated .sheet .guide-constellation .star-core{
+  fill:var(--sheet-state-text)!important;
+  stroke:var(--sheet-state-text)!important;
+}
+body.character-incapacitated .sheet .guide-constellation .guide-dust circle{
+  fill:#ef8588!important;
+  stroke:none!important;
+}
+body.character-incapacitated .sheet .guide-constellation .guide-mini-star circle{
+  fill:#ef8588!important;
+  stroke:var(--sheet-state-text)!important;
+  filter:drop-shadow(0 0 2px var(--sheet-state-glow))!important;
+}
+/* Los orbes y brillos sí usan degradados: pasan a rojo sin alterar los paneles. */
+body.character-incapacitated .sheet .view-pearl .pearl-orb{
+  background:radial-gradient(circle at 32% 25%,#f4a0a0 0,#bd4e59 22%,#702633 52%,#29171d 82%)!important;
+  border-color:var(--sheet-state-line)!important;
+  color:#ffe0dc!important;
+  box-shadow:inset 0 0 5px #ffd5d055,0 2px 6px #0009,0 0 8px var(--sheet-state-glow)!important;
+}
+body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb{
+  background:radial-gradient(circle,#8c2935,#35141b 70%)!important;
+  box-shadow:0 0 7px #ef8588,0 0 17px var(--sheet-state-glow),inset 0 0 8px #ffd5d044!important;
+}
+body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-halo{
+  fill:#c34d55!important;
+  filter:blur(3px) drop-shadow(0 0 5px var(--sheet-state-glow))!important;
+}
+body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-ray,
+body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-core{
+  fill:#ef8588!important;
+  stroke:#ef8588!important;
+  filter:drop-shadow(0 0 3px var(--sheet-state-glow))!important;
+}
+body.character-incapacitated .sheet .guide-layout .guide-star.lit .star-spark{stroke:#ef8588!important}
+body.character-incapacitated .sheet .guide-layout .guide-achievement.active b{
+  color:#ffe0dc!important;
+  border-color:var(--sheet-state-line)!important;
+  background:#4a2028!important;
+  box-shadow:0 0 10px var(--sheet-state-glow)!important;
+}
+body.character-incapacitated .sheet .ambient-player,
+body.character-incapacitated .sheet .ambient-toggle{color:var(--sheet-state-text)!important;border-color:var(--sheet-state-line)!important}
 </style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
