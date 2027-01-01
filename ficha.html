@@ -3194,9 +3194,6 @@ body.character-incapacitated .sheet .view-pearl .pearl-orb:after{
  border-color:var(--down-accent)!important;box-shadow:0 0 5px #bb858477!important;
 }
 body.character-incapacitated .sheet .ambient-volume{accent-color:var(--down-accent)!important}
-body.character-incapacitated .sheet .ambient-volume::-webkit-slider-runnable-track{background:var(--down-dark)!important}
-body.character-incapacitated .sheet .ambient-volume::-moz-range-track{background:var(--down-dark)!important}
-body.character-incapacitated .sheet .ambient-volume::-moz-range-progress{background:var(--down-accent)!important}
 body.character-incapacitated .sheet .guide-constellation .star-spark{stroke:var(--down-accent)!important}
 body.character-incapacitated .sheet .guide-constellation text{fill:var(--down-bright)!important}
 body.character-incapacitated .sheet .story-first:first-letter{color:var(--down-bright)!important}
@@ -3217,6 +3214,37 @@ body.character-incapacitated .sheet :is(.guide-story-heading,.guide-story-progre
  color:var(--down-text)!important;
 }
 /* Los iconos conservan fill y stroke propios; los glifos de las perlas conservan su marfil. */
+
+/* Acentos pendientes: selectores específicos, sin modificar la geometría de iconos. */
+body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-orb{
+ background:radial-gradient(circle at 30% 25%,#d4a19d,#a46b70 30%,#613940 65%,#302128)!important;
+ border-color:#a16c70!important;
+}
+body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-orb:before,
+body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-orb:after{
+ border-color:#ad777a!important;box-shadow:0 0 6px #b77c8077!important;
+}
+body.character-incapacitated #app .sheet .view-navigation .pearl-orb svg{color:#f3dfb9!important}
+body.character-incapacitated #app .sheet :is(.artifact-section,.artifact-section.curse,.sessions-frame,.locked-ultimate,.artifact-image){
+ border-color:#815255!important;
+}
+body.character-incapacitated #app .sheet .artifact-specific-panel .artifact-section{
+ border:1px solid #815255!important;
+ background:linear-gradient(120deg,#38272d,#19171b)!important;
+}
+body.character-incapacitated #app .sheet :is(.artifact-section,.artifact-main-inner,.artifact-specific-inner,.sessions-frame,.star-detail,.quality-grid,.weapon-dexterity) :is(h2,h3,h4,p,small,em,i,b,strong,span),
+body.character-incapacitated #app .sheet :is(#openFeats,.feats-footer,.weapon-dexterity,.quality-card,.quality-card span,.quality-card b,.quality-card strong,.star-detail,.star-detail strong,.star-detail small,.star-detail span){
+ color:#c6a19b!important;text-shadow:none!important;
+}
+body.character-incapacitated #app .sheet .sessions-frame{
+ background:linear-gradient(110deg,#3b292f,#20191e)!important;
+ box-shadow:inset 0 0 0 2px #241b20,inset 0 0 0 3px #815255!important;
+}
+body.character-incapacitated #app .sheet .curse-pearl{
+ background:radial-gradient(circle at 30% 25%,#d4a19d,#9c6269 45%,#342128 85%)!important;
+ border-color:#a16c70!important;color:#e1b5ad!important;
+}
+/* Dejar intactos los pseudoelementos nativos del range: no cambiar su tamaño ni fondo. */
 </style>
 </head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
