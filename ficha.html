@@ -3291,7 +3291,7 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
 const realtimeDb=createClient(SUPABASE_URL,SUPABASE_KEY);
-let character=null;let page=0;let showCharacterSheet=()=>{};
+let character=null;let lastServerCharacterData=null;let page=0;let showCharacterSheet=()=>{};
 const safeUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 const app=document.querySelector('#app');
 const token=new URLSearchParams(location.search).get('p');
@@ -3731,21 +3731,25 @@ async function refreshLiveCharacter(){
    window.dndCampaignConfig=nextConfig;
    window.dndChapter=Math.max(1,Math.min(6,Number(nextConfig.chapter)||1));
   }
-  const characterChanged=JSON.stringify(latest.data)!==JSON.stringify(character||{});
+  const characterChanged=JSON.stringify(latest.data)!==JSON.stringify(lastServerCharacterData??character??{});
   syncIncapacitatedPalette();
   if(!characterChanged&&!sceneChanged)return;
   const layout=app.querySelector('.sheet-layout');
   const activeMode=layout?.dataset.liveMode||'';
+  const activePearl=app.querySelector('.view-pearl.is-active')?.dataset.view||'';
   const storyVisible=!!app.querySelector('.guide-story-text');
   const scrollY=window.scrollY;
   const detail=app.querySelector('#detailContent');
   const detailScroll=detail?.scrollTop||0;
   character=latest.data;
+  lastServerCharacterData=structuredClone(latest.data);
   syncIncapacitatedPalette();
   document.title='Ficha · '+(character.name||'Personaje');
-  if(layout){
+  if(activePearl==='artifact'||activeMode==='artifact'){
    showCharacterSheet(false);
-   if(activeMode)enterMode(activeMode);
+   enterMode('artifact');
+  }else if(activePearl==='sheet'||layout){
+   showCharacterSheet(false);
   }else{
    showGuide();
    if(storyVisible)showStory(false);
@@ -3775,7 +3779,7 @@ try{
 if(!token)throw Error('Falta el identificador de la ficha en el enlace.');
 const rpcResponse=await fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_player_character',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({token})});
 if(!rpcResponse.ok){const detail=await rpcResponse.text();throw Error('Supabase respondió '+rpcResponse.status+': '+detail.slice(0,240));}
-const sceneResponse=await fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_public_scene',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).catch(()=>null);if(sceneResponse?.ok){const scene=await sceneResponse.json();window.dndCampaignConfig=scene?.config||{};window.dndChapter=Math.max(1,Math.min(6,Number(scene?.config?.chapter)||1));}const data=await rpcResponse.json();if(!data)throw Error('No se encontró el personaje.');character=data.data||{};document.title='Ficha · '+(character.name||'Personaje');
+const sceneResponse=await fetch(SUPABASE_URL+'/rest/v1/rpc/dnd_public_scene',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).catch(()=>null);if(sceneResponse?.ok){const scene=await sceneResponse.json();window.dndCampaignConfig=scene?.config||{};window.dndChapter=Math.max(1,Math.min(6,Number(scene?.config?.chapter)||1));}const data=await rpcResponse.json();if(!data)throw Error('No se encontró el personaje.');character=data.data||{};lastServerCharacterData=structuredClone(character);document.title='Ficha · '+(character.name||'Personaje');
 showCharacterSheet=function(animateEntry=true){app.innerHTML=sheet(character);const entry=app.querySelector('.sheet');if(entry&&animateEntry){entry.classList.add('sheet-entry');setTimeout(()=>entry.classList.remove('sheet-entry'),1500)}mountViewNavigation('sheet');bindSheet()};
 showGuide();
 const attrsData={Fuerza:-3,Persuasión:0,Intimidación:0,Sigilo:0,Maniobra:0,Espectáculo:0,Memoria:0,Percepción:0,Salvación:3,...(character.attributes||{})};
