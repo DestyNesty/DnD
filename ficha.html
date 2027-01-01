@@ -3564,8 +3564,7 @@ svgIcon('<path d="M4 3v8m-2-8v5q0 3 2 3t2-3V3m-2 8v10M15 3c-4 3-5 7-5 10h5m0-10v
 svgIcon('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
 svgIcon('<circle cx="12" cy="12" r="8"/><path d="M4 12h16M8 9v6m4-6v6m4-6v6"/>')
 ];
-function bindSheet(){
-function characterIsIncapacitated(){
+function isCharacterIncapacitated(){
  const normalizeName=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es');
  const activeCombat=window.dndCampaignConfig?.combat;
  const characterId=String(character?.id??character?.characterId??'');
@@ -3578,7 +3577,8 @@ function characterIsIncapacitated(){
   :null;
  return participant?!!participant.incapacitated||Number(participant.pv)<=0:!!character?.incapacitated;
 }
-document.body.classList.toggle('character-incapacitated',characterIsIncapacitated());
+function bindSheet(){
+ syncIncapacitatedPalette();
 bindAmbientPlayer();
 const strip=document.querySelector('.status-strip');
 if(strip){const active=new Set(Array.isArray(character?.temporaryStatuses)?character.temporaryStatuses:[]);strip.innerHTML='<span class="status-label">Estados temporales</span>'+statusData.map(([n,d],i)=>'<button type="button" class="status-chip'+(active.has(n)?' is-active':'')+'" aria-label="'+esc(n)+'" aria-pressed="'+active.has(n)+'" data-tip="'+esc(n+' · '+d)+'"><span aria-hidden="true">'+statusIcons[i]+'</span></button>').join('');}
@@ -3633,17 +3633,9 @@ if(window.matchMedia('(hover: none), (pointer: coarse)').matches){document.query
 
 let characterRealtimeChannel=null,campaignRealtimeChannel=null,liveRefreshBusy=false,liveRefreshQueued=false;
 function syncIncapacitatedPalette(){
- const normalizeName=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es');
- const activeCombat=window.dndCampaignConfig?.combat;
- const characterId=String(character?.id??character?.characterId??'');
- const participant=activeCombat?.active&&Array.isArray(activeCombat.participants)
-  ?activeCombat.participants.find(p=>p.team==='ally'&&(
-   (p.characterToken&&String(p.characterToken)===String(token))||
-   (p.sourceId&&characterId&&String(p.sourceId)===characterId)||
-   normalizeName(p.name)===normalizeName(character?.name)
-  )):null;
- const down=participant?!!participant.incapacitated||Number(participant.pv)<=0:!!character?.incapacitated;
+ const down=isCharacterIncapacitated();
  document.body.classList.toggle('character-incapacitated',down);
+ document.documentElement.classList.toggle('character-incapacitated',down);
 }
 async function refreshLiveCharacter(){
  if(!token)return;
@@ -3675,6 +3667,7 @@ async function refreshLiveCharacter(){
   const detail=app.querySelector('#detailContent');
   const detailScroll=detail?.scrollTop||0;
   character=latest.data;
+  syncIncapacitatedPalette();
   document.title='Ficha · '+(character.name||'Personaje');
   if(layout){
    showCharacterSheet(false);
@@ -3718,7 +3711,9 @@ setupCharacterRealtime();
 // El combate se guarda en la escena compartida, no en la ficha individual.
 // Sondeamos la escena para reflejar abatimiento y reanimación aunque no llegue el broadcast.
 syncIncapacitatedPalette();
-setInterval(()=>{if(document.visibilityState==='visible')refreshLiveCharacter()},1800);
+setInterval(()=>{if(document.visibilityState==='visible')refreshLiveCharacter()},1200);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveCharacter()});
+window.addEventListener('focus',()=>refreshLiveCharacter());
 }catch(e){app.innerHTML='<div class="sheet-head"><div class="sheet-kicker">Crónicas · D&D</div><h1 class="sheet-name">Ficha no disponible</h1><p class="muted">'+esc(e.message||e)+'</p></div>'}
 
 function showGuide(){
@@ -5058,6 +5053,13 @@ html,body,#app,main,.sheet,.sheet-head,.sheet-layout,.sheet-foot,
  content:none!important;display:none!important;
 }
 
-body.character-incapacitated{--sheet-state-accent:#a33b40}body.character-incapacitated .sheet-panel{border-color:#874047!important;box-shadow:inset 0 0 24px #8e263018,0 0 10px #8e263018}body.character-incapacitated .vital-row,body.character-incapacitated .quality-card{border-color:#874047!important}body.character-incapacitated .sheet-head{color:#e7aaa5}
-body.character-incapacitated{background:radial-gradient(ellipse at 50% 0,#3b1b24,#0b1118 70%)!important}body.character-incapacitated .sheet-panel{background:linear-gradient(145deg,rgba(65,24,30,.97),rgba(25,17,22,.98))!important;border-color:#c14a52!important;box-shadow:inset 0 0 34px #a51d2a33,0 0 16px #a51d2a55!important}body.character-incapacitated .sheet-head .sheet-name{color:#ffaaa5!important;text-shadow:0 0 12px #a51d2a66}body.character-incapacitated .vital-row{border-color:#c14a52!important}
+/* La paleta cambia solo los elementos de interfaz; los fondos de página y paneles permanecen intactos. */
+:root.character-incapacitated,body.character-incapacitated{--sheet-state-accent:#c34d55;--sheet-state-text:#ef8588;--sheet-state-line:#a9434b}
+body.character-incapacitated .sheet :is(h1,h2,h3,h4,p,span,b,strong,small,label,button,a,summary,li,dt,dd,em,i,output){color:var(--sheet-state-text)!important}
+body.character-incapacitated .sheet :is(.sheet-title,.sheet-kicker,.sheet-name,.sheet-class,.sheet-pronunciation,.sheet-origin,.sheet-family,.ornament,.vital-row,.quality-card,.attr,.weapon-card,.weapon-card h3,.weapon-card strong,.weapon-dexterity,.weapon-optimal,.effect-badge,.status-label,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.section-label,.detail-label,.detail-value,.view-pearl,.pearl-label){color:var(--sheet-state-text)!important;border-color:var(--sheet-state-line)!important}
+body.character-incapacitated .sheet :is(.sheet-panel,.vital-row,.quality-card,.attr,.weapon-card,.effect-badge,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.view-pearl .pearl-orb,button,a){border-color:var(--sheet-state-line)!important}
+body.character-incapacitated .sheet svg,body.character-incapacitated .sheet svg *{stroke:var(--sheet-state-text)!important;fill:var(--sheet-state-text)!important}
+body.character-incapacitated .sheet :is(*:before,*:after){color:var(--sheet-state-text)!important;border-color:var(--sheet-state-line)!important}
+body.character-incapacitated .sheet .view-pearl .pearl-orb,body.character-incapacitated .sheet .pearl-orb.is-active{box-shadow:0 0 12px #b8323c88!important}
+body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb{background:radial-gradient(circle,#8c2935,#35141b 70%)!important}
 </style>
