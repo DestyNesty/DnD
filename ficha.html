@@ -4984,7 +4984,30 @@ html,body,#app,main,.sheet,.sheet-head,.sheet-layout,.sheet-foot,
 body.character-incapacitated #app .sheet .portrait-empty{
  border-color:#c64b58!important;
  outline-color:rgba(201,83,96,.82)!important;
- box-shadow:inset 0 0 0 5px #17171b,inset 0 0 0 6px #984650,0 8px 24px #0006!important;
+ /* Se conservan las capas originales del marco; solo cambia el tono de sus filetes dorados. */
+ box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #c64b58,inset 0 0 0 9px #17171b,inset 0 0 0 10px #984650,0 8px 24px #0006!important;
+ /* Las diagonales art déco se recolorean sin aplicar filtros al interior de la ilustración. */
+ background-image:
+  linear-gradient(135deg,transparent 46%,#c64b58 47%,#c64b58 49%,transparent 50%),
+  linear-gradient(225deg,transparent 46%,#c64b58 47%,#c64b58 49%,transparent 50%),
+  radial-gradient(ellipse at center,#28272d,#15161a 75%)!important;
+}
+body.character-incapacitated #app .sheet .center-column .view-navigation::before{
+ background:linear-gradient(90deg,transparent,#984650 12%,#d16a75 50%,#984650 88%,transparent)!important;
+ box-shadow:0 0 4px #c9536066!important;
+}
+body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-label{
+ color:#c95360!important;
+ text-shadow:0 0 5px #c9536033!important;
+}
+body.character-incapacitated #app .sheet .sheet-head .sheet-class,
+body.character-incapacitated #app .sheet .sheet-head .sheet-class .sheet-origin-inline,
+body.character-incapacitated #app .sheet .sheet-head .sheet-class .sheet-class-name{
+ color:#c95360!important;
+}
+body.character-incapacitated #app .sheet .sheet-head .sheet-class .sheet-home-link{
+ color:#c95360!important;
+ text-shadow:0 0 5px #c9536055!important;
 }
 body.character-incapacitated #app .sheet .portrait-empty::before,
 body.character-incapacitated #app .sheet .portrait-empty::after,
