@@ -3660,9 +3660,6 @@ function showGuide(){
  const d=character, unlocked=Math.max(1,Math.min(6,Number(window.dndChapter)||1));
  const defaults=[[109,52],[139,76],[112,102],[86,85],[79,139],[116,163]];
  const layoutKey='dnd-star-layout-'+token;
- // Reinicio único solicitado: restablece estrellas y mini estrellas, conservando los ajustes del SVG.
- const resetKey='dnd-star-reset-20261227-'+token;
- // No borrar automáticamente la constelación personalizada del navegador.
  let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const isRichard=String(d.name||'').toLowerCase()==='richard corell';
  const names=isRichard?['Vespera','Rubí','Sanguis','Eritria','Médula','Arteris']:['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
