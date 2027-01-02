@@ -3659,7 +3659,7 @@ function showGuide(){
  const layoutKey='dnd-star-layout-'+token;
  // Reinicio único solicitado: restablece estrellas y mini estrellas, conservando los ajustes del SVG.
  const resetKey='dnd-star-reset-20261227-'+token;
- try{if(token==='c749ca1c-a5ac-47f2-a0d5-43a0d2b38856'&&!localStorage.getItem(resetKey)){localStorage.removeItem(layoutKey);localStorage.removeItem('dnd-mini-stars-'+token);localStorage.setItem(resetKey,'1')}}catch{}
+ try{if(token==='05fb9a2e-950a-493c-bcc1-2a663ac07ed2'&&!localStorage.getItem(resetKey)){localStorage.removeItem(layoutKey);localStorage.removeItem('dnd-mini-stars-'+token);localStorage.setItem(resetKey,'1')}}catch{}
  let points=defaults.map(p=>p.slice());try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(Array.isArray(saved)&&saved.length===6&&saved.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))points=saved}catch{}
  const isRichard=String(d.name||'').toLowerCase()==='richard corell';
  const names=isRichard?['Vespera','Rubí','Sanguis','Eritria','Médula','Arteris']:['Alhazar','Nerith','Sadalor','Veyrion','Azmira','Thalassar'];
