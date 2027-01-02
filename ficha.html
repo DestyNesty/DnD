@@ -5168,34 +5168,19 @@ body.character-in-combat #app .sheet .portrait-empty .frame-spark{
 
 
 <style id="portrait-halo-and-particles-intensity-v2">
-/* Halo cuatro veces más ancho, pero menos opaco; siempre hacia dentro del retrato. */
+/* Halo ancho, de transición más gradual y con menor intensidad general. */
 .center-column .portrait-empty .frame-particles:before{
-  opacity:.66!important;
-  filter:blur(3px)!important;
+  opacity:.44!important;
+  filter:blur(7px)!important;
   background:
-    linear-gradient(to bottom,var(--frame-glow),transparent) top / 100% 52px no-repeat,
-    linear-gradient(to top,var(--frame-glow),transparent) bottom / 100% 52px no-repeat,
-    linear-gradient(to right,var(--frame-glow),transparent) left / 52px 100% no-repeat,
-    linear-gradient(to left,var(--frame-glow),transparent) right / 52px 100% no-repeat!important;
+    linear-gradient(to bottom,var(--frame-glow) 0%,transparent 100%) top / 100% 52px no-repeat,
+    linear-gradient(to top,var(--frame-glow) 0%,transparent 100%) bottom / 100% 52px no-repeat,
+    linear-gradient(to right,var(--frame-glow) 0%,transparent 100%) left / 52px 100% no-repeat,
+    linear-gradient(to left,var(--frame-glow) 0%,transparent 100%) right / 52px 100% no-repeat!important;
 }
-body.character-incapacitated #app .sheet .portrait-empty{--frame-glow:rgba(255,20,48,.72)!important}
-body.character-in-combat #app .sheet .portrait-empty{--frame-glow:rgba(230,180,75,.62)!important}
-/* Partículas algo mayores, más luminosas y claramente visibles sobre el halo. */
-.center-column .portrait-empty .frame-spark{
-  width:2px!important;height:2px!important;
-  box-shadow:0 0 5px 2px currentColor!important;
-}
-body.character-incapacitated #app .sheet .portrait-empty .frame-spark{
-  color:#ff263f!important;
-  box-shadow:0 0 6px 2px rgba(255,38,63,.95)!important;
-  animation-duration:5.2s!important;
-}
-body.character-in-combat #app .sheet .portrait-empty .frame-spark{
-  color:#f0bd58!important;
-  background:#f0bd58!important;
-  box-shadow:0 0 5px 2px rgba(240,189,88,.88)!important;
-  animation-duration:4.7s!important;
-}
+body.character-incapacitated #app .sheet .portrait-empty{--frame-glow:rgba(255,20,48,.58)!important}
+body.character-in-combat #app .sheet .portrait-empty{--frame-glow:rgba(230,180,75,.50)!important}
+/* Las partículas recuperan su tamaño, brillo y velocidad anteriores. */
 </style>
 
 </body>
