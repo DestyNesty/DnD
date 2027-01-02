@@ -5079,6 +5079,93 @@ body.character-in-combat #app .sheet .portrait-empty .frame-spark{color:#e6b44b;
 
 </style>
 
+
+<style id="portrait-four-edge-halo-final">
+/* El halo nace en los cuatro bordes y se difumina únicamente hacia el interior. */
+.center-column .portrait-empty .frame-particles{
+  inset:1px!important;
+  overflow:hidden!important;
+}
+.center-column .portrait-empty .frame-particles:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  filter:blur(2px);
+  opacity:.95;
+  background:
+    linear-gradient(to bottom,var(--frame-glow),transparent) top / 100% 13px no-repeat,
+    linear-gradient(to top,var(--frame-glow),transparent) bottom / 100% 13px no-repeat,
+    linear-gradient(to right,var(--frame-glow),transparent) left / 13px 100% no-repeat,
+    linear-gradient(to left,var(--frame-glow),transparent) right / 13px 100% no-repeat;
+}
+body.character-incapacitated #app .sheet .portrait-empty{
+  --frame-glow:rgba(255,20,48,.95);
+  box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #c64b58,inset 0 0 0 9px #17171b,inset 0 0 0 10px #984650,0 8px 24px #0008!important;
+}
+body.character-in-combat #app .sheet .portrait-empty{
+  --frame-glow:rgba(230,180,75,.82);
+  box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #c39b5d,inset 0 0 0 9px #17171b,inset 0 0 0 10px #8e714a,0 8px 24px #0008!important;
+}
+/* Partículas diminutas: distribuidas por los cuatro lados y dirigidas hacia el interior. */
+.center-column .portrait-empty .frame-spark{
+  width:1px!important;height:1px!important;
+  background:currentColor!important;
+  box-shadow:0 0 3px 1px currentColor!important;
+  bottom:auto!important;
+  animation-duration:4.8s!important;
+}
+.center-column .portrait-empty .spark-1{left:12%!important;top:0!important;animation:frame-from-top 4.8s 0s infinite!important}
+.center-column .portrait-empty .spark-2{left:43%!important;top:0!important;animation:frame-from-top 5.4s 1.1s infinite!important}
+.center-column .portrait-empty .spark-3{left:76%!important;top:0!important;animation:frame-from-top 4.6s 2s infinite!important}
+.center-column .portrait-empty .spark-4{left:12%!important;top:auto!important;bottom:0!important;animation:frame-from-bottom 5.2s .6s infinite!important}
+.center-column .portrait-empty .spark-5{left:48%!important;top:auto!important;bottom:0!important;animation:frame-from-bottom 4.7s 1.8s infinite!important}
+.center-column .portrait-empty .spark-6{left:82%!important;top:auto!important;bottom:0!important;animation:frame-from-bottom 5.5s 2.7s infinite!important}
+.center-column .portrait-empty .spark-7{left:0!important;top:18%!important;animation:frame-from-left 4.9s .3s infinite!important}
+.center-column .portrait-empty .spark-8{left:0!important;top:48%!important;animation:frame-from-left 5.6s 2.2s infinite!important}
+.center-column .portrait-empty .spark-9{left:0!important;top:79%!important;animation:frame-from-left 4.6s .8s infinite!important}
+.center-column .portrait-empty .spark-10{left:auto!important;right:0!important;top:22%!important;animation:frame-from-right 5.3s 1.5s infinite!important}
+.center-column .portrait-empty .spark-11{left:auto!important;right:0!important;top:54%!important;animation:frame-from-right 4.8s 2.9s infinite!important}
+.center-column .portrait-empty .spark-12{left:auto!important;right:0!important;top:83%!important;animation:frame-from-right 5.5s 1.9s infinite!important}
+@keyframes frame-from-top{
+  0%{transform:translate(0,0);opacity:0}
+  18%{opacity:.85}
+  65%{transform:translate(5px,42px);opacity:.55}
+  100%{transform:translate(8px,62px);opacity:0}
+}
+@keyframes frame-from-bottom{
+  0%{transform:translate(0,0);opacity:0}
+  18%{opacity:.85}
+  65%{transform:translate(-5px,-42px);opacity:.55}
+  100%{transform:translate(-8px,-62px);opacity:0}
+}
+@keyframes frame-from-left{
+  0%{transform:translate(0,0);opacity:0}
+  18%{opacity:.85}
+  65%{transform:translate(42px,5px);opacity:.55}
+  100%{transform:translate(62px,8px);opacity:0}
+}
+@keyframes frame-from-right{
+  0%{transform:translate(0,0);opacity:0}
+  18%{opacity:.85}
+  65%{transform:translate(-42px,-5px);opacity:.55}
+  100%{transform:translate(-62px,-8px);opacity:0}
+}
+body.character-incapacitated #app .sheet .portrait-empty .frame-spark{
+  color:#ff263f!important;
+  box-shadow:0 0 3px 1px rgba(255,38,63,.9)!important;
+  animation-duration:5.8s!important;
+}
+body.character-in-combat #app .sheet .portrait-empty .frame-spark{
+  color:#e6b44b!important;
+  box-shadow:0 0 2px 1px rgba(230,180,75,.75)!important;
+  animation-duration:5.1s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .center-column .portrait-empty .frame-spark{animation:none!important;opacity:.35}
+}
+</style>
+
 </body>
 </html>
 
