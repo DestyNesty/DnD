@@ -4091,6 +4091,102 @@ html,body,#app,main,.sheet-head,.sheet-layout,.sheet-layout>.column,
   cursor:url("https://destynesty.github.io/DnD/assets/cursors/normal.png?v=20261231") 0 32,default!important;
 }
 </style>
+
+<style id="incapacitated-visual-parity-final">
+body.character-incapacitated{
+ --down-title:#f0d0cc;--down-heading:#e59a98;--down-text:#dfb7b2;--down-muted:#c58b89;
+ --down-value:#f2cbc5;--down-line:#a94b55;--down-edge:#71313d;
+ --down-accent:#d94b59;--down-bright:#ffd0ca;--down-dark:#4b1823;--down-dim:#a65a62;
+ --down-glow:rgba(217,75,89,.38);
+}
+body.character-incapacitated .sheet .sheet-name{color:#f0d0cc!important}
+body.character-incapacitated .sheet .vital-row,
+body.character-incapacitated .sheet .attr{
+ background:#121419!important;box-shadow:none!important;border-color:var(--down-line)!important;
+}
+body.character-incapacitated .sheet .vital-row *,
+body.character-incapacitated .sheet .attr *{color:var(--down-value)!important}
+body.character-incapacitated .sheet .weapon-dexterity,
+body.character-incapacitated .sheet .weapon-entry,
+body.character-incapacitated .sheet .weapon-copy,
+body.character-incapacitated .sheet .weapon-copy p,
+body.character-incapacitated .sheet .weapon-description,
+body.character-incapacitated .sheet .weapon-damage,
+body.character-incapacitated .sheet .weapon-range,
+body.character-incapacitated .sheet .weapon-copy h3{color:#f0d6d1!important}
+body.character-incapacitated .sheet .weapon-copy strong,
+body.character-incapacitated .sheet .weapon-damage strong{color:#ffd0ca!important}
+body.character-incapacitated .sheet .quality-grid .quality-weak,
+body.character-incapacitated .sheet .specialist-list .quality-weak{border-color:#d45b62!important;color:#f0b5b2!important}
+body.character-incapacitated .sheet .quality-grid .quality-strong,
+body.character-incapacitated .sheet .specialist-list .quality-strong{border-color:#668fae!important;color:#b9d8ec!important}
+body.character-incapacitated .sheet .quality-weak b,
+body.character-incapacitated .sheet .quality-weak span{color:#f0b5b2!important}
+body.character-incapacitated .sheet .quality-strong b,
+body.character-incapacitated .sheet .quality-strong span{color:#b9d8ec!important}
+body.character-incapacitated .sheet .specialist-list .quality-weak:before,
+body.character-incapacitated .sheet .specialist-list .quality-weak:after{color:#e77a80!important}
+body.character-incapacitated .sheet .specialist-list .quality-strong:before,
+body.character-incapacitated .sheet .specialist-list .quality-strong:after{color:#8db6d2!important}
+body.character-incapacitated .sheet .pearl-orb{
+ color:#ffe0dc!important;border-color:#e36a70!important;
+ background:radial-gradient(circle at 32% 24%,#ffd6d0 0,#d65a63 23%,#8c2638 55%,#35131e 86%)!important;
+ box-shadow:inset 0 0 7px #ffd5d066,0 0 8px #bd344a88,0 2px 6px #0009!important;
+}
+body.character-incapacitated .sheet .view-pearl{color:#e6aaa6!important}
+body.character-incapacitated .sheet .view-pearl.is-active{color:#ffd0ca!important}
+body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb{
+ color:#fff0ed!important;border-color:#ffaaa6!important;
+ box-shadow:0 0 8px #e75a68,0 0 19px #c52e4caa,inset 0 0 9px #ffe0dc88!important;
+}
+body.character-incapacitated .sheet .pearl-orb svg{color:#ffe0dc!important;stroke:#ffe0dc!important}
+body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb:before,
+body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb:after{filter:hue-rotate(300deg) saturate(1.5)!important}
+body.character-incapacitated .sheet .survival-panel .need-diamond,
+body.character-incapacitated .sheet .survival-panel .diamond-track{background:transparent!important;box-shadow:none!important}
+body.character-incapacitated .sheet .survival-panel .diamond-track:before{
+ background:linear-gradient(to right,#d94b59 var(--fill),transparent var(--fill))!important;box-shadow:none!important;
+}
+body.character-incapacitated .sheet .survival-panel .diamond-track i{
+ background:transparent!important;border-color:#79505a!important;box-shadow:none!important;
+}
+body.character-incapacitated .sheet .survival-panel .diamond-track i.filled{
+ background:#d94b59!important;border-color:#ffaaa6!important;box-shadow:0 0 5px #d94b5988!important;
+}
+body.character-incapacitated .sheet .trait-card,
+body.character-incapacitated .sheet .trait-card.locked-trait,
+body.character-incapacitated .sheet .trait-card.unlocked-trait{
+ background:#121419!important;box-shadow:none!important;
+}
+body.character-incapacitated .sheet .trait-card{border-color:#9b515a!important}
+body.character-incapacitated .sheet .trait-card b{color:#f0cbc6!important}
+body.character-incapacitated .sheet .trait-card small{color:#d58b8b!important}
+body.character-incapacitated .sheet .sheet-panel,
+body.character-incapacitated .sheet .sheet-panel:before,
+body.character-incapacitated .sheet .sheet-panel:after,
+body.character-incapacitated .sheet .ornament,
+body.character-incapacitated .sheet .sheet-title:after,
+body.character-incapacitated .sheet .trait-group-title,
+body.character-incapacitated .sheet .section-label,
+body.character-incapacitated .sheet .detail-label,
+body.character-incapacitated .sheet .need-name i,
+body.character-incapacitated .sheet .credit-amount,
+body.character-incapacitated .sheet .artifact-trigger,
+body.character-incapacitated .sheet .history-button{
+ border-color:var(--down-line)!important;color:var(--down-bright)!important;
+}
+body.character-incapacitated .sheet :is(.sheet-title,.trait-group-title,.section-label,.detail-label){color:var(--down-heading)!important}
+body.character-incapacitated .sheet :is(.sheet-panel,.weapon-entry,.quality-card,.trait-card,.vital-row,.attr,.inventory-credits-card,.inv-row,.status-chip){
+ outline-color:var(--down-edge)!important;border-color:var(--down-line)!important;
+}
+body.character-incapacitated .sheet .sheet-panel{box-shadow:0 8px 24px #0006,0 0 5px rgba(217,75,89,.12)!important}
+body.character-incapacitated .sheet .sheet-panel:after,
+body.character-incapacitated .sheet .sheet-panel:before{color:var(--down-bright)!important}
+body.character-incapacitated .sheet .ambient-volume{accent-color:#e36a70!important}
+body.character-incapacitated .sheet .ambient-volume::-webkit-slider-thumb{background:#e36a70!important;border-color:#ffd0ca!important}
+body.character-incapacitated .sheet .ambient-volume::-moz-range-thumb{background:#e36a70!important;border-color:#ffd0ca!important}
+</style>
+
 </body></html>
 <style>.artifact-specific-inner{gap:20px!important}.artifact-specific-inner .artifact-section+.artifact-section{border-top:1px solid #806b4c;padding-top:16px!important;margin-top:2px}.artifact-specific-inner .curse{text-align:center!important;border-top:1px solid #806b4c;padding-top:18px!important}.guide-star-edit-controls{display:flex;justify-content:center;gap:8px;margin:8px auto}.guide-star-edit-controls button{background:#211e1a;border:1px solid #806b4c;color:#d9bd8c;padding:6px 10px;font:.68rem Georgia,serif;letter-spacing:.06em;cursor:pointer}.guide-star-edit-controls button[aria-pressed=true]{background:#66502e;color:#fff0c8}.guide-star-editing .guide-star,.guide-mini-editing .guide-mini-star{cursor:grab}</style>
 
