@@ -3609,7 +3609,7 @@ async function refreshLiveCharacter(){
   if(activePearl==='artifact'||activeMode==='artifact'){
    showCharacterSheet(false);
    enterMode('artifact');
-  }else if(activePearl==='sheet'||layout){
+  }else if(activePearl==='sheet'||(!activePearl&&layout?.dataset.liveMode!=='character')){
    showCharacterSheet(false);
   }else{
    showGuide();
