@@ -3132,113 +3132,7 @@ a,a *,button,button *,[role="button"],[role="button"] *,select,summary,label[for
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li,
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-objectives li.objective-done{color:#e3d6c1!important}
 .column-detail-view:has(.bond-v2) .artifact-archive-content.bond-content.bond-v2 .bond-nature{font-size:.76rem!important;line-height:1.5!important}
-</style><style id="incapacitated-refined-palette">
-/* Paleta de abatido: tonos diferenciados sin alterar la geometría de los SVG. */
-body.character-incapacitated{
- --down-title:#d8a19e; --down-heading:#c38b87; --down-text:#c6a19b;
- --down-muted:#a8807d; --down-value:#e1b5ad; --down-line:#815255;
- --down-edge:#573a3e; --down-glow:rgba(160,77,82,.28);
-}
-body.character-incapacitated .sheet{color:var(--down-text)}
-body.character-incapacitated .sheet .sheet-name{color:var(--down-title)!important}
-body.character-incapacitated .sheet :is(.sheet-class,.sheet-origin,.sheet-family,.sheet-pronunciation,.sheet-kicker){color:var(--down-muted)!important}
-body.character-incapacitated .sheet :is(h2,h3,h4,.section-label,.detail-label,.status-label){color:var(--down-heading)!important}
-body.character-incapacitated .sheet :is(b,strong,.detail-value,.weapon-name){color:var(--down-value)!important}
-body.character-incapacitated .sheet :is(p,span,small,label,em,li,dt,dd,button,a,summary){color:var(--down-text)!important}
-body.character-incapacitated .sheet :is(.sheet-panel,.vital-row,.quality-card,.attr,.weapon-card,.effect-badge,.status-chip,.need-diamond,.inv-row,.inventory-credits-card,.guide-card,.portrait-empty,.ambient-toggle){
- border-color:var(--down-line)!important;outline-color:var(--down-edge)!important;
-}
-body.character-incapacitated .sheet :is(.vital-row,.attr,.quality-card,.weapon-card,.inventory-credits-card,.inv-row,.effect-badge,.status-chip,.need-diamond){
- background:linear-gradient(120deg,rgba(113,58,62,.32),rgba(35,25,29,.94) 75%)!important;
- box-shadow:inset 0 0 12px rgba(151,72,78,.10),0 0 6px rgba(151,72,78,.10)!important;
-}
-/* No sustituir las sombras múltiples ni los pseudoelementos del marco. */
-body.character-incapacitated .sheet .portrait-empty{border-color:var(--down-line)!important;}
-
-body.character-incapacitated .sheet :is(.view-pearl .pearl-orb){
- background:radial-gradient(circle at 32% 25%,#d3a29d 0,#a46668 24%,#63383f 54%,#2c1e23 85%)!important;
- border-color:var(--down-line)!important;
- box-shadow:inset 0 0 5px #d9a6a044,0 2px 6px #0009,0 0 8px var(--down-glow)!important;
-}
-body.character-incapacitated .sheet .view-pearl.is-active .pearl-orb{
- background:radial-gradient(circle,#79454c,#342128 75%)!important;
- box-shadow:0 0 12px var(--down-glow),inset 0 0 8px #d9a6a033!important;
-}
-/* Los SVG conservan fill, stroke y sus atributos originales. */
-body.character-incapacitated .sheet svg{color:var(--down-heading)}
-body.character-incapacitated .sheet .guide-constellation :is(.star-ray,.star-core){color:var(--down-value)}
-</style><style id="incapacitated-remaining-accents">
-body.character-incapacitated{
- --down-accent:#bb8584;--down-bright:#e1b5ad;--down-dark:#603c43;--down-dim:#82585c;
-}
-body.character-incapacitated .sheet .diamond-track:before{
- background:linear-gradient(to right,var(--down-accent) var(--fill),#171519 var(--fill))!important;
-}
-body.character-incapacitated .sheet .diamond-track i{border-color:var(--down-dim)!important}
-body.character-incapacitated .sheet .diamond-track i.filled{
- background:var(--down-accent)!important;border-color:var(--down-bright)!important;box-shadow:0 0 5px #bb858455!important;
-}
-body.character-incapacitated .sheet .center-column .view-navigation:before{
- background:var(--down-dim)!important;border-color:var(--down-dim)!important;
-}
-body.character-incapacitated .sheet .view-pearl .pearl-orb:before,
-body.character-incapacitated .sheet .view-pearl .pearl-orb:after{
- border-color:var(--down-accent)!important;box-shadow:0 0 5px #bb858477!important;
-}
-body.character-incapacitated .sheet .ambient-volume{accent-color:var(--down-accent)!important}
-body.character-incapacitated .sheet .guide-constellation .star-spark{stroke:var(--down-accent)!important}
-body.character-incapacitated .sheet .guide-constellation text{fill:var(--down-bright)!important}
-body.character-incapacitated .sheet .story-first:first-letter{color:var(--down-bright)!important}
-body.character-incapacitated .sheet .artifact-section,
-body.character-incapacitated .sheet .artifact-image,
-body.character-incapacitated .sheet .artifact-main-panel,
-body.character-incapacitated .sheet .artifact-specific-panel,
-body.character-incapacitated .sheet .locked-ultimate{
- border-color:var(--down-line)!important;
-}
-body.character-incapacitated .sheet .artifact-section,
-body.character-incapacitated .sheet .locked-ultimate{
- background:linear-gradient(120deg,#38272d,#19171b)!important;
-}
-body.character-incapacitated .sheet .artifact-section :is(h2,h3,h4,p,small,em),
-body.character-incapacitated .sheet .artifact-main-inner :is(h2,p,i,small),
-body.character-incapacitated .sheet :is(.guide-story-heading,.guide-story-progress,.story-page,.story-heading small,.history-button,.trait-tip){
- color:var(--down-text)!important;
-}
-/* Los iconos conservan fill y stroke propios; los glifos de las perlas conservan su marfil. */
-
-/* Acentos pendientes: selectores específicos, sin modificar la geometría de iconos. */
-body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-orb{
- background:radial-gradient(circle at 30% 25%,#d4a19d,#a46b70 30%,#613940 65%,#302128)!important;
- border-color:#a16c70!important;
-}
-body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-orb:before,
-body.character-incapacitated #app .sheet .center-column .view-navigation .pearl-orb:after{
- border-color:#ad777a!important;box-shadow:0 0 6px #b77c8077!important;
-}
-body.character-incapacitated #app .sheet .view-navigation .pearl-orb svg{color:#f3dfb9!important}
-body.character-incapacitated #app .sheet :is(.artifact-section,.artifact-section.curse,.sessions-frame,.locked-ultimate,.artifact-image){
- border-color:#815255!important;
-}
-body.character-incapacitated #app .sheet .artifact-specific-panel .artifact-section{
- border:1px solid #815255!important;
- background:linear-gradient(120deg,#38272d,#19171b)!important;
-}
-body.character-incapacitated #app .sheet :is(.artifact-section,.artifact-main-inner,.artifact-specific-inner,.sessions-frame,.star-detail,.quality-grid,.weapon-dexterity) :is(h2,h3,h4,p,small,em,i,b,strong,span),
-body.character-incapacitated #app .sheet :is(#openFeats,.feats-footer,.weapon-dexterity,.quality-card,.quality-card span,.quality-card b,.quality-card strong,.star-detail,.star-detail strong,.star-detail small,.star-detail span){
- color:#c6a19b!important;text-shadow:none!important;
-}
-body.character-incapacitated #app .sheet .sessions-frame{
- background:linear-gradient(110deg,#3b292f,#20191e)!important;
- box-shadow:inset 0 0 0 2px #241b20,inset 0 0 0 3px #815255!important;
-}
-body.character-incapacitated #app .sheet .curse-pearl{
- background:radial-gradient(circle at 30% 25%,#d4a19d,#9c6269 45%,#342128 85%)!important;
- border-color:#a16c70!important;color:#e1b5ad!important;
-}
-/* Dejar intactos los pseudoelementos nativos del range: no cambiar su tamaño ni fondo. */
-</style>
-</head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
+</style></head><body><main id="app"><p>Abriendo ficha…</p></main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 const SUPABASE_URL='https://rmitcsybvepxnqtxgagf.supabase.co';
 const SUPABASE_KEY='sb_publishable_42LLB1ORAuVejhpzBfC1nw_4With-Nm';
@@ -4092,147 +3986,7 @@ html,body,#app,main,.sheet-head,.sheet-layout,.sheet-layout>.column,
 }
 </style>
 
-<style id="incapacitated-visual-parity-final">
-/* Abatido: conservar fondos, jerarquía y contrastes de la ficha viva. */
-body.character-incapacitated #app .sheet{
- --down-red:#e34f5d;--down-red-bright:#ff9295;--down-red-soft:#d8898d;
- --down-red-line:#a84b56;--down-red-dark:#35171e;--down-flat:#121419;
-}
-body.character-incapacitated #app .sheet .sheet-name{
- color:#f1e9e3!important;
-}
-body.character-incapacitated #app .sheet .sheet-class{
- color:#e0bcb8!important;
-}
-/* Atributos: el mismo fondo plano que en estado vivo. */
-body.character-incapacitated #app .sheet .vital-row{
- background:#121419!important;
- background-image:none!important;
- border:1px solid #a84b56!important;
- box-shadow:none!important;
- color:#f0d2cf!important;
-}
-body.character-incapacitated #app .sheet .vital-row span,
-body.character-incapacitated #app .sheet .vital-row b,
-body.character-incapacitated #app .sheet .vital-row svg{
- color:#f0d2cf!important;stroke:#f0d2cf!important;
-}
-/* Armamento: aclarar de verdad todos los textos de cada arma. */
-body.character-incapacitated #app .sheet .weapon-dexterity,
-body.character-incapacitated #app .sheet .weapon-entry,
-body.character-incapacitated #app .sheet .weapon-copy,
-body.character-incapacitated #app .sheet .weapon-copy h3,
-body.character-incapacitated #app .sheet .weapon-copy p,
-body.character-incapacitated #app .sheet .weapon-copy b,
-body.character-incapacitated #app .sheet .weapon-copy strong,
-body.character-incapacitated #app .sheet .weapon-copy .weapon-name,
-body.character-incapacitated #app .sheet .weapon-copy .weapon-description,
-body.character-incapacitated #app .sheet .weapon-copy .weapon-optimal{
- color:#f0ded9!important;
-}
-body.character-incapacitated #app .sheet .weapon-entry{
- background:#111419!important;background-image:none!important;
- border-color:#a84b56!important;
-}
-body.character-incapacitated #app .sheet .weapon-copy .weapon-damage strong,
-body.character-incapacitated #app .sheet .weapon-copy .weapon-optimal strong{
- color:#ffd0ca!important;
-}
-/* Cualidades: mantener los dos colores diferenciados de la ficha viva. */
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak{
- background:#211719!important;background-image:none!important;
- border:1px solid #d65360!important;outline:1px solid #d65360!important;
- box-shadow:inset 0 0 12px #9f303c22!important;color:#f2b9b8!important;
-}
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak span,
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak b,
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak strong{
- color:#f2b9b8!important;
-}
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong{
- background:#171b20!important;background-image:none!important;
- border:1px solid #7199ba!important;outline:1px solid #7199ba!important;
- box-shadow:inset 0 0 12px #456d9122!important;color:#c1def2!important;
-}
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong span,
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong b,
-body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong strong{
- color:#c1def2!important;
-}
-/* Perlas: rojas también en el símbolo interior, no solo en la esfera. */
-body.character-incapacitated #app .sheet .view-navigation .pearl-orb{
- color:#ffe3df!important;border-color:#f0787d!important;
- background:radial-gradient(circle at 30% 23%,#ffd9d3 0,#e45b67 24%,#9f263b 58%,#3b121f 88%)!important;
- box-shadow:inset 0 0 7px #ffe0dc77,0 0 10px #d83b5588,0 2px 6px #0009!important;
-}
-body.character-incapacitated #app .sheet .view-navigation .pearl-orb svg,
-body.character-incapacitated #app .sheet .view-navigation .pearl-orb svg *{
- color:#ffb8b8!important;stroke:#ffb8b8!important;fill:none!important;
-}
-body.character-incapacitated #app .sheet .view-navigation .pearl-label{
- color:#e8aaa8!important;
-}
-body.character-incapacitated #app .sheet .view-navigation .view-pearl.is-active .pearl-orb{
- border-color:#ffb0ae!important;box-shadow:0 0 10px #f05266,0 0 22px #d52e4caa,inset 0 0 9px #ffe0dc99!important;
-}
-body.character-incapacitated #app .sheet .view-navigation .view-pearl.is-active .pearl-orb:before,
-body.character-incapacitated #app .sheet .view-navigation .view-pearl.is-active .pearl-orb:after{
- filter:hue-rotate(300deg) saturate(2)!important;
-}
-/* Supervivencia: pistas transparentes, sin una banda rectangular detrás. */
-body.character-incapacitated #app .sheet .needs,
-body.character-incapacitated #app .sheet .need-diamond,
-body.character-incapacitated #app .sheet .need-head,
-body.character-incapacitated #app .sheet .diamond-track{
- background:transparent!important;background-image:none!important;box-shadow:none!important;
-}
-body.character-incapacitated #app .sheet .diamond-track:before{
- background:linear-gradient(to right,#e34f5d var(--fill),transparent var(--fill))!important;
-}
-body.character-incapacitated #app .sheet .diamond-track i{
- background:#111419!important;border-color:#874b55!important;box-shadow:none!important;
-}
-body.character-incapacitated #app .sheet .diamond-track i.filled{
- background:#e34f5d!important;border-color:#ff9da0!important;box-shadow:0 0 6px #e34f5d99!important;
-}
-/* Rasgos: las tarjetas sin activar vuelven al mismo fondo oscuro liso. */
-body.character-incapacitated #app .sheet .traits-panel .trait-card{
- background:#121419!important;background-image:none!important;
- border:1px solid #76515a!important;box-shadow:none!important;
-}
-body.character-incapacitated #app .sheet .traits-panel .trait-card b{
- color:#e8d4d0!important;
-}
-body.character-incapacitated #app .sheet .traits-panel .trait-card small{
- color:#c58b89!important;
-}
-body.character-incapacitated #app .sheet .traits-panel .trait-group-title{
- color:#e0a1a0!important;
-}
-/* Ornamentación general en carmesí intenso, sin tocar geometrías ni tamaños. */
-body.character-incapacitated #app .sheet .sheet-panel{
- border-color:#a84b56!important;outline-color:#71313d!important;
-}
-body.character-incapacitated #app .sheet .sheet-title,
-body.character-incapacitated #app .sheet .sheet-title:after,
-body.character-incapacitated #app .sheet .ornament,
-body.character-incapacitated #app .sheet .portrait-empty:before,
-body.character-incapacitated #app .sheet .portrait-empty:after,
-body.character-incapacitated #app .sheet .artifact-trigger,
-body.character-incapacitated #app .sheet .ambient-player,
-body.character-incapacitated #app .sheet .ambient-toggle,
-body.character-incapacitated #app .sheet .need-name i,
-body.character-incapacitated #app .sheet .status-label{
- color:#ed9998!important;
-}
-body.character-incapacitated #app .sheet .artifact-trigger,
-body.character-incapacitated #app .sheet .ambient-toggle{
- border-color:#a84b56!important;
-}
-body.character-incapacitated #app .sheet .ambient-volume{accent-color:#e34f5d!important}
-</style>
 
-</body></html>
 <style>.artifact-specific-inner{gap:20px!important}.artifact-specific-inner .artifact-section+.artifact-section{border-top:1px solid #806b4c;padding-top:16px!important;margin-top:2px}.artifact-specific-inner .curse{text-align:center!important;border-top:1px solid #806b4c;padding-top:18px!important}.guide-star-edit-controls{display:flex;justify-content:center;gap:8px;margin:8px auto}.guide-star-edit-controls button{background:#211e1a;border:1px solid #806b4c;color:#d9bd8c;padding:6px 10px;font:.68rem Georgia,serif;letter-spacing:.06em;cursor:pointer}.guide-star-edit-controls button[aria-pressed=true]{background:#66502e;color:#fff0c8}.guide-star-editing .guide-star,.guide-mini-editing .guide-mini-star{cursor:grab}</style>
 
 <style>.guide-center-star-tools{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto 0}.guide-center-star-tools button{background:#211e1a;border:1px solid #806b4c;color:#d9bd8c;padding:8px 10px;font:.68rem Georgia,serif;letter-spacing:.04em;cursor:pointer}.guide-center-star-tools button[aria-pressed=true]{background:#66502e;color:#fff0c8}@media(max-width:850px){.guide-center-star-tools{max-width:100%}}</style>
@@ -5222,322 +4976,165 @@ html,body,#app,main,.sheet,.sheet-head,.sheet-layout,.sheet-foot,
  content:none!important;display:none!important;
 }
 
-/* Estado abatido: paleta de interfaz, sin recolorear la geometría SVG. */
-body.character-incapacitated{
- --down-title:#d8a19e;--down-heading:#c38b87;--down-text:#c6a19b;--down-muted:#a8807d;--down-value:#e1b5ad;--down-line:#815255;--down-edge:#573a3e;
-}
-body.character-incapacitated .sheet :is(.sheet-name){color:var(--down-title)!important}
-body.character-incapacitated .sheet :is(.sheet-title,.trait-group-title,.section-label,.detail-label){color:var(--down-heading)!important}
-body.character-incapacitated .sheet :is(.sheet-class,.sheet-origin,.sheet-family,.sheet-pronunciation,.pearl-label,.ambient-status){color:var(--down-muted)!important}
-body.character-incapacitated .sheet :is(.sheet-panel,.portrait-empty,.guide-card,.vital-row,.attr,.quality-card,.weapon-card,.trait-card,.inv-row,.inventory-credits-card,.need-diamond,.status-chip){border-color:var(--down-line)!important;outline-color:var(--down-edge)!important}
-body.character-incapacitated .sheet :is(.trait-card,.vital-row,.attr,.quality-card,.inv-row,.inventory-credits-card,.weapon-card){
- background:linear-gradient(110deg,rgba(100,48,55,.38),rgba(22,21,26,.98))!important;
-}
-body.character-incapacitated .sheet .trait-card.locked-trait{background:linear-gradient(110deg,#35232a,#17151b)!important}
-body.character-incapacitated .sheet .trait-card.unlocked-trait{background:linear-gradient(110deg,#492c32,#19171b)!important}
-body.character-incapacitated .sheet .need-head{color:var(--down-value)!important}
-body.character-incapacitated .sheet .view-pearl .pearl-orb{
- background:radial-gradient(circle at 32% 25%,#d3a29d,#a46668 24%,#63383f 54%,#2c1e23 85%)!important;
- border-color:var(--down-line)!important;
-}
-body.character-incapacitated .sheet .view-pearl .pearl-orb,
-body.character-incapacitated .sheet .view-pearl .pearl-orb svg{color:#f3dfb9!important}
-body.character-incapacitated .sheet .view-pearl .pearl-orb:before,
-body.character-incapacitated .sheet .view-pearl .pearl-orb:after{border-color:var(--down-line)!important}
-body.character-incapacitated .sheet .portrait-empty{
- border-color:var(--down-line)!important;
- outline-color:var(--down-edge)!important;
- box-shadow:inset 0 0 0 5px #17171b,inset 0 0 0 6px #815255,0 8px 24px #0006!important;
-}
-body.character-incapacitated .sheet .ambient-volume{accent-color:#b77779!important}
-body.character-incapacitated .sheet .ambient-volume::-webkit-slider-thumb{background:#b77779!important;border-color:#d3a09b!important}
-body.character-incapacitated .sheet .ambient-volume::-moz-range-thumb{background:#b77779!important;border-color:#d3a09b!important}
-body.character-incapacitated .sheet .ambient-volume::-moz-range-progress{background:#a46668!important}
-body.character-incapacitated .sheet .guide-sigil-image,
-body.character-incapacitated .sheet .guide-sigil-glow{filter:sepia(.7) saturate(.8) hue-rotate(320deg)!important}
-body.character-incapacitated .sheet .guide-constellation .guide-dust circle{fill:#c38b87!important}
-body.character-incapacitated .sheet .guide-constellation .star-ray,
-body.character-incapacitated .sheet .guide-constellation .star-core{fill:#d8a19e!important}
-body.character-incapacitated .sheet .guide-constellation .star-spark{stroke:#c38b87!important}
-/* Nunca imponer fill/stroke a todos los SVG: cada icono conserva sus trazos y huecos. */
 </style>
 
-<style id="incapacitated-final-override-20270102">
-/* ÚLTIMA capa deliberada: debe ir después de todas las reglas de abatido anteriores. */
-html.character-incapacitated body.character-incapacitated .sheet .sheet-name{color:#f3eee8!important}
-html.character-incapacitated body.character-incapacitated .sheet .sheet-class{color:#e6c9c4!important}
+<style id="incapacitated-single-source-of-truth">
+/* Única fuente de estilos para el estado abatido. Los selectores se apoyan
+   en las clases que genera renderCharacterSheet(), sin capas duplicadas. */
+body.character-incapacitated #app .sheet{
+ --down-red:#d83f50;
+ --down-red-strong:#f05262;
+ --down-red-soft:#b96b70;
+ --down-red-border:#a94e59;
+ --down-red-dark:#241419;
+ --down-green:#819b76;
+ --down-green-text:#b8c9ad;
+ --down-text:#d1aaa5;
+ --down-muted:#a77d7d;
+}
+body.character-incapacitated #app .sheet .sheet-name{color:#f2e8e5!important}
+body.character-incapacitated #app .sheet .sheet-class,
+body.character-incapacitated #app .sheet .sheet-origin,
+body.character-incapacitated #app .sheet .sheet-pronunciation{color:#c99a98!important}
+body.character-incapacitated #app .sheet .sheet-title,
+body.character-incapacitated #app .sheet .trait-group-title{color:#df999a!important}
+body.character-incapacitated #app .sheet .sheet-title:after{color:var(--down-red-strong)!important}
 
-/* Atributos planos: anula expresamente el degradado definido en la paleta antigua. */
-html.character-incapacitated body.character-incapacitated .sheet .vital-row{
- background:#121419!important;background-image:none!important;
- border:1px solid #b65360!important;box-shadow:none!important;
+/* Marcos principales y ornamentos: carmesí, sin modificar dimensiones. */
+body.character-incapacitated #app .sheet .sheet-panel{
+ border-color:var(--down-red-border)!important;
+ outline-color:rgba(169,78,89,.55)!important;
 }
-html.character-incapacitated body.character-incapacitated .sheet .vital-row,
-html.character-incapacitated body.character-incapacitated .sheet .vital-row span,
-html.character-incapacitated body.character-incapacitated .sheet .vital-row b,
-html.character-incapacitated body.character-incapacitated .sheet .vital-row svg{
- color:#f0dcd8!important;stroke:#f0dcd8!important;
+body.character-incapacitated #app .sheet .sheet-panel:before,
+body.character-incapacitated #app .sheet .sheet-panel:after,
+body.character-incapacitated #app .sheet .ornament,
+body.character-incapacitated #app .sheet .need-name i,
+body.character-incapacitated #app .sheet .status-label,
+body.character-incapacitated #app .sheet .artifact-trigger,
+body.character-incapacitated #app .sheet .ambient-player,
+body.character-incapacitated #app .sheet .ambient-toggle{
+ color:#e9878d!important;
 }
+body.character-incapacitated #app .sheet .artifact-trigger,
+body.character-incapacitated #app .sheet .ambient-toggle{border-color:var(--down-red-border)!important}
 
-/* Armamento: textos con contraste equivalente a la ficha viva. */
-html.character-incapacitated body.character-incapacitated .sheet .weapon-entry,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy h3,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy p,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy b,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy strong,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy .weapon-name,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-description,
-html.character-incapacitated body.character-incapacitated .sheet .weapon-dexterity{
- color:#f1e2dd!important;
+/* Atributos: degradado carmesí perceptible a la izquierda, no una placa plana. */
+body.character-incapacitated #app .sheet .vital-rows .vital-row{
+ background-color:#151216!important;
+ background-image:linear-gradient(100deg,#6f2633 0%,#4a202a 34%,#21191e 72%,#121419 100%)!important;
+ border:1px solid var(--down-red-border)!important;
+ box-shadow:inset 0 0 13px rgba(220,57,78,.13)!important;
+ color:#e4c4c0!important;
 }
-html.character-incapacitated body.character-incapacitated .sheet .weapon-entry{
- background:#111419!important;background-image:none!important;border-color:#a94e59!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .weapon-copy strong{color:#ffd0ca!important}
-
-/* Cualidades: dos cajas planas, una roja y otra azul. */
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak{
- background:#211719!important;background-image:none!important;
- border:1px solid #e05260!important;outline:1px solid #e05260!important;box-shadow:none!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak span,
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak b,
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak strong{color:#f4c0bd!important}
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong{
- background:#171b20!important;background-image:none!important;
- border:1px solid #719fc2!important;outline:1px solid #719fc2!important;box-shadow:none!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong span,
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong b,
-html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong strong{color:#c6e2f5!important}
-
-/* Perlas y sus glifos. */
-html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb{
- color:#ffe8e4!important;border-color:#ff858a!important;
- background:radial-gradient(circle at 30% 23%,#ffdcd6 0,#ee6570 25%,#a92a40 59%,#401522 89%)!important;
- box-shadow:inset 0 0 8px #ffe0dc77,0 0 11px #e3425d99,0 2px 6px #0009!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb svg{
- color:#ffe8e4!important;stroke:#ffe8e4!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-label{color:#e9b5b1!important}
-html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl.is-active .pearl-orb{
- border-color:#ffc0bd!important;box-shadow:0 0 11px #f05266,0 0 24px #d52e4cbb,inset 0 0 10px #ffe0dcaa!important;
+body.character-incapacitated #app .sheet .vital-rows .vital-row span,
+body.character-incapacitated #app .sheet .vital-rows .vital-row b{color:#e4c4c0!important}
+body.character-incapacitated #app .sheet .vital-rows .vital-row svg{
+ color:#e4aaa9!important;stroke:currentColor!important;
 }
 
-/* Supervivencia: sin placas de fondo alrededor de las escalas. */
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .needs,
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .need-diamond,
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .need-head,
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track{
+/* Cualidades: un único borde por caja. Fortaleza verde (no azul). */
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak{
+ background:linear-gradient(105deg,rgba(113,34,47,.42),#211719 78%)!important;
+ border:1px solid #d65360!important;
+ outline:0!important;box-shadow:none!important;
+}
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak span,
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak b,
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak strong{color:#d99a9b!important}
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong{
+ background:linear-gradient(105deg,rgba(55,83,52,.35),#171b19 78%)!important;
+ border:1px solid var(--down-green)!important;
+ outline:0!important;box-shadow:none!important;
+}
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong span,
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong b,
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong strong{color:var(--down-green-text)!important}
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak:before,
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-weak:after{color:#ed6871!important}
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong:before,
+body.character-incapacitated #app .sheet .quality-grid .quality-card.quality-strong:after{color:#91ad83!important}
+
+/* Armamento: resplandor granate en cada tarjeta y daño destacado en rojo vivo. */
+body.character-incapacitated #app .sheet .weapon-entry{
+ background:linear-gradient(105deg,rgba(111,38,51,.72) 0%,rgba(55,27,34,.92) 48%,#111419 100%)!important;
+ border-color:var(--down-red-border)!important;
+ box-shadow:inset 0 0 15px rgba(200,48,69,.13),0 0 7px rgba(191,55,72,.10)!important;
+}
+body.character-incapacitated #app .sheet .weapon-dexterity,
+body.character-incapacitated #app .sheet .weapon-copy,
+body.character-incapacitated #app .sheet .weapon-copy h3,
+body.character-incapacitated #app .sheet .weapon-copy p,
+body.character-incapacitated #app .sheet .weapon-copy .weapon-description,
+body.character-incapacitated #app .sheet .weapon-copy .weapon-optimal{color:#e6cfca!important}
+body.character-incapacitated #app .sheet .weapon-damage{color:#d68b8d!important}
+body.character-incapacitated #app .sheet .weapon-damage strong{color:#ff5365!important;text-shadow:0 0 7px rgba(231,55,77,.25)!important}
+
+/* Habilidades y vulnerabilidades: desbloqueadas con rojo a la izquierda
+   y transición hacia un tono oscuro neutro a la derecha. */
+body.character-incapacitated #app .sheet .trait-card{
+ border-color:#89515a!important;
+ color:#c99595!important;
+ box-shadow:none!important;
+}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait{
+ background:linear-gradient(105deg,#7a2939 0%,#542631 36%,#302128 72%,#19171b 100%)!important;
+ border-color:#b65b65!important;
+}
+body.character-incapacitated #app .sheet .trait-card.locked-trait{
+ background:linear-gradient(105deg,#43212a 0%,#2b1d23 48%,#17151b 100%)!important;
+ border-color:#80505a!important;
+}
+body.character-incapacitated #app .sheet .trait-card small,
+body.character-incapacitated #app .sheet .trait-card b,
+body.character-incapacitated #app .sheet .trait-card .trait-indicator{
+ color:#c99595!important;
+}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait b{color:#d9a5a3!important}
+
+/* Perlas: la esfera y su símbolo son rojos; el rótulo permanece oscuro. */
+body.character-incapacitated #app .sheet .view-navigation .view-pearl .pearl-orb{
+ color:#ffd0cb!important;
+ border-color:#f07880!important;
+ background:radial-gradient(circle at 30% 23%,#ffd9d3 0%,#e45b67 25%,#a52239 59%,#35131d 89%)!important;
+ box-shadow:inset 0 0 8px rgba(255,220,215,.48),0 0 11px rgba(227,63,84,.42),0 2px 6px #0009!important;
+}
+body.character-incapacitated #app .sheet .view-navigation .view-pearl .pearl-orb svg,
+body.character-incapacitated #app .sheet .view-navigation .view-pearl .pearl-orb svg *{
+ color:#ffd0cb!important;stroke:#ffd0cb!important;
+}
+body.character-incapacitated #app .sheet .view-navigation .view-pearl .pearl-label{
+ color:#806467!important;
+}
+body.character-incapacitated #app .sheet .view-navigation .view-pearl.is-active .pearl-orb{
+ border-color:#ff9ba0!important;
+ box-shadow:0 0 10px #e34f5d,0 0 21px rgba(195,37,62,.48),inset 0 0 9px rgba(255,220,215,.58)!important;
+}
+
+/* Supervivencia: pistas sin placas rectangulares propias. */
+body.character-incapacitated #app .sheet .needs,
+body.character-incapacitated #app .sheet .need-diamond,
+body.character-incapacitated #app .sheet .need-head,
+body.character-incapacitated #app .sheet .diamond-track{
  background:transparent!important;background-image:none!important;box-shadow:none!important;
 }
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track:before{
- background:linear-gradient(to right,#ed5262 var(--fill),#171719 var(--fill))!important;
+body.character-incapacitated #app .sheet .diamond-track:before{
+ background:linear-gradient(to right,#e34f5d var(--fill),transparent var(--fill))!important;
 }
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track i{
- background:#090b0e!important;border-color:#89515a!important;box-shadow:none!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track i.filled{
- background:#ed5262!important;border-color:#ffafb0!important;box-shadow:0 0 6px #ed5262aa!important;
+body.character-incapacitated #app .sheet .diamond-track i{background:#111419!important;border-color:#874b55!important}
+body.character-incapacitated #app .sheet .diamond-track i.filled{
+ background:#e34f5d!important;border-color:#ff9da0!important;box-shadow:0 0 6px #e34f5d99!important;
 }
 
-/* Rasgos: las tarjetas vuelven al fondo oscuro liso de la ficha viva. */
-html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card,
-html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card.locked-trait,
-html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card.unlocked-trait{
- background:#121419!important;background-image:none!important;
- border:1px solid #76515a!important;box-shadow:none!important;
+/* Marco central: borde exterior e interior claramente diferenciados. */
+body.character-incapacitated #app .sheet .portrait-empty{
+ border:1px solid var(--down-red-border)!important;
+ outline:1px solid rgba(201,83,96,.82)!important;
+ outline-offset:-7px!important;
+ box-shadow:inset 0 0 0 5px #17171b,inset 0 0 0 6px #984650,0 8px 24px #0006!important;
 }
-html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card b{color:#eadbd7!important}
-html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card small{color:#d0a09c!important}
-
-/* Ornamentación general carmesí intenso. */
-html.character-incapacitated body.character-incapacitated .sheet .sheet-panel{
- border-color:#b65360!important;outline-color:#71313d!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .sheet-title,
-html.character-incapacitated body.character-incapacitated .sheet .trait-group-title,
-html.character-incapacitated body.character-incapacitated .sheet .need-name i,
-html.character-incapacitated body.character-incapacitated .sheet .artifact-trigger,
-html.character-incapacitated body.character-incapacitated .sheet .ambient-toggle{
- color:#f09a9b!important;
-}
-html.character-incapacitated body.character-incapacitated .sheet .artifact-trigger,
-html.character-incapacitated body.character-incapacitated .sheet .ambient-toggle{border-color:#b65360!important}
-html.character-incapacitated body.character-incapacitated .sheet .ambient-volume{accent-color:#ed5262!important}
+body.character-incapacitated #app .sheet .portrait-placeholder{color:#c77d7e!important}
+body.character-incapacitated #app .sheet .ambient-volume{accent-color:var(--down-red-strong)!important}
 </style>
 
-<style id="incapacitated-detail-pass-20270102">
-/* Nombre: sigue siendo marfil, con un matiz cálido rojizo muy leve. */
-body.character-incapacitated .sheet .sheet-name{color:#f2e8e5!important}
-
-/* Armamento: el brillo dorado del estado vivo pasa a un resplandor granate. */
-body.character-incapacitated .sheet .weapon-entry{
- background:linear-gradient(110deg,rgba(111,38,51,.42) 0%,rgba(38,24,29,.92) 42%,#111419 100%)!important;
- border-color:#a94e59!important;
- box-shadow:inset 0 0 16px rgba(173,49,67,.13),0 0 7px rgba(191,55,72,.12)!important;
-}
-body.character-incapacitated .sheet .weapon-image{
- border-color:#9c4a55!important;
-}
-body.character-incapacitated .sheet .weapon-damage{color:#d98a8c!important}
-body.character-incapacitated .sheet .weapon-damage strong{
- color:#ff5969!important;text-shadow:0 0 7px rgba(231,55,77,.24)!important;
-}
-
-/* Cualidades: un único borde; debilidad roja y fortaleza verde como en vivo. */
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong{
- outline:0!important;outline-offset:0!important;
- box-shadow:none!important;
- position:relative!important;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak{
- border:1px solid #d65360!important;
- background:#211719!important;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong{
- border:1px solid #809c76!important;
- background:#171b19!important;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong span,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong b,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong strong{
- color:#b8c9ad!important;
-}
-/* Las pequeñas estrellas decorativas también adoptan el color de cada cualidad. */
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak:before,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak:after{
- content:"✧"!important;position:absolute!important;top:2px!important;
- color:#ed6871!important;font-size:10px!important;line-height:1!important;pointer-events:none;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak:before{left:3px!important}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak:after{right:3px!important}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:before,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:after{
- content:"✧"!important;position:absolute!important;top:2px!important;
- color:#91ad83!important;font-size:10px!important;line-height:1!important;pointer-events:none;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:before{left:3px!important}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:after{right:3px!important}
-
-/* La perla es roja; el rótulo FACULTADES/PERSONAJE/ARTEFACTO queda oscuro. */
-body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb{
- color:#ffb4b6!important;border-color:#ef6671!important;
- background:radial-gradient(circle at 32% 24%,#ffd4ce 0%,#e34d5d 25%,#a52239 57%,#35131d 88%)!important;
- box-shadow:inset 0 0 7px rgba(255,215,210,.48),0 0 9px rgba(213,48,70,.38),0 2px 6px #0009!important;
-}
-body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb svg,
-body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb svg *{
- color:#ffb4b6!important;stroke:#ffb4b6!important;
-}
-body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-label{
- color:#806467!important;
-}
-body.character-incapacitated .sheet .view-navigation .view-pearl{
- color:#806467!important;
-}
-body.character-incapacitated .sheet .view-navigation .view-pearl.is-active{
- color:#806467!important;
-}
-body.character-incapacitated .sheet .view-navigation .view-pearl.is-active .pearl-orb{
- border-color:#ff9ba0!important;
- box-shadow:0 0 9px #e34d5d,0 0 20px rgba(195,37,62,.48),inset 0 0 9px rgba(255,220,215,.6)!important;
-}
-/* Los destellos que rodean la perla también dejan el dorado y pasan a rojo. */
-body.character-incapacitated .sheet .view-navigation .view-pearl.is-active .pearl-orb:before,
-body.character-incapacitated .sheet .view-navigation .view-pearl.is-active .pearl-orb:after{
- background:
- radial-gradient(circle at 12% 25%,#ffb2b4 0 1px,transparent 2px),
- radial-gradient(circle at 83% 18%,#ed5968 0 1px,transparent 2px),
- radial-gradient(circle at 90% 72%,#ffd0ca 0 1px,transparent 2px),
- radial-gradient(circle at 18% 83%,#d83d55 0 1px,transparent 2px)!important;
-}
-
-/* Rasgos desbloqueados: rojo a la izquierda y el verde oscuro original a la derecha. */
-body.character-incapacitated .sheet .trait-card.unlocked-trait{
- border-color:#a85a60!important;
- background:linear-gradient(110deg,#49232b 0%,#302329 48%,#17201b 100%)!important;
- color:#c58d8d!important;
- box-shadow:inset 3px 0 #c34c5b,0 0 7px rgba(195,76,91,.12)!important;
-}
-body.character-incapacitated .sheet .trait-card.unlocked-trait b,
-body.character-incapacitated .sheet .trait-card.unlocked-trait small,
-body.character-incapacitated .sheet .trait-card.unlocked-trait .trait-indicator{
- color:#c58d8d!important;
-}
-body.character-incapacitated .sheet .trait-card.locked-trait{
- background:linear-gradient(110deg,#292126,#17151b)!important;
-}
-body.character-incapacitated .sheet .trait-card.locked-trait b,
-body.character-incapacitated .sheet .trait-card.locked-trait small,
-body.character-incapacitated .sheet .trait-card.locked-trait .trait-indicator{
- color:#b98c8b!important;
-}
-
-/* Ilustración central: recuperar el filete interior y teñir sus rombos de rojo. */
-body.character-incapacitated .sheet .portrait-empty{
- border-color:#a94e59!important;
- outline:1px solid rgba(169,78,89,.72)!important;
- outline-offset:-6px!important;
- box-shadow:inset 0 0 0 5px #17171b,inset 0 0 0 6px #984650,inset 0 0 24px #0008,0 8px 24px #0006!important;
-}
-body.character-incapacitated .sheet .portrait-empty:before,
-body.character-incapacitated .sheet .portrait-empty:after{
- color:#ed6871!important;
-}
-body.character-incapacitated .sheet .portrait-empty>span{
- color:#c77d7e!important;
-}
-</style>
-
-<style id="incapacitated-gradient-and-green-fix-20270102">
-/* Gradientes visibles: el rojo debe apreciarse desde el borde izquierdo. */
-body.character-incapacitated .sheet .vital-rows .vital-row{
- background-color:#171216!important;
- background-image:linear-gradient(105deg,rgba(142,35,53,.72) 0%,rgba(94,31,43,.48) 34%,rgba(31,23,28,.96) 78%,#121419 100%)!important;
- border-color:#a94e59!important;
- box-shadow:inset 0 0 13px rgba(205,55,76,.13)!important;
-}
-body.character-incapacitated .sheet .traits-panel .trait-list .trait-card{
- background-color:#171216!important;
- background-image:linear-gradient(105deg,rgba(137,35,52,.70) 0%,rgba(87,30,42,.48) 38%,rgba(30,23,28,.96) 82%,#121419 100%)!important;
- border-color:#a94e59!important;
- box-shadow:none!important;
-}
-body.character-incapacitated .sheet .traits-panel .trait-list .trait-card.unlocked-trait{
- background-image:linear-gradient(105deg,rgba(143,35,53,.78) 0%,rgba(94,31,43,.58) 42%,rgba(31,32,27,.96) 82%,#17201b 100%)!important;
- border-color:#a85a60!important;
-}
-body.character-incapacitated .sheet .traits-panel .trait-list .trait-card.locked-trait{
- background-image:linear-gradient(105deg,rgba(132,31,49,.68) 0%,rgba(78,28,39,.48) 42%,rgba(29,23,28,.96) 82%,#121419 100%)!important;
- border-color:#984b56!important;
-}
-/* Cualidad fuerte: verde, nunca azul. Un solo contorno. */
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong{
- border:1px solid #809c76!important;
- outline:0!important;
- background:#171b19!important;
- background-image:linear-gradient(110deg,rgba(69,99,65,.32),rgba(23,27,25,.98) 72%)!important;
- box-shadow:none!important;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong span,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong b,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong strong{
- color:#b8c9ad!important;
-}
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:before,
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:after{
- color:#91ad83!important;
-}
-/* Debilidad: mantener el único borde rojo, con su fondo carmesí muy tenue. */
-body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak{
- border:1px solid #d65360!important;
- outline:0!important;
- background:linear-gradient(110deg,rgba(125,35,48,.30),rgba(33,23,25,.98) 72%)!important;
- box-shadow:none!important;
-}
-</style>
+</body>
+</html>
