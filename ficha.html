@@ -5492,3 +5492,52 @@ body.character-incapacitated .sheet .portrait-empty>span{
  color:#c77d7e!important;
 }
 </style>
+
+<style id="incapacitated-gradient-and-green-fix-20270102">
+/* Gradientes visibles: el rojo debe apreciarse desde el borde izquierdo. */
+body.character-incapacitated .sheet .vital-rows .vital-row{
+ background-color:#171216!important;
+ background-image:linear-gradient(105deg,rgba(142,35,53,.72) 0%,rgba(94,31,43,.48) 34%,rgba(31,23,28,.96) 78%,#121419 100%)!important;
+ border-color:#a94e59!important;
+ box-shadow:inset 0 0 13px rgba(205,55,76,.13)!important;
+}
+body.character-incapacitated .sheet .traits-panel .trait-list .trait-card{
+ background-color:#171216!important;
+ background-image:linear-gradient(105deg,rgba(137,35,52,.70) 0%,rgba(87,30,42,.48) 38%,rgba(30,23,28,.96) 82%,#121419 100%)!important;
+ border-color:#a94e59!important;
+ box-shadow:none!important;
+}
+body.character-incapacitated .sheet .traits-panel .trait-list .trait-card.unlocked-trait{
+ background-image:linear-gradient(105deg,rgba(143,35,53,.78) 0%,rgba(94,31,43,.58) 42%,rgba(31,32,27,.96) 82%,#17201b 100%)!important;
+ border-color:#a85a60!important;
+}
+body.character-incapacitated .sheet .traits-panel .trait-list .trait-card.locked-trait{
+ background-image:linear-gradient(105deg,rgba(132,31,49,.68) 0%,rgba(78,28,39,.48) 42%,rgba(29,23,28,.96) 82%,#121419 100%)!important;
+ border-color:#984b56!important;
+}
+/* Cualidad fuerte: verde, nunca azul. Un solo contorno. */
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong{
+ border:1px solid #809c76!important;
+ outline:0!important;
+ background:#171b19!important;
+ background-image:linear-gradient(110deg,rgba(69,99,65,.32),rgba(23,27,25,.98) 72%)!important;
+ box-shadow:none!important;
+}
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong,
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong span,
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong b,
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong strong{
+ color:#b8c9ad!important;
+}
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:before,
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong:after{
+ color:#91ad83!important;
+}
+/* Debilidad: mantener el único borde rojo, con su fondo carmesí muy tenue. */
+body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak{
+ border:1px solid #d65360!important;
+ outline:0!important;
+ background:linear-gradient(110deg,rgba(125,35,48,.30),rgba(33,23,25,.98) 72%)!important;
+ box-shadow:none!important;
+}
+</style>
