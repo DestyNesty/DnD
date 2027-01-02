@@ -4979,6 +4979,509 @@ html,body,#app,main,.sheet,.sheet-head,.sheet-layout,.sheet-foot,
 </style>
 
 <style id="incapacitated-single-source-of-truth">
+/* HUE-only: recoloriza los tonos dorados existentes solo durante el estado incapacitado.
+   No añade propiedades ni modifica la estructura de fondos, bordes o textos. */
+body.character-incapacitated #app .sheet-kicker{color:#c5797f!important}
+body.character-incapacitated #app .sheet-origin{color:#d08e93!important}
+body.character-incapacitated #app .sheet .ornament{color:#b96168!important}
+body.character-incapacitated #app .sheet-panel{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet-title{color:#d98c92!important}
+body.character-incapacitated #app .sheet-title:after{color:#a75c62!important}
+body.character-incapacitated #app .sheet .vital b{color:#eaaeb3!important}
+body.character-incapacitated #app .sheet .attr b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .points-note{color:#c6787e!important}
+body.character-incapacitated #app .sheet .bar i{background:#b1545c!important}
+body.character-incapacitated #app .sheet .portrait-empty span{color:#944f55!important}
+body.character-incapacitated #app .sheet .artifact-trigger{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-trigger:hover{border-color:#c5797f!important}
+body.character-incapacitated #app .sheet .weapon-card h3{color:#e6b3b7!important}
+body.character-incapacitated #app .sheet .weapon-card .weapon-type{color:#c36b72!important}
+body.character-incapacitated #app .sheet .history-button{border:1px solid #663e41!important;color:#cb9499!important}
+body.character-incapacitated #app .sheet .artifact-image span{color:#944f55!important}
+body.character-incapacitated #app .sheet .artifact-copy h2{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-copy .artifact-role{color:#c5797f!important}
+body.character-incapacitated #app .sheet .artifact-copy strong{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-close{border:1px solid #804c50!important}
+body.character-incapacitated #app .column-detail-view .detail-bottom-close{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-return{border:1px solid #804c50!important;color:#d98c92!important}
+body.character-incapacitated #app .sheet .artifact-return:hover{border-color:#c5797f!important}
+body.character-incapacitated #app .column-detail-view .detail-panel{border:1px solid #9b4f55!important;box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #804c50!important}
+body.character-incapacitated #app .column-detail-view .detail-bottom-close{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-main-inner h2{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-specific-panel .artifact-section+.artifact-section{border-top:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-blessing-panel>h3{color:#d98c92!important}
+body.character-incapacitated #app .sheet .artifact-blessing-panel .blessing-line{border-bottom:1px solid #804c50!important;color:#c5797f!important}
+body.character-incapacitated #app .sheet .blessing-ultimate h4{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .artifact-section h3{color:#d98c92!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .curse{border-top:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .attribute-list b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .effect-badge.effect-recarga:before{color:#d98c92!important}
+body.character-incapacitated #app .sheet .effect-badge .tip{color:#e6b3b7!important}
+body.character-incapacitated #app .sheet .vital-row b{color:#eaaeb3!important}
+body.character-incapacitated #app .sheet .title-trigger:hover{color:#f3b8bd!important}
+body.character-incapacitated #app .sheet .quality-card b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .weapon-dexterity{border:1px solid #663e41!important;color:#cb9499!important}
+body.character-incapacitated #app .sheet .weapon-dexterity b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .weapon-label{color:#d98c92!important}
+body.character-incapacitated #app .sheet .weapon-copy h3{color:#e6b3b7!important}
+body.character-incapacitated #app .sheet .weapon-type{color:#c36b72!important}
+body.character-incapacitated #app .sheet .weapon-damage{color:#e19fa4!important}
+body.character-incapacitated #app .sheet .portrait-placeholder{color:#944f55!important}
+body.character-incapacitated #app .sheet .history-overlay{border:1px solid #804c50!important;color:#d98c92!important}
+body.character-incapacitated #app .sheet .diamond-track:before{background:linear-gradient(to right,#c35d65 var(--fill),#171719 var(--fill))!important}
+body.character-incapacitated #app .sheet .diamond-track i.filled{background:#c35d65!important;border-color:#e0828a!important;box-shadow:0 0 5px #c35d6566!important}
+body.character-incapacitated #app .sheet .trait-card small{color:#b96168!important}
+body.character-incapacitated #app .sheet .trait-card b{color:#eaaeb3!important}
+body.character-incapacitated #app .sheet .trait-tip{border:1px solid #a66066!important}
+body.character-incapacitated #app .column-detail-view .detail-panel h2{color:#e4959c!important}
+body.character-incapacitated #app .sheet .detail-close{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .attribute-list b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .quality-card b strong{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .trait-card b{color:#e8b0b5!important}
+body.character-incapacitated #app .sheet .portrait-empty .artifact-trigger{background:linear-gradient(90deg,rgba(49,38,31,.97),rgba(92, 42, 46, .97),rgba(49,38,31,.97))!important;border:1px solid #d0757d!important;outline:1px solid rgba(208, 117, 125, .28)!important;color:#f0b2b7!important}
+body.character-incapacitated #app .sheet .portrait-empty .artifact-trigger:hover{background:linear-gradient(90deg,#51402f,#8b4147,#51402f)!important;border-color:#f0a2a8!important}
+body.character-incapacitated #app .sheet armas y artefacto */
+.vital-row{background:linear-gradient(110deg,rgba(109, 43, 48, .34),rgba(35,30,26,.94))!important;border:1px solid #94464c!important;box-shadow:inset 0 0 12px rgba(195, 93, 101, .10),0 0 7px rgba(195, 93, 101, .12)!important}
+body.character-incapacitated #app .sheet .quality-card{background:linear-gradient(145deg,rgba(105, 43, 48, .28),rgba(18,20,25,.98))!important;box-shadow:inset 0 0 13px rgba(195, 93, 101, .10),0 0 8px rgba(195, 93, 101, .10)!important}
+body.character-incapacitated #app .sheet .weapon-label{color:#d98c92!important}
+body.character-incapacitated #app .sheet .artifact-image{border:1px solid #804c50!important;color:#b96970!important}
+body.character-incapacitated #app .sheet .artifact-description{border-bottom:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-section h3{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-intro{border-bottom:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .quality-card:hover{border-color:#d0757d!important}
+body.character-incapacitated #app .sheet .quality-card:focus-visible{border-color:#d0757d!important}
+body.character-incapacitated #app .sheet .portrait-empty .history-overlay:hover{background:linear-gradient(90deg,rgba(49,38,31,.97),rgba(92, 42, 46, .97),rgba(49,38,31,.97))!important;color:#f0b2b7!important}
+body.character-incapacitated #app .sheet .portrait-empty .history-overlay:focus-visible{background:linear-gradient(90deg,rgba(49,38,31,.97),rgba(92, 42, 46, .97),rgba(49,38,31,.97))!important;color:#f0b2b7!important}
+body.character-incapacitated #app .sheet .trait-open:hover{border-color:#d0757d!important}
+body.character-incapacitated #app .sheet .trait-open:focus-visible{border-color:#d0757d!important}
+body.character-incapacitated #app .sheet .trait-indicator{color:#c66c73!important}
+body.character-incapacitated #app .sheet .weapon-damage{color:#e88890!important}
+body.character-incapacitated #app .sheet .weapon-dexterity b{color:#f19ba2!important;background:rgba(185, 97, 104, .12)!important;border-bottom:1px solid #a66066!important}
+body.character-incapacitated #app .sheet .attribute-list .attr{border-color:#804c50!important}
+body.character-incapacitated #app .sheet .attribute-list .attr b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .portrait-empty{border:1px solid #a1575d!important;outline:1px solid rgba(185, 97, 104, .38)!important}
+body.character-incapacitated #app .sheet .portrait-empty:before{color:#b96168!important}
+body.character-incapacitated #app .sheet .portrait-empty:after{color:#b96168!important}
+body.character-incapacitated #app .sheet .status-strip .status-label{color:#d98c92!important}
+body.character-incapacitated #app .sheet .status-chip{color:#e39299!important;border:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .status-chip:hover{border-color:#d98c92!important}
+body.character-incapacitated #app .sheet .status-chip:focus-visible{border-color:#d98c92!important}
+body.character-incapacitated #app .sheet .floating-tip{border:1px solid #a66066!important;color:#e6b3b7!important}
+body.character-incapacitated #app .sheet .status-chip{border:1px solid #804c50!important;color:#e39299!important}
+body.character-incapacitated #app .sheet .status-chip:hover{border-color:#e39299!important;outline:1px solid #b96168!important}
+body.character-incapacitated #app .sheet .status-chip:focus-visible{border-color:#e39299!important;outline:1px solid #b96168!important}
+body.character-incapacitated #app .sheet /* Márgenes y símbolos monocromáticos */
+.status-chip{color:#d98c92!important}
+body.character-incapacitated #app .sheet .effect-badge{color:#d98c92!important}
+body.character-incapacitated #app .sheet .need-name i{color:#d98c92!important}
+body.character-incapacitated #app .sheet .credit-amount{color:#e68e95!important}
+body.character-incapacitated #app .sheet .status-chip.is-active{border-color:#c56b72!important;color:#f09aa1!important;box-shadow:inset 0 0 5px #b5485133!important}
+body.character-incapacitated #app .sheet .portrait-empty{background-image:linear-gradient(135deg,rgba(174, 88, 95, .12),transparent 14%),radial-gradient(ellipse at center,#28272d,#15161a 75%)!important}
+body.character-incapacitated #app .sheet .portrait-empty:before{color:#c66c73!important}
+body.character-incapacitated #app .sheet .portrait-empty:after{color:#c66c73!important}
+body.character-incapacitated #app .sheet .portrait-empty{box-shadow:inset 0 0 0 5px #17171b,inset 0 0 0 6px #804c50,0 8px 24px #0006!important}
+body.character-incapacitated #app .sheet /* Marco art déco: líneas escalonadas y abanicos */
+.portrait-empty{background-image:linear-gradient(135deg,transparent 46%,#b96168 47%,#b96168 49%,transparent 50%),
+ linear-gradient(225deg,transparent 46%,#b96168 47%,#b96168 49%,transparent 50%),
+ radial-gradient(ellipse at center,#28272d,#15161a 75%)!important;box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #9b4f55,inset 0 0 0 9px #17171b,inset 0 0 0 10px #663e41,0 8px 24px #0006!important}
+body.character-incapacitated #app .sheet .portrait-empty:before{color:#d98c92!important}
+body.character-incapacitated #app .sheet .portrait-empty:after{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-heading{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-heading small{color:#c5797f!important}
+body.character-incapacitated #app .sheet .story-page{color:#c5797f!important}
+body.character-incapacitated #app .sheet .story-portrait{border:1px solid #a1575d!important;outline:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .story-panel{border:1px solid #a1575d!important;outline:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .story-portrait-inner{border:1px solid #804c50!important;box-shadow:inset 0 0 0 4px #17171b,inset 0 0 0 5px #9b4f55!important}
+body.character-incapacitated #app .sheet .story-placeholder{color:#b96168!important}
+body.character-incapacitated #app .sheet .story-panel h2{color:#e6b3b7!important;border-bottom:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .story-actions{border-top:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .story-actions button{border-color:#804c50!important}
+body.character-incapacitated #app .sheet .story-first:first-letter{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-panel{border:3px double #a1575d!important;outline:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .story-panel:before{color:#b96168!important}
+body.character-incapacitated #app .sheet .story-panel:after{color:#b96168!important}
+body.character-incapacitated #app .sheet .decision-heading{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-actions .decision-option{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .story-actions .decision-option.selected{border-color:#e4959c!important;box-shadow:inset 3px 0 #d98c92!important}
+body.character-incapacitated #app .sheet .story-placeholder{color:#944f55!important}
+body.character-incapacitated #app .sheet .story-panel .story-first:first-letter{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-close{border:1px solid #a1575d!important;color:#e4959c!important}
+body.character-incapacitated #app .sheet .story-panel .story-next{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-tree{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-tree li{border-left:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .story-term{color:#e58a92!important;text-shadow:0 0 8px #a7464e55!important}
+body.character-incapacitated #app .sheet .story-panel .story-paragraph + .story-paragraph:before{color:#a1575d!important}
+body.character-incapacitated #app .sheet .story-tree .known{border-color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-tree li.known{border-color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-panel .decision-confirm{color:#d98c92!important}
+body.character-incapacitated #app .sheet .honor-meter{color:#d98c92!important}
+body.character-incapacitated #app .sheet .story-sheet-return{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .reading-mode .story-next{color:#d98c92!important}
+body.character-incapacitated #app .sheet .reading-mode .decision-confirm{color:#d98c92!important}
+body.character-incapacitated #app .sheet .reading-mode .sound-toggle{color:#d98c92!important;border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .tree-edge{stroke:#c6747b!important}
+body.character-incapacitated #app .sheet .tree-node.revealed{stroke:#f2b6bb!important}
+body.character-incapacitated #app .sheet .honor-track:before{background:#b96b71!important}
+body.character-incapacitated #app .sheet .honor-scale{color:#d98c92!important}
+body.character-incapacitated #app .sheet .honor-point{background:#e88f96!important;box-shadow:0 0 6px #d5646d!important}
+body.character-incapacitated #app .sheet .tree-node.future{stroke:#c6747b!important}
+body.character-incapacitated #app .sheet .tree-cursor{filter:drop-shadow(0 0 4px #e57881)!important}
+body.character-incapacitated #app .sheet .tree-edge{stroke:#c6747b!important}
+body.character-incapacitated #app .sheet .tree-node.future{stroke:#c6747b!important}
+body.character-incapacitated #app .sheet .tree-node.revealed{fill:#d98c92!important;stroke:#f2b6bb!important}
+body.character-incapacitated #app .sheet .tree-cursor{fill:#f3a5ac!important}
+body.character-incapacitated #app .sheet .tree-cursor{filter:drop-shadow(0 0 2px #e57881)!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option{color:#d98c92!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option:hover{color:#ffadb4!important;box-shadow:inset 0 0 0 1px #b8656c!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option.selected{color:#ffadb4!important;box-shadow:inset 0 0 0 1px #b8656c!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option{color:#d98c92!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option:hover{color:#d98c92!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option.selected{background:linear-gradient(110deg,rgba(109, 43, 48, .34),rgba(35,30,26,.94))!important;border:1px solid #94464c!important;box-shadow:inset 0 0 12px rgba(195, 93, 101, .10),0 0 7px rgba(195, 93, 101, .12)!important;color:#eaaeb3!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option[aria-pressed="true"]{background:linear-gradient(110deg,rgba(109, 43, 48, .34),rgba(35,30,26,.94))!important;border:1px solid #94464c!important;box-shadow:inset 0 0 12px rgba(195, 93, 101, .10),0 0 7px rgba(195, 93, 101, .12)!important;color:#eaaeb3!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option:focus-visible{outline:1px solid #d98c92!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option.selected{background:linear-gradient(110deg,rgba(109, 43, 48, .34),rgba(35,30,26,.94))!important;border:1px solid #94464c!important;box-shadow:inset 0 0 12px rgba(195, 93, 101, .10),0 0 7px rgba(195, 93, 101, .12)!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option[aria-pressed="true"]{background:linear-gradient(110deg,rgba(109, 43, 48, .34),rgba(35,30,26,.94))!important;border:1px solid #94464c!important;box-shadow:inset 0 0 12px rgba(195, 93, 101, .10),0 0 7px rgba(195, 93, 101, .12)!important}
+body.character-incapacitated #app .sheet /* Selected decisions use the same surface as the quality cards */
+.reading-mode .story-actions .decision-option.selected{background:linear-gradient(145deg,rgba(105, 43, 48, .28),rgba(18,20,25,.98))!important;box-shadow:inset 0 0 13px rgba(195, 93, 101, .10),0 0 8px rgba(195, 93, 101, .10)!important;color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option[aria-pressed="true"]{background:linear-gradient(145deg,rgba(105, 43, 48, .28),rgba(18,20,25,.98))!important;box-shadow:inset 0 0 13px rgba(195, 93, 101, .10),0 0 8px rgba(195, 93, 101, .10)!important;color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .reading-mode .story-actions .decision-option.selected:hover{background:linear-gradient(145deg,rgba(105, 43, 48, .28),rgba(18,20,25,.98))!important;box-shadow:inset 0 0 13px rgba(195, 93, 101, .10),0 0 8px rgba(195, 93, 101, .10)!important}
+body.character-incapacitated #app .sheet .decision-spark{background:#ffa0a8!important;box-shadow:0 0 7px 2px #e6505c!important}
+body.character-incapacitated #app .sheet .honor-point{border:1.5px solid #e88f96!important}
+body.character-incapacitated #app .sheet .tree-decision-spark{stroke:#ffa0a8!important;filter:drop-shadow(0 0 2px #e66772)!important}
+body.character-incapacitated #app .sheet .tree-route-glow{stroke:#ffa0a8!important;filter:drop-shadow(0 0 2px #f47882)!important}
+body.character-incapacitated #app .sheet .tree-route-star{filter:drop-shadow(0 0 2px #ff7a85)!important}
+body.character-incapacitated #app .column-detail-view .detail-bottom-close{border:1px solid #804c50!important;color:#e1949a!important}
+body.character-incapacitated #app .column-detail-view .detail-bottom-close:hover{border-color:#d98c92!important}
+body.character-incapacitated #app .column-detail-view .detail-bottom-close:focus-visible{border-color:#d98c92!important}
+body.character-incapacitated #app .sheet /* Perlas del artefacto: el símbolo se configura por ficha en data-artifact-symbol. */
+.portrait-empty::before{border:1px solid #b96d73!important;background:radial-gradient(circle at 30% 25%,#fff5dc 0%,#e6adb2 24%,#b49a70 55%,#65513d 82%,#d18a90 100%)!important}
+body.character-incapacitated #app .sheet .portrait-empty::after{border:1px solid #b96d73!important;background:radial-gradient(circle at 30% 25%,#fff5dc 0%,#e6adb2 24%,#b49a70 55%,#65513d 82%,#d18a90 100%)!important}
+body.character-incapacitated #app .sheet .portrait-empty[data-artifact-kind="hemolisis"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23493625' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10l-1.2 4.2 2.2 10.1a2.8 2.8 0 0 1-2.7 3.4H8.7A2.8 2.8 0 0 1 6 17.3L8.2 7.2 7 3Z'/%3E%3Cpath d='M8 7h8M12 10.2c-1.2 1.4-2.1 2.4-2.1 3.5a2.1 2.1 0 0 0 4.2 0c0-1.1-.9-2.1-2.1-3.5Z'/%3E%3C/svg%3E"),radial-gradient(circle at 30% 25%,#fff5dc 0%,#e6adb2 24%,#b49a70 55%,#65513d 82%,#d18a90 100%)!important}
+body.character-incapacitated #app .sheet .portrait-empty[data-artifact-kind="hemolisis"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23493625' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10l-1.2 4.2 2.2 10.1a2.8 2.8 0 0 1-2.7 3.4H8.7A2.8 2.8 0 0 1 6 17.3L8.2 7.2 7 3Z'/%3E%3Cpath d='M8 7h8M12 10.2c-1.2 1.4-2.1 2.4-2.1 3.5a2.1 2.1 0 0 0 4.2 0c0-1.1-.9-2.1-2.1-3.5Z'/%3E%3C/svg%3E"),radial-gradient(circle at 30% 25%,#fff5dc 0%,#e6adb2 24%,#b49a70 55%,#65513d 82%,#d18a90 100%)!important}
+body.character-incapacitated #app .sheet no superpuestas. */
+.portrait-empty::before{background:radial-gradient(circle at 34% 27%,#fff5dc 0%,#e6adb2 23%,#b49a70 55%,#65513d 85%,#b79b70 100%)!important}
+body.character-incapacitated #app .sheet .portrait-empty::after{background:radial-gradient(circle at 34% 27%,#fff5dc 0%,#e6adb2 23%,#b49a70 55%,#65513d 85%,#b79b70 100%)!important}
+body.character-incapacitated #app .sheet .guide-card{border:1px solid #9b4f55!important;outline:1px solid #663e41!important;color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-wings{color:#98444b!important}
+body.character-incapacitated #app .sheet .guide-star circle{stroke:#9b4f55!important}
+body.character-incapacitated #app .sheet .guide-star.lit circle{stroke:#f69aa2!important;filter:drop-shadow(0 0 6px #f76571)!important}
+body.character-incapacitated #app .sheet .guide-star.lit path{stroke:#ffb5bb!important}
+body.character-incapacitated #app .sheet .guide-portrait{border:1px solid #a1575d!important;outline:1px solid #663e41!important;color:#b96168!important}
+body.character-incapacitated #app .sheet .guide-history{color:#e58a92!important;border:1px solid #9b4f55!important}
+body.character-incapacitated #app .sheet .guide-return{color:#e58a92!important;border:1px solid #9b4f55!important}
+body.character-incapacitated #app .sheet .guide-achievement b{border:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .guide-achievement.active{color:#f0a8ae!important}
+body.character-incapacitated #app .sheet .guide-achievement.active b{color:#f6acb2!important;border-color:#e47c85!important;box-shadow:0 0 12px #bb4b5488!important}
+body.character-incapacitated #app .sheet .guide-sigil{stroke:#984950!important}
+body.character-incapacitated #app .sheet .guide-sigil-text{fill:#d98c92!important;stroke:#984950!important}
+body.character-incapacitated #app .sheet .guide-progress{color:#d98c92!important}
+body.character-incapacitated #app .sheet .specialist-intro{color:#e5a6ab!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr{color:#e5a6ab!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr[data-level="1"]{border-color:#b96168!important;box-shadow:inset 0 0 12px #b9616833!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr[data-level="2"]{background:#59292d!important;border-color:#e47c85!important;box-shadow:inset 0 0 18px #e47c8566!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr{color:#eaa9ae!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr:before{color:#c5757c!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr:after{color:#c5757c!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr[data-level="1"]{box-shadow:inset 0 0 12px #b9616833!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr[data-level="2"]{background:linear-gradient(145deg,#59292d,#29211b)!important;box-shadow:inset 0 0 18px #e47c8566!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr span{color:#eaa9ae!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .specialist-feedback{color:#f0838c!important}
+body.character-incapacitated #app .sheet #learnSpecialist{color:#eaa9ae!important;border:1px solid #9b4f55!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-sigil{stroke:#984950!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star .star-halo{fill:#b96168!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star.lit .star-halo{fill:#ff8b95!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star.lit .star-ray{filter:drop-shadow(0 0 3px #ff6d79)!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star.lit .star-core{filter:drop-shadow(0 0 3px #ff6d79)!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star.lit .star-spark{stroke:#ffa2aa!important}
+body.character-incapacitated #app .sheet .guide-progress span{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .specialist-attr span{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet .quality-grid .quality-card:before{color:#c5757c!important}
+body.character-incapacitated #app .sheet .quality-grid .quality-card:after{color:#c5757c!important}
+body.character-incapacitated #app .sheet .pearl-orb{border:1px solid #804c50!important;color:#c78389!important;background:radial-gradient(circle at 32% 25%,#fff0c9 0,#c6797f 18%,#705b3d 46%,#292326 78%)!important}
+body.character-incapacitated #app .sheet .view-pearl.is-active{color:#f0a8ae!important}
+body.character-incapacitated #app .sheet .view-pearl.is-active .pearl-orb{border-color:#f09199!important;box-shadow:0 0 7px #f48a93,0 0 17px #d53d4a88,inset 0 0 9px #fff4d2aa!important}
+body.character-incapacitated #app .sheet .view-pearl.is-active .pearl-orb:before{background:radial-gradient(circle at 12% 25%,#ffa5ac 0 1px,transparent 2px),
+ radial-gradient(circle at 83% 18%,#ff5c6a 0 1px,transparent 2px),
+ radial-gradient(circle at 90% 72%,#ffa0a8 0 1px,transparent 2px),
+ radial-gradient(circle at 18% 83%,#e94250 0 1px,transparent 2px)!important}
+body.character-incapacitated #app .sheet .view-pearl.is-active .pearl-orb:after{background:radial-gradient(circle at 12% 25%,#ffa5ac 0 1px,transparent 2px),
+ radial-gradient(circle at 83% 18%,#ff5c6a 0 1px,transparent 2px),
+ radial-gradient(circle at 90% 72%,#ffa0a8 0 1px,transparent 2px),
+ radial-gradient(circle at 18% 83%,#e94250 0 1px,transparent 2px)!important}
+body.character-incapacitated #app .sheet .ambient-player{color:#d98c92!important}
+body.character-incapacitated #app .sheet .ambient-equalizer i{background:#cd6b73!important}
+body.character-incapacitated #app .sheet .center-column .view-navigation::before{background:linear-gradient(90deg,transparent,#9b575d 12%,#d17b82 50%,#9b575d 88%,transparent)!important;box-shadow:0 0 4px #d46d7666!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr{color:#eaa9ae!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr:before{color:#c5757c!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr:after{color:#c5757c!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr[data-level="1"]{border-color:#b96168!important;box-shadow:inset 0 0 12px #b9616833!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr[data-level="2"]{background:#59292d!important;border-color:#e47c85!important;box-shadow:inset 0 0 18px #e47c8566!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr span{color:#eaa9ae!important}
+body.character-incapacitated #app .column-detail-view .specialist-list .specialist-attr b{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet-layout .column-detail-view:has(.detail-inventory) .inv-row.credits-row{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet-layout .column-detail-view:has(.detail-inventory) .inv-row.item-row{color:#eaa9ae!important}
+body.character-incapacitated #app .sheet-layout .column-detail-view:has(.detail-inventory) .inv-row.item-row b{color:#d98c92!important}
+body.character-incapacitated #app .sheet .weapon-entry.rarity-legendary{border-color:#9b2e37!important;box-shadow:0 0 8px rgba(181, 42, 54, .16)!important}
+body.character-incapacitated #app .sheet .weapon-entry.rarity-legendary2{border-color:#b12e39!important;background:linear-gradient(115deg,rgba(115, 24, 32, .42),#171419 65%)!important;box-shadow:0 0 12px rgba(205, 43, 56, .27)!important}
+body.character-incapacitated #app .sheet .weapon-entry.rarity-ultimate{border-color:#d42d3b!important;background:linear-gradient(115deg,rgba(151, 17, 28, .4),#201a12 70%)!important;box-shadow:0 0 16px rgba(236, 39, 55, .32),inset 0 0 12px rgba(255, 74, 89, .08)!important}
+body.character-incapacitated #app .sheet .rarity-icon{color:#d54955!important}
+body.character-incapacitated #app .sheet .rarity-ultimate .rarity-icon{text-shadow:0 0 12px #f44251!important}
+body.character-incapacitated #app .sheet .weapon-optimal{color:#cb9499!important}
+body.character-incapacitated #app .sheet .weapon-optimal strong{color:#f0a8ae!important}
+body.character-incapacitated #app .sheet .rarity-tip{color:#e56b75!important}
+body.character-incapacitated #app .sheet .secret-stat{border-bottom:1px dotted #d45560!important}
+body.character-incapacitated #app .sheet .guide-level{background:linear-gradient(90deg,rgba(49,38,31,.97),rgba(92, 42, 46, .97),rgba(49,38,31,.97))!important;border:1px solid #d0757d!important;outline:1px solid rgba(208, 117, 125, .28)!important;color:#f0b2b7!important}
+body.character-incapacitated #app .sheet /* Artefacto: jerarquía tipográfica de la ficha */
+.sheet-layout.artifact-reading-mode .artifact-main-inner > h2{color:#d98c92!important}
+body.character-incapacitated #app .sheet-layout.artifact-reading-mode .artifact-main-inner .artifact-description{color:#d98c92!important}
+body.character-incapacitated #app .sheet-layout.artifact-reading-mode .artifact-main-inner .artifact-description i{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-achievements{border-bottom:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .guide-section-title{color:#cd878d!important}
+body.character-incapacitated #app .sheet .guide-story-heading{color:#e29ea4!important}
+body.character-incapacitated #app .sheet .guide-story-text{color:#e0b8bb!important}
+body.character-incapacitated #app .sheet .guide-story-next{border:1px solid #804c50!important;color:#e4959c!important}
+body.character-incapacitated #app .sheet hazañas al pie y decisiones con marco ornamental. */
+.guide-achievements{border-bottom:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .guide-achievements .guide-sessions strong{color:#f09aa1!important;text-shadow:0 0 8px #b54a5355!important}
+body.character-incapacitated #app .sheet .guide-background-card .feats-footer{border-top:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .guide-background-card #openFeats{border:1px solid #b9666d!important;outline:1px solid #663e41!important;color:#eab2b7!important;box-shadow:inset 0 0 0 3px #211d1b, inset 0 0 0 4px #804c50!important}
+body.character-incapacitated #app .sheet .guide-story-options .decision-option{border:1px solid #b9666d!important;outline:1px solid #663e41!important;color:#eab2b7!important}
+body.character-incapacitated #app .sheet .guide-story-options .decision-option:hover{border-color:#e18a91!important;color:#ffbdc3!important;box-shadow:inset 0 0 0 2px #211d1b,0 0 8px #d26b7435!important}
+body.character-incapacitated #app .sheet .guide-story-options .decision-option.selected{border-color:#e18a91!important;color:#ffbdc3!important;box-shadow:inset 0 0 0 2px #211d1b,0 0 8px #d26b7435!important}
+body.character-incapacitated #app .sheet .guide-background-card .feats-footer{border-top:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .guide-background-card .sessions-frame{border:1px solid #b9666d!important;outline:1px solid #663e41!important;color:#eab2b7!important}
+body.character-incapacitated #app .sheet .guide-background-card .sessions-frame strong{color:#f09aa1!important;text-shadow:0 0 8px #b54a5355!important}
+body.character-incapacitated #app .sheet .guide-background-card #openFeats{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-background-card #openFeats:hover{color:#f3b8bd!important;text-shadow:0 0 8px #d26b7455!important}
+body.character-incapacitated #app .sheet .guide-story-options .decision-option{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-story-options .decision-option:hover{color:#f3b8bd!important;text-shadow:0 0 8px #d26b7455!important}
+body.character-incapacitated #app .sheet .guide-story-options .decision-option.selected{color:#ffadb4!important;border-color:#94464c!important;background:linear-gradient(110deg,rgba(109, 43, 48, .22),rgba(35,30,26,.42))!important;box-shadow:inset 0 0 8px rgba(195, 93, 101, .08)!important}
+body.character-incapacitated #app .sheet .guide-story-next{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-story-next:hover{color:#f3b8bd!important}
+body.character-incapacitated #app .sheet .guide-background-card .guide-story-next{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-background-card .guide-story-next:hover{color:#f3b8bd!important;text-shadow:0 0 9px #d26b7488!important}
+body.character-incapacitated #app .sheet .guide-background-card .guide-story-options .decision-option.selected{color:#ffadb4!important}
+body.character-incapacitated #app .sheet .guide-background-card #openFeats:hover{color:#f3b8bd!important}
+body.character-incapacitated #app .sheet .weapon-entry .weapon-image:focus-visible{outline:1px solid #d67f86!important}
+body.character-incapacitated #app .sheet .weapon-popup{border:1px solid #b9666d!important;outline:1px solid #663e41!important;color:#eab2b7!important}
+body.character-incapacitated #app .sheet .weapon-popup-close{border:1px solid #804c50!important;color:#eab2b7!important}
+body.character-incapacitated #app .sheet .weapon-popup-close:hover{border-color:#d67f86!important}
+body.character-incapacitated #app .sheet .weapon-popup-image{border:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .weapon-popup-image .weapon-popup-placeholder{color:#b9666d!important}
+body.character-incapacitated #app .sheet .weapon-popup h2{color:#eab2b7!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .artifact-section h3{color:#e4959c!important}
+body.character-incapacitated #app .sheet .curse-state{color:#c58388!important}
+body.character-incapacitated #app .sheet .curse-pearl{background:radial-gradient(circle at 30% 25%,#e08d94,#803e43 55%,#342b26)!important;color:#e8949b!important}
+body.character-incapacitated #app .sheet .guide-star:focus .star-ray{filter:drop-shadow(0 0 4px #ff6d79)!important}
+body.character-incapacitated #app .sheet .guide-star.selected .star-ray{filter:drop-shadow(0 0 4px #ff6d79)!important}
+body.character-incapacitated #app .sheet .star-detail{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .artifact-section{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .artifact-section.curse{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .artifact-section h3{color:#e4959c!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-caption{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-record{border:1px solid #804c50!important;color:#e4959c!important}
+body.character-incapacitated #app .sheet-layout.artifact-reading-mode>.right-column>.artifact-section h3{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-single-sigil{stroke:#984950!important}
+body.character-incapacitated #app .sheet .guide-star .star-name{fill:#e28e95!important}
+body.character-incapacitated #app .sheet .guide-star .star-spark{stroke:#ffa2aa!important}
+body.character-incapacitated #app .sheet .guide-star.selected .star-halo{filter:drop-shadow(0 0 4px #f47882)!important}
+body.character-incapacitated #app .sheet .guide-tarot{color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-curse{color:#d98c92!important}
+body.character-incapacitated #app .sheet .tarot-questions button{color:#e5a4a9!important}
+body.character-incapacitated #app .sheet .curse-controls button{color:#e5a4a9!important}
+body.character-incapacitated #app .sheet .guide-tarot .tarot-cover{border:1px solid #804b4f!important;color:#e28e95!important}
+body.character-incapacitated #app .sheet .guide-mini-star circle{filter:drop-shadow(0 0 1.5px #f48c95)!important}
+body.character-incapacitated #app .sheet .guide-mini-star text{fill:#e5a6ab!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star .star-name{fill:#e28e95!important}
+body.character-incapacitated #app .sheet .guide-layout .guide-star.selected .star-ray{filter:drop-shadow(0 0 4px #ff6d79)!important}
+body.character-incapacitated #app .sheet .guide-layout .star-detail strong{color:#f0a7ad!important}
+body.character-incapacitated #app .sheet .guide-layout .star-detail span{color:#c58288!important}
+body.character-incapacitated #app .sheet .guide-layout .left-column .guide-card:before{background-image:radial-gradient(circle,rgba(226, 166, 171, .62) .45px,transparent .85px),radial-gradient(circle,rgba(226, 166, 171, .42) .5px,transparent .9px),radial-gradient(circle,rgba(226, 166, 171, .34) .4px,transparent .8px),radial-gradient(circle,rgba(226, 166, 171, .5) .45px,transparent .85px)!important}
+body.character-incapacitated #app .sheet .guide-sigil-glow{filter:blur(1.35px) drop-shadow(0 0 3px rgba(226, 112, 121, .72))!important}
+body.character-incapacitated #app .sheet .guide-mini-star circle{filter:drop-shadow(0 0 .7px rgba(244, 140, 149, .55))!important}
+body.character-incapacitated #app .sheet .star-edit{border:1px solid #804b4f!important;color:#e28e95!important}
+body.character-incapacitated #app .sheet .sigil-editor{border:1px solid #804c50!important;color:#e5a6ab!important}
+body.character-incapacitated #app .sheet .sigil-editor input{accent-color:#cb848a!important}
+body.character-incapacitated #app .sheet textos compactos y las dos cajas ajustadas a la columna. */
+.artifact-specific-panel{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-specific-panel .artifact-section.curse h3{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-content section{border-bottom:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .bond-content section{border-bottom:1px solid #663e41!important}
+body.character-incapacitated #app .sheet .bond-content h3{color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-content h4{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-content .ritual-status{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-objectives li{border-left:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .bond-objectives li:before{color:#b96168!important}
+body.character-incapacitated #app .sheet .bond-nature{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .bond-manifest{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-star{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-manifest{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .bond-tooltip{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .bond-prophecy{background-image:radial-gradient(1px 1px at 12% 30%,#e59da3 95%,transparent),radial-gradient(1px 1px at 65% 75%,#c76c74 95%,transparent),radial-gradient(1px 1px at 82% 18%,#e59da3 95%,transparent)!important}
+body.character-incapacitated #app .sheet .bond-star.lit svg{fill:#e97f88!important;filter:drop-shadow(0 0 4px #dc5762)!important}
+body.character-incapacitated #app .sheet .bond-line{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-dust{background:repeating-linear-gradient(90deg,transparent 0 5px,#ffa7ae 6px,transparent 8px)!important;box-shadow:0 0 5px #ca5c65!important}
+body.character-incapacitated #app .sheet .bond-objectives li{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-nature{color:#e4959c!important;background:linear-gradient(#a55d63,#a55d63) left 7px top 9px/1px calc(100% - 18px) no-repeat,linear-gradient(#a55d63,#a55d63) right 7px top 9px/1px calc(100% - 18px) no-repeat!important}
+body.character-incapacitated #app .sheet .bond-nature:before{border-top:1px solid #a55d63!important;border-bottom:1px solid #a55d63!important}
+body.character-incapacitated #app .sheet .bond-nature:after{border-top:1px solid #a55d63!important;border-bottom:1px solid #a55d63!important}
+body.character-incapacitated #app .sheet .bond-nature-section:before{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-nature-section:after{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-manifests:before{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-manifests:after{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-prophecy{background-image:radial-gradient(circle,rgba(226, 166, 171, .62) .45px,transparent .85px),radial-gradient(circle,rgba(226, 166, 171, .42) .5px,transparent .9px),radial-gradient(circle,rgba(226, 166, 171, .34) .4px,transparent .8px),radial-gradient(circle,rgba(226, 166, 171, .5) .45px,transparent .85px)!important}
+body.character-incapacitated #app .sheet .bond-star svg .star-halo{fill:#b96168!important}
+body.character-incapacitated #app .sheet .bond-star.lit svg .star-halo{fill:#ff8b95!important}
+body.character-incapacitated #app .sheet .bond-star.lit svg .star-ray{filter:drop-shadow(0 0 3px #ff6d79)!important}
+body.character-incapacitated #app .sheet .bond-star.lit svg .star-core{filter:drop-shadow(0 0 3px #ff6d79)!important}
+body.character-incapacitated #app .sheet .bond-star.lit svg .star-spark{stroke:#ffa2aa!important}
+body.character-incapacitated #app .sheet .bond-objectives li{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-nature{color:#c5797f!important}
+body.character-incapacitated #app .sheet .bond-manifests:before{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-manifests:after{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-manifests .bond-manifest:first-child:after{color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-star .star-halo{fill:#b96168!important}
+body.character-incapacitated #app .sheet .bond-star.lit .star-halo{fill:#ff8b95!important}
+body.character-incapacitated #app .sheet .bond-star.lit .star-ray{filter:drop-shadow(0 0 3px #ff6d79)!important}
+body.character-incapacitated #app .sheet .bond-star.lit .star-core{filter:drop-shadow(0 0 3px #ff6d79)!important}
+body.character-incapacitated #app .sheet .bond-star.lit .star-spark{stroke:#ffa2aa!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-objectives li{border:1px solid #b96168!important;background:linear-gradient(110deg,rgba(105, 43, 48, .34),rgba(18,20,25,.98))!important;box-shadow:inset 0 0 14px #a7424a44,0 0 5px #a7424a33!important;color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-objectives li:before{color:#c5757c!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-objectives li:after{color:#c5757c!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-nature{color:#c5797f!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-manifests:before{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-manifests:after{background:#804c50!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-manifests .bond-manifest:first-child:after{color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-objectives li{border:1px solid #b96168!important;background:linear-gradient(110deg,#692b3057,#121419fa)!important;box-shadow:inset 0 0 14px #a7424a44,0 0 5px #a7424a33!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{background:linear-gradient(#a55d63,#a55d63) left top/1px 100% no-repeat,
+    linear-gradient(#a55d63,#a55d63) right top/1px 100% no-repeat!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:before{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:after{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{color:#d98c92!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:before{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:after{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:before{color:#c5797f!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-manifests:before{background:linear-gradient(to right,rgba(165,138,93,.12),rgba(197, 121, 127, .85) 25%,rgba(197, 121, 127, .85) 75%,rgba(165,138,93,.12))!important;box-shadow:0 0 4px rgba(197, 121, 127, .18)!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-line{background:rgba(185, 97, 104, .78)!important}
+body.character-incapacitated #app /* Los títulos de los desplegables usan la misma tipografía que los títulos de caja. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{color:#d98c92!important}
+body.character-incapacitated #app /* El título principal de Mi vínculo comparte jerarquía con los títulos de sección. */
+.column-detail-view:has(.bond-v2) #detailContent>.sheet-title{color:#d98c92!important}
+body.character-incapacitated #app /* Devolver los nombres de las manifestaciones al tamaño y estilo anterior. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-manifest{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) #detailContent>.bond-main-heading{color:#d98c92!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{border:1px solid rgba(185, 97, 104, .48)!important;background:linear-gradient(105deg,rgba(185, 97, 104, .12) 0%,rgba(34,29,25,.48) 48%,rgba(185, 97, 104, .07) 100%)!important;box-shadow:inset 0 0 12px rgba(185, 97, 104, .045)!important;color:#df8f96!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li:before{color:#c66a72!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done{color:#f0a4aa!important;border-color:rgba(207, 105, 113, .78)!important;background:linear-gradient(105deg,rgba(190, 77, 86, .34) 0%,rgba(105, 43, 48, .23) 48%,rgba(190, 77, 86, .13) 100%)!important;box-shadow:inset 0 0 16px rgba(226, 126, 134, .13),0 0 8px rgba(185, 97, 104, .08)!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done:before{color:#f0a4aa!important}
+body.character-incapacitated #app /* Todos los títulos principales de desplegables usan la escala de los títulos de caja. */
+.column-detail-view .detail-panel #detailContent>.sheet-title{color:#d98c92!important}
+body.character-incapacitated #app .column-detail-view .detail-panel #detailContent>h2.sheet-title{color:#d98c92!important}
+body.character-incapacitated #app .sheet /* Selección de texto en la paleta dorada de DestyNesty. */
+::selection{background:rgba(145, 48, 56, .72)!important}
+body.character-incapacitated #app .sheet-class .sheet-home-link{color:#d98c92!important;text-shadow:0 0 5px #c5535c!important}
+body.character-incapacitated #app .sheet-class .sheet-home-link:hover{color:#ffa0a8!important;text-shadow:0 0 9px #e64855!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait{border-color:#804c50!important;color:#c68288!important;box-shadow:inset 3px 0 #804c50!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait small{color:#b9686f!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait b{color:#b9686f!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait .trait-indicator{color:#b9686f!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait{border-color:#c35d65!important;color:#eaadb2!important;box-shadow:inset 3px 0 #c35d65,0 0 7px #c35d6522!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait small{color:#e08a91!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait b{color:#e08a91!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait .trait-indicator{color:#e08a91!important}
+body.character-incapacitated #app .sheet /* La perla del artefacto conserva aspecto sellado incluso cuando se selecciona. */
+.view-pearl[data-view="artifact"]{color:#804c50!important}
+body.character-incapacitated #app .sheet .view-pearl[data-view="artifact"] .pearl-orb{color:#9b575d!important;box-shadow:inset 0 0 5px #d27a8122,0 2px 6px #000b!important}
+body.character-incapacitated #app .sheet .view-pearl[data-view="artifact"].is-active .pearl-orb{color:#9b575d!important;box-shadow:inset 0 0 5px #d27a8122,0 2px 6px #000b!important}
+body.character-incapacitated #app .sheet .view-pearl[data-view="artifact"].is-active .pearl-orb{box-shadow:inset 0 0 7px #d27a8133,0 0 7px #8d444a33!important}
+body.character-incapacitated #app .sheet /* La ulti se presenta con el mismo código cromático de un rasgo bloqueado. */
+.ultimate-trait-card{border-color:#804c50!important;color:#c68288!important;box-shadow:inset 3px 0 #804c50!important}
+body.character-incapacitated #app .sheet .ultimate-trait-card b{color:#c68288!important}
+body.character-incapacitated #app .sheet .ultimate-trait-card .trait-tip{color:#c68288!important}
+body.character-incapacitated #app .sheet .ultimate-trait-card small{color:#9b575d!important}
+body.character-incapacitated #app .sheet .artifact-blessing-panel .locked-ultimate{border:1px solid #804c50!important;box-shadow:inset 3px 0 #804c50!important}
+body.character-incapacitated #app .sheet .artifact-blessing-panel .locked-ultimate h4{color:#b9686f!important}
+body.character-incapacitated #app .sheet .artifact-blessing-panel .locked-ultimate p{color:#b9686f!important}
+body.character-incapacitated #app .sheet .guide-tools button{color:#e28e95!important;border:1px solid #804b4f!important}
+body.character-incapacitated #app .sheet .guide-tools .sigil-editor{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .guide-tools .sigil-editor input{accent-color:#cb848a!important}
+body.character-incapacitated #app .sheet /* Rasgos: las activas heredan el aspecto cálido que tenían las bloqueadas; las bloqueadas adoptan el tono de las cajas de armas. */
+.trait-card.unlocked-trait{border-color:#804c50!important;background:linear-gradient(110deg,rgba(105, 43, 48, .34) 0%,rgba(18,20,25,.98) 100%)!important;color:#c68288!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait small{color:#b9686f!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait b{color:#b9686f!important}
+body.character-incapacitated #app .sheet .trait-card.unlocked-trait .trait-indicator{color:#b9686f!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait small{color:#c68288!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait b{color:#c68288!important}
+body.character-incapacitated #app .sheet .trait-card.locked-trait .trait-indicator{color:#c68288!important}
+body.character-incapacitated #app .sheet .blessing-ultimate p strong{color:#e4959c!important}
+body.character-incapacitated #app .sheet sin líneas horizontales. */
+.artifact-archive-content.bond-content.bond-v2 .bond-nature{background-image:linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9))!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .artifact-section+.artifact-section{border-top:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-specific-inner .curse{border-top:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .guide-star-edit-controls button{border:1px solid #804c50!important;color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-star-edit-controls button[aria-pressed=true]{background:#662e33!important}
+body.character-incapacitated #app .sheet .guide-center-star-tools button{border:1px solid #804c50!important;color:#d98c92!important}
+body.character-incapacitated #app .sheet .guide-center-star-tools button[aria-pressed=true]{background:#662e33!important}
+body.character-incapacitated #app .sheet .guide-center-star-tools button[aria-pressed=true]{background:#803339!important;box-shadow:0 0 9px #ca6a7255!important}
+body.character-incapacitated #app .sheet .artifact-richard-panel .artifact-section p{background:linear-gradient(110deg,rgba(105, 43, 48, .34) 0%,rgba(18,20,25,.98) 100%)!important}
+body.character-incapacitated #app .sheet-layout.artifact-reading-mode>.right-column>section.artifact-richard-panel .artifact-section{border:1px solid #804c50!important;background:linear-gradient(110deg,rgba(105, 43, 48, .22),rgba(18,20,25,.75))!important}
+body.character-incapacitated #app .sheet-layout.artifact-reading-mode>.right-column:has(>section.artifact-richard-panel) .artifact-section{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-archive{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet .artifact-archive summary{color:#d98c92!important}
+body.character-incapacitated #app .sheet .artifact-archive-content h3{color:#d98c92!important}
+body.character-incapacitated #app .sheet .artifact-main-inner .artifact-archive>summary:hover{color:#f3b8bd!important}
+body.character-incapacitated #app .sheet .artifact-main-inner .artifact-archive .artifact-archive-content{border-top:1px solid #804c50!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) #detailContent>.sheet-title{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-v2{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-v2 h3{color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-nature{color:#c5797f!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-manifest{color:#e4959c!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-prophecy{background-image:radial-gradient(circle,rgba(226, 166, 171, .55) .45px,transparent .85px),
+    radial-gradient(circle,rgba(226, 166, 171, .34) .45px,transparent .85px),
+    radial-gradient(circle,rgba(226, 166, 171, .42) .4px,transparent .8px)!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-star{color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-dust circle{filter:drop-shadow(0 0 2px rgba(255, 145, 154, .9))!important}
+body.character-incapacitated #app .sheet .bond-v2 .bond-objectives li{color:#d98c92!important}
+body.character-incapacitated #app .sheet .bond-v2 h4{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view .bond-v2 .bond-dust circle{filter:drop-shadow(0 0 2px rgba(255, 164, 172, .65))!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{color:#c5797f!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section:before{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature-section:after{color:#e4959c!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature{color:#c5797f!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:before{color:#c5797f!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-nature:after{color:#c5797f!important}
+body.character-incapacitated #app /* Este encabezado deja de heredar las reglas globales de h2 y .sheet-title. */
+.column-detail-view #detailContent>.bond-main-heading{color:#d98c92!important}
+body.character-incapacitated #app /* Los dos preceptos usan exactamente el tono de la frase de referencia de Hemólisis. */
+.column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li{color:#c5797f!important}
+body.character-incapacitated #app .column-detail-view:has(.bond-v2) .bond-v2 .bond-objectives li.objective-done{color:#c5797f!important}
+body.character-incapacitated #app .sheet-layout.artifact-reading-mode>.right-column>section.artifact-box-panel{border:1px solid #804c50!important}
+body.character-incapacitated #app .sheet /* La profecía usa exactamente el tono marfil-dorado de Naturaleza del vínculo. */
+.artifact-archive-content.bond-content.bond-v2 .bond-prophecy-text{color:#e4959c!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-prophecy-text *{color:#e4959c!important}
+body.character-incapacitated #app .sheet /* Acercar las líneas ornamentales al borde interior de Naturaleza. */
+.artifact-archive-content.bond-content.bond-v2 .bond-nature{background-image:linear-gradient(#a55d63,#a55d63) left 2px top 5px/1px calc(100% - 10px) no-repeat,
+  linear-gradient(#a55d63,#a55d63) right 2px top 5px/1px calc(100% - 10px) no-repeat!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-nature:before{border-top:1px solid #c56d74!important;border-bottom:1px solid #c56d74!important;filter:drop-shadow(0 0 2px rgba(197, 109, 116, .28))!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-nature:after{border-top:1px solid #c56d74!important;border-bottom:1px solid #c56d74!important;filter:drop-shadow(0 0 2px rgba(197, 109, 116, .28))!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-nature:before{border-left:1px solid #c56d74!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-nature:after{border-right:1px solid #c56d74!important}
+body.character-incapacitated #app .sheet /* El texto de la profecía comparte el tono exacto del texto «Por descubrir.» de Naturaleza. */
+.artifact-archive-content.bond-content.bond-v2 .bond-prophecy-text{color:#c5797f!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-prophecy-text *{color:#c5797f!important}
+body.character-incapacitated #app .sheet .artifact-archive-content.bond-content.bond-v2 .bond-nature{background-image:linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9)),
+    linear-gradient(rgba(197, 121, 127, .9),rgba(197, 121, 127, .9))!important}
+
 /* Única fuente de estilos para el estado abatido. Los selectores se apoyan
    en las clases que genera renderCharacterSheet(), sin capas duplicadas. */
 body.character-incapacitated #app .sheet{
