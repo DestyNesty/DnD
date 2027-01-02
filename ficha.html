@@ -3489,7 +3489,7 @@ function isCharacterIncapacitated(){
  const activeCombat=window.dndCampaignConfig?.combat;
  const characterId=String(character?.id??character?.characterId??'');
  const participant=activeCombat?.active&&Array.isArray(activeCombat.participants)
-  ?activeCombat.participants.find(p=>p.team==='ally'&&(
+  ?activeCombat.participants.find(p=>(
     (p.characterToken&&String(p.characterToken)===String(token))||
     (p.sourceId&&characterId&&String(p.sourceId)===characterId)||
     normalizeName(p.name)===normalizeName(character?.name)
@@ -3557,7 +3557,7 @@ function isCharacterInActiveCombat(){
  if(!activeCombat?.active||!Array.isArray(activeCombat.participants))return false;
  const normalizeName=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('es');
  const characterId=String(character?.id??character?.characterId??'');
- const participant=activeCombat.participants.find(p=>p.team==='ally'&&(
+ const participant=activeCombat.participants.find(p=>(
   (p.characterToken&&String(p.characterToken)===String(token))||
   (p.sourceId&&characterId&&String(p.sourceId)===characterId)||
   normalizeName(p.name)===normalizeName(character?.name)
@@ -5173,10 +5173,10 @@ body.character-in-combat #app .sheet .portrait-empty .frame-spark{
   opacity:.44!important;
   filter:blur(7px)!important;
   background:
-    linear-gradient(to bottom,var(--frame-glow) 0%,transparent 100%) top / 100% 30px no-repeat,
-    linear-gradient(to top,var(--frame-glow) 0%,transparent 100%) bottom / 100% 30px no-repeat,
-    linear-gradient(to right,var(--frame-glow) 0%,transparent 100%) left / 30px 100% no-repeat,
-    linear-gradient(to left,var(--frame-glow) 0%,transparent 100%) right / 30px 100% no-repeat!important;
+    linear-gradient(to bottom,var(--frame-glow) 0%,transparent 100%) top / 100% 20px no-repeat,
+    linear-gradient(to top,var(--frame-glow) 0%,transparent 100%) bottom / 100% 20px no-repeat,
+    linear-gradient(to right,var(--frame-glow) 0%,transparent 100%) left / 20px 100% no-repeat,
+    linear-gradient(to left,var(--frame-glow) 0%,transparent 100%) right / 20px 100% no-repeat!important;
 }
 body.character-incapacitated #app .sheet .portrait-empty{--frame-glow:rgba(255,20,48,.58)!important}
 body.character-in-combat #app .sheet .portrait-empty{--frame-glow:rgba(230,180,75,.50)!important}
