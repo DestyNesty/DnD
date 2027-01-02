@@ -5261,3 +5261,110 @@ body.character-incapacitated .sheet .guide-constellation .star-core{fill:#d8a19e
 body.character-incapacitated .sheet .guide-constellation .star-spark{stroke:#c38b87!important}
 /* Nunca imponer fill/stroke a todos los SVG: cada icono conserva sus trazos y huecos. */
 </style>
+
+<style id="incapacitated-final-override-20270102">
+/* ÚLTIMA capa deliberada: debe ir después de todas las reglas de abatido anteriores. */
+html.character-incapacitated body.character-incapacitated .sheet .sheet-name{color:#f3eee8!important}
+html.character-incapacitated body.character-incapacitated .sheet .sheet-class{color:#e6c9c4!important}
+
+/* Atributos planos: anula expresamente el degradado definido en la paleta antigua. */
+html.character-incapacitated body.character-incapacitated .sheet .vital-row{
+ background:#121419!important;background-image:none!important;
+ border:1px solid #b65360!important;box-shadow:none!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .vital-row,
+html.character-incapacitated body.character-incapacitated .sheet .vital-row span,
+html.character-incapacitated body.character-incapacitated .sheet .vital-row b,
+html.character-incapacitated body.character-incapacitated .sheet .vital-row svg{
+ color:#f0dcd8!important;stroke:#f0dcd8!important;
+}
+
+/* Armamento: textos con contraste equivalente a la ficha viva. */
+html.character-incapacitated body.character-incapacitated .sheet .weapon-entry,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy h3,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy p,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy b,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy strong,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy .weapon-name,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-description,
+html.character-incapacitated body.character-incapacitated .sheet .weapon-dexterity{
+ color:#f1e2dd!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .weapon-entry{
+ background:#111419!important;background-image:none!important;border-color:#a94e59!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .weapon-copy strong{color:#ffd0ca!important}
+
+/* Cualidades: dos cajas planas, una roja y otra azul. */
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak{
+ background:#211719!important;background-image:none!important;
+ border:1px solid #e05260!important;outline:1px solid #e05260!important;box-shadow:none!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak span,
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak b,
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-weak strong{color:#f4c0bd!important}
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong{
+ background:#171b20!important;background-image:none!important;
+ border:1px solid #719fc2!important;outline:1px solid #719fc2!important;box-shadow:none!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong span,
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong b,
+html.character-incapacitated body.character-incapacitated .sheet .quality-grid .quality-card.quality-strong strong{color:#c6e2f5!important}
+
+/* Perlas y sus glifos. */
+html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb{
+ color:#ffe8e4!important;border-color:#ff858a!important;
+ background:radial-gradient(circle at 30% 23%,#ffdcd6 0,#ee6570 25%,#a92a40 59%,#401522 89%)!important;
+ box-shadow:inset 0 0 8px #ffe0dc77,0 0 11px #e3425d99,0 2px 6px #0009!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-orb svg{
+ color:#ffe8e4!important;stroke:#ffe8e4!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl .pearl-label{color:#e9b5b1!important}
+html.character-incapacitated body.character-incapacitated .sheet .view-navigation .view-pearl.is-active .pearl-orb{
+ border-color:#ffc0bd!important;box-shadow:0 0 11px #f05266,0 0 24px #d52e4cbb,inset 0 0 10px #ffe0dcaa!important;
+}
+
+/* Supervivencia: sin placas de fondo alrededor de las escalas. */
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .needs,
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .need-diamond,
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .need-head,
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track{
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track:before{
+ background:linear-gradient(to right,#ed5262 var(--fill),#171719 var(--fill))!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track i{
+ background:#090b0e!important;border-color:#89515a!important;box-shadow:none!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .survival-panel .diamond-track i.filled{
+ background:#ed5262!important;border-color:#ffafb0!important;box-shadow:0 0 6px #ed5262aa!important;
+}
+
+/* Rasgos: las tarjetas vuelven al fondo oscuro liso de la ficha viva. */
+html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card,
+html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card.locked-trait,
+html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card.unlocked-trait{
+ background:#121419!important;background-image:none!important;
+ border:1px solid #76515a!important;box-shadow:none!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card b{color:#eadbd7!important}
+html.character-incapacitated body.character-incapacitated .sheet .traits-panel .trait-card small{color:#d0a09c!important}
+
+/* Ornamentación general carmesí intenso. */
+html.character-incapacitated body.character-incapacitated .sheet .sheet-panel{
+ border-color:#b65360!important;outline-color:#71313d!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .sheet-title,
+html.character-incapacitated body.character-incapacitated .sheet .trait-group-title,
+html.character-incapacitated body.character-incapacitated .sheet .need-name i,
+html.character-incapacitated body.character-incapacitated .sheet .artifact-trigger,
+html.character-incapacitated body.character-incapacitated .sheet .ambient-toggle{
+ color:#f09a9b!important;
+}
+html.character-incapacitated body.character-incapacitated .sheet .artifact-trigger,
+html.character-incapacitated body.character-incapacitated .sheet .ambient-toggle{border-color:#b65360!important}
+html.character-incapacitated body.character-incapacitated .sheet .ambient-volume{accent-color:#ed5262!important}
+</style>
